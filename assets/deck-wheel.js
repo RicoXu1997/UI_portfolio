@@ -113,10 +113,23 @@
     }
   }
 
+  function fitStage() {
+    var page = document.querySelector('.page.is-restored');
+    var s = 1;
+    if (page) {
+      var cs = getComputedStyle(page);
+      var w = page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var h = page.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (w > 10 && h > 10) s = Math.min(w / 1600, h / 900);
+    }
+    document.documentElement.style.setProperty('--page-fit', String(s));
+  }
+
   function scan() {
     var frames = document.querySelectorAll('.page iframe');
     for (var i = 0; i < frames.length; i++) attach(frames[i]);
     fitFrames();
+    fitStage();
   }
 
   function centerNav() {

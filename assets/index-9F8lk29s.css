@@ -5,9 +5,9 @@ html{scroll-snap-type:y mandatory;scroll-padding-top:var(--banner)}
 .module-head{display:none!important}
 .module{padding-top:var(--banner)}
 .page{height:calc(100dvh - var(--banner));min-height:calc(100dvh - var(--banner));scroll-snap-align:start;scroll-snap-stop:always}
-.page.is-restored{display:grid;grid-template:100% / 100%;place-items:center;padding:0 calc(clamp(12px,1.8vw,26px) + 104px) 0 clamp(12px,1.8vw,26px);background:#0b0f0c;overflow:hidden}
+.page.is-restored{display:grid;grid-template:100% / 100%;place-items:center;padding:14px calc(clamp(12px,1.8vw,26px) + 104px) 14px clamp(12px,1.8vw,26px);background:#0b0f0c;overflow:hidden}
 @media (max-width:1080px){.page.is-restored{padding-right:0}}
-.page.is-restored iframe{display:block;width:min(100%, calc((100dvh - var(--banner)) * 16 / 9));height:auto;aspect-ratio:16/9;max-height:100%;max-width:100%;border:0;background:#0b0f0c}
+.page.is-restored iframe{display:block;width:1600px;height:900px;max-width:none;max-height:none;aspect-ratio:auto;border:0;background:#0b0f0c;transform:scale(var(--page-fit,1));transform-origin:center center}
 /* mobile nav: no overlap, horizontal scroll */
 @media (max-width:760px){
   .banner-brand{flex:0 0 auto}
@@ -18,7 +18,7 @@ html{scroll-snap-type:y mandatory;scroll-padding-top:var(--banner)}
   html{scroll-snap-type:none}
   .page{height:auto;min-height:0}
   .page.is-restored{display:block;height:auto;background:transparent;padding:0}
-  .page.is-restored iframe{width:100%;height:auto;aspect-ratio:auto;max-height:none;display:block}
+  .page.is-restored iframe{width:100%;height:auto;aspect-ratio:auto;max-height:none;display:block;transform:none}
   .page img{max-height:none}
 }/* ===== static / interactive mode switch · liquid glass squircle ===== */
 .banner-meta{display:flex;align-items:center;gap:14px}
