@@ -42,6 +42,23 @@
     else if (d.kind === 'key') go(d.dir > 0 ? 1 : -1);
   });
 
+  /* Static (image) mode: pages have no iframe to forward from, so intercept
+     the wheel here and page by one screen. */
+  var wheelAcc = 0;
+  window.addEventListener('wheel', function (e) {
+    if (!document.querySelector('.page')) return;
+    if (!e.deltaY) return;
+    e.preventDefault();
+    var now = performance.now();
+    if (now < lockUntil) { wheelAcc = 0; return; }
+    wheelAcc += e.deltaY;
+    if (Math.abs(wheelAcc) >= 36) {
+      var dir = wheelAcc > 0 ? 1 : -1;
+      wheelAcc = 0;
+      go(dir);
+    }
+  }, { passive: false, capture: true });
+
   function isScrollable(el, win) {
     while (el && el !== win.document.body && el !== win.document.documentElement) {
       var cs = win.getComputedStyle(el);
