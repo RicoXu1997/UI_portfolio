@@ -6,6 +6,48 @@
 
   function isDynamic() { return !!window.__DYNAMIC__; }
 
+  function bannerH() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--banner');
+    var n = parseFloat(v);
+    return isNaN(n) ? 78 : n;
+  }
+
+  /* Remember which page is under the banner and how far into it we are. */
+  function capturePage() {
+    var ps = document.querySelectorAll('.page');
+    if (!ps.length) return null;
+    var b = bannerH(), best = null;
+    for (var i = 0; i < ps.length; i++) {
+      var r = ps[i].getBoundingClientRect();
+      if (r.top <= b + 4) best = { id: ps[i].id, offset: Math.max(0, b - r.top) };
+    }
+    if (!best) best = { id: ps[0].id, offset: 0 };
+    return best;
+  }
+
+  /* Mode switching can change page heights (especially the stacked mobile
+     document layout). Keep the captured page pinned until layout settles. */
+  function pinPage(pos) {
+    if (!pos) return;
+    var until = performance.now() + 4600;
+    var cancelled = false;
+    function cancel() { cancelled = true; }
+    window.addEventListener('wheel', cancel, { once: true, passive: true });
+    window.addEventListener('touchstart', cancel, { once: true, passive: true });
+    function step() {
+      if (cancelled || performance.now() > until) return;
+      var el = document.getElementById(pos.id);
+      if (el) {
+        var b = bannerH();
+        var top = el.getBoundingClientRect().top + window.pageYOffset;
+        var target = top - b + pos.offset;
+        if (Math.abs(window.pageYOffset - target) > 2) window.scrollTo(0, target);
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   function sync(sw) {
     var on = isDynamic();
     sw.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -15,6 +57,8 @@
   }
 
   function toggle(sw) {
+    var __pos = capturePage();
+    var __h0 = document.documentElement.scrollHeight;
     window.__DYNAMIC__ = !isDynamic();
     try { localStorage.setItem(KEY, window.__DYNAMIC__ ? 'dynamic' : 'static'); } catch (e) {}
     try {
@@ -29,6 +73,11 @@
     setTimeout(function () { sw.classList.remove('is-fluid'); }, 620);
     sync(sw);
     window.dispatchEvent(new Event('pf-mode'));
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (__pos && Math.abs(document.documentElement.scrollHeight - __h0) > 20) pinPage(__pos);
+      });
+    });
   }
 
   function mount() {
