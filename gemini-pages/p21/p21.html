@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>渔资采购系统商户平台 | PART.1</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Single deduplicated raster asset pool (embedded once in standalone HTML) -->
+  <div id="assetPool" hidden aria-hidden="true">
+    <img id="imgLoginBg" src="assets/login_3d_bg.jpg" alt="" />
+  </div>
+
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable SVG symbols: brand whale-tail logo & 3D shopping cart -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="whaleTailG" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3b82f6" />
+        <stop offset="55%" stop-color="#1d68e8" />
+        <stop offset="100%" stop-color="#1449b8" />
+      </linearGradient>
+      <linearGradient id="waveBowlG" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#2a86ff" />
+        <stop offset="50%" stop-color="#1d6ff2" />
+        <stop offset="100%" stop-color="#3ca2ff" />
+      </linearGradient>
+      <linearGradient id="cartBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4e8cff" />
+        <stop offset="55%" stop-color="#2962e8" />
+        <stop offset="100%" stop-color="#1b43b8" />
+      </linearGradient>
+      <linearGradient id="cartGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#cfe2ff" stop-opacity="0.96" />
+        <stop offset="100%" stop-color="#8bb8f8" stop-opacity="0.92" />
+      </linearGradient>
+      <linearGradient id="cartSide" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a5c8fb" />
+        <stop offset="100%" stop-color="#6b9ef2" />
+      </linearGradient>
+
+      <symbol id="brand-logo" viewBox="0 0 40 36">
+        <path d="M9 5.5 C12.5 9.2, 16.5 9.8, 20 11.4 C23.8 9.2, 28.5 7.4, 32.5 3.8 C31.8 9.8, 28 14.5, 22.8 16.5 C21.8 17, 21.8 18.8, 21.6 20.1 C20.4 20.6, 18.8 20.5, 17.8 19.8 C17.6 18.4, 17.4 16.8, 16 15.9 C11.4 13.8, 9 10.4, 9 5.5 Z" fill="url(#whaleTailG)" />
+        <path d="M12.5 8.5 C15.8 10.7, 18.4 11.5, 20.1 12.6 C23.2 11.1, 26.8 9.6, 29.5 7.2" fill="none" stroke="#93c5fd" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+        <path d="M4.2 22.8 C7.8 26.1, 11.4 22.6, 14.8 22.2 C18.2 21.8, 20.8 24.4, 24.4 22.5 C27.8 20.8, 30.8 23.6, 35.4 20.5 C32.6 28.8, 26.2 33.4, 18.9 33.4 C11.6 33.4, 6.2 29.2, 4.2 22.8 Z" fill="url(#waveBowlG)" />
+        <path d="M9.6 27.6 C14.5 30.4, 23 30.6, 28.8 26.8" fill="none" stroke="#bae6fd" stroke-width="1.05" stroke-linecap="round" opacity="0.6" />
+      </symbol>
+
+      <symbol id="cart-3d" viewBox="0 0 64 60">
+        <ellipse cx="33" cy="53.5" rx="15" ry="3.2" fill="#2962e8" opacity="0.14" />
+        <g>
+          <circle cx="23" cy="47.5" r="3.2" fill="#204bc4" />
+          <circle cx="23.8" cy="47.8" r="1.5" fill="#bfd8ff" />
+          <circle cx="37.5" cy="51.5" r="3.4" fill="#204bc4" />
+          <circle cx="38.3" cy="51.8" r="1.6" fill="#bfd8ff" />
+          <circle cx="48.5" cy="43.5" r="2.7" fill="#3a72ec" />
+          <circle cx="49" cy="43.7" r="1.2" fill="#d3e5ff" />
+        </g>
+        <path d="M12 16 L18 19.5 L19.5 41.5 L37.5 49 L52.5 39 L44 35" fill="none" stroke="url(#cartBlue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M11 16 L24.5 9 L31 12.6 L31 21" fill="none" stroke="url(#cartBlue)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M12.5 15.2 L24.5 9.2" fill="none" stroke="#9ec5ff" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
+        <polygon points="19.5,24 34,17 53,26 39,34.5" fill="#7aaaf5" opacity="0.72" />
+        <polygon points="19.5,24 39,34.5 38.5,45.5 21.5,36.5" fill="url(#cartSide)" stroke="#4f85ee" stroke-width="0.8" stroke-linejoin="round" />
+        <polygon points="39,34.5 53,26 50.8,37.2 38.5,45.5" fill="url(#cartGlass)" stroke="#4f85ee" stroke-width="0.8" stroke-linejoin="round" />
+        <g stroke="#2962e8" stroke-width="1.5" stroke-linecap="round" opacity="0.48">
+          <line x1="24.5" y1="29.5" x2="25.2" y2="35.8" />
+          <line x1="28.8" y1="31.8" x2="29.3" y2="38.2" />
+          <line x1="33.2" y1="34.2" x2="33.5" y2="40.6" />
+        </g>
+        <g stroke="#2962e8" stroke-width="1.5" stroke-linecap="round" opacity="0.58">
+          <line x1="42.5" y1="34.5" x2="41.8" y2="41.2" />
+          <line x1="46.1" y1="32.4" x2="45.2" y2="39.0" />
+          <line x1="49.3" y1="30.4" x2="48.3" y2="36.8" />
+        </g>
+        <polygon points="18.5,23.5 34.2,16 54.4,25.6 39,34.8" fill="none" stroke="url(#cartBlue)" stroke-width="3.6" stroke-linejoin="round" />
+        <polyline points="20,23.3 39,34 53,25.8" fill="none" stroke="#a6cbff" stroke-width="1" stroke-linecap="round" opacity="0.68" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- Split architectural backdrop (59.69% light : 40.31% deep slate-plum) -->
+    <div class="bg-split" aria-hidden="true">
+      <div class="bg-left"></div>
+      <div class="bg-right">
+        <svg class="bg-waves" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+          <g class="wave-ring-group" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1.25">
+            <circle cx="490" cy="400" r="165" />
+            <circle cx="490" cy="400" r="222" />
+            <circle cx="490" cy="400" r="280" />
+            <circle cx="490" cy="400" r="340" />
+            <circle cx="490" cy="400" r="405" />
+            <circle cx="490" cy="400" r="472" />
+            <circle cx="235" cy="790" r="210" />
+            <circle cx="235" cy="790" r="270" />
+            <circle cx="235" cy="790" r="335" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Editorial Corner Marks -->
+    <div class="corner-tl anim-left" aria-hidden="true">
+      <span class="dot-solid"></span>
+      <span class="dot-soft"></span>
+      <span class="corner-text">LUCKY 2025</span>
+      <svg class="corner-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+        <polyline points="4,9.5 9.5,9.5 9.5,4" />
+      </svg>
+    </div>
+
+    <div class="corner-tr anim-right" aria-hidden="true">PART.1</div>
+    <div class="corner-bl anim-left" aria-hidden="true">MINI PROGRAMS</div>
+
+    <!-- ==================== LEFT EDITORIAL COPY ==================== -->
+    <section class="hero-copy" aria-label="项目简介">
+      <header class="title-row anim-left">
+        <h1 class="hero-title">渔资采购系统商户平台</h1>
+        <svg class="hero-cart" viewBox="0 0 64 60" aria-hidden="true">
+          <use href="#cart-3d" />
+        </svg>
+      </header>
+
+      <p class="hero-desc anim-left">
+        渔资采购系统商户平台是专为渔业生产资料交易打造的数字化服务平台。它以整合渔需物资供需资源为核心，为商户提供一站式全流程经营管理服务。平台支持饲料、渔具、渔药等各类渔资商品的在线上架、库存管理、订单处理，同时配备智能数据分析工具，帮助商户精准把握市场需求、优化采购与销售策略。此外，平台还提供安全可靠的在线支付、物流追踪功能，以及实时的行业资讯和政策解读，助力商户高效拓展业务、提升竞争力，推动渔业产业数字化升级，实现降本增效与可持续发展。
+      </p>
+
+      <div class="accent-diamonds anim-left" id="accentDiamonds" role="button" tabindex="0" data-tip="点击展开正视全屏交互预览 (F)" aria-label="展开正视预览">
+        <svg viewBox="0 0 46 30" aria-hidden="true">
+          <polygon class="ad-left" points="16,3 28,15 16,27 4,15" fill="#4f6ef7" />
+          <polygon class="ad-right" points="30,3 42,15 30,27 18,15" fill="#00d59e" />
+          <polygon class="ad-mix" points="23,10 28,15 23,20 18,15" fill="#1aa2d9" opacity="0.58" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT 3D STUDIO DISPLAY (EXACT CAD STAND + UPWARD TILT) ==================== -->
+    <section class="hardware-layer" id="hardwareLayer" aria-label="商户平台登录界面展示">
+      <!-- Precision CAD Vector Apple Studio Display L-Stand (straddles 59.69% vertical seam exactly!) -->
+      <svg class="studio-stand-svg" id="studioStand" viewBox="0 0 560 320" fill="none" aria-hidden="true">
+        <defs>
+          <!-- Matte anodized silver aluminum front face -->
+          <linearGradient id="stFace" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#dfe2e7" />
+            <stop offset="28%" stop-color="#d5d9df" />
+            <stop offset="68%" stop-color="#cfd3da" />
+            <stop offset="100%" stop-color="#c9ced6" />
+          </linearGradient>
+          <!-- Soft ambient occlusion directly beneath the monitor chin -->
+          <linearGradient id="stTopAO" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1b1d26" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#1b1d26" stop-opacity="0" />
+          </linearGradient>
+          <!-- Machined right-side thickness bevel -->
+          <linearGradient id="stRightEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b4bac4" />
+            <stop offset="55%" stop-color="#a5acb7" />
+            <stop offset="100%" stop-color="#c3c8d1" />
+          </linearGradient>
+          <!-- Curved internal L-bend horizontal specular reflection -->
+          <linearGradient id="stBend" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#cfd3da" stop-opacity="0" />
+            <stop offset="32%" stop-color="#f2f4f7" stop-opacity="0.9" />
+            <stop offset="58%" stop-color="#b2b7c0" stop-opacity="0.95" />
+            <stop offset="82%" stop-color="#8a909b" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#d4d8df" stop-opacity="0.95" />
+          </linearGradient>
+          <!-- Footplate front machined edge specular gradient -->
+          <linearGradient id="stFootFront" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#b9bfc8" />
+            <stop offset="3%" stop-color="#e7eaee" />
+            <stop offset="48%" stop-color="#e2e5ea" />
+            <stop offset="58%" stop-color="#eceef2" />
+            <stop offset="62%" stop-color="#c9ced6" />
+            <stop offset="67%" stop-color="#d5d9e0" />
+            <stop offset="96%" stop-color="#c1c6cf" />
+            <stop offset="100%" stop-color="#a5acb6" />
+          </linearGradient>
+          <!-- 3D inner cylindrical barrel of circular cable pass-through hole -->
+          <linearGradient id="holeBarrel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e3e6eb" />
+            <stop offset="28%" stop-color="#a0a6b0" />
+            <stop offset="58%" stop-color="#4e535d" />
+            <stop offset="100%" stop-color="#2c2e38" />
+          </linearGradient>
+          <!-- Crisp horizon floor reflection shadow extending gently onto white left half -->
+          <linearGradient id="floorLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0f141e" stop-opacity="0" />
+            <stop offset="34%" stop-color="#0f141e" stop-opacity="0.16" />
+            <stop offset="62%" stop-color="#0f141e" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#0f141e" stop-opacity="0" />
+          </linearGradient>
+          <!-- True transparent hole mask so the REAL page backdrop shows straight through! -->
+          <mask id="standHoleMask">
+            <rect x="0" y="0" width="560" height="320" fill="#ffffff" />
+            <ellipse cx="290" cy="30" rx="33" ry="33" fill="#000000" />
+          </mask>
+          <mask id="barrelClip">
+            <ellipse cx="290" cy="30" rx="33" ry="33" fill="#ffffff" />
+            <ellipse cx="301" cy="24" rx="28" ry="29" fill="#000000" />
+          </mask>
+        </defs>
+
+        <!-- Ground contact horizon shadow line (extending gently left across white split) -->
+        <rect x="0" y="294" width="520" height="2" fill="url(#floorLineGrad)" />
+        <ellipse cx="256" cy="296" rx="224" ry="7" fill="#0d0f18" opacity="0.26" />
+
+        <!-- 3D recessed inner barrel rim on the left wall of the circular pass-through cutout -->
+        <rect x="250" y="0" width="80" height="70" fill="url(#holeBarrel)" mask="url(#barrelClip)" />
+
+        <!-- Right-side machined aluminum thickness bevel curving smoothly into footplate right end -->
+        <path
+          d="M423 12 L434 11 L460 272 C461 280, 466 283, 474 283 L477 283 C479 283, 480 284.5, 480 286.5 L480 293 C480 294.2, 479 295, 477.5 295 L455 295 L423 12 Z"
+          fill="url(#stRightEdge)"
+        />
+
+        <!-- Main anodized silver front face leaning gently back-right (with TRUE transparent cable hole) -->
+        <g mask="url(#standHoleMask)">
+          <path
+            d="M174 24 L424 12 L451 271 C452 278, 449 282, 440 282 L197 282 C201 278, 202 273, 201 267 L174 24 Z"
+            fill="url(#stFace)"
+          />
+          <!-- Ambient occlusion cast by monitor underside -->
+          <polygon points="174,24 424,12 429,56 178,66" fill="url(#stTopAO)" />
+          <!-- Subtle left-edge bright machined highlight -->
+          <line x1="175" y1="24" x2="201" y2="270" stroke="#f3f5f8" stroke-width="1.3" opacity="0.7" />
+          <!-- Subtle concave curve highlight near the bottom L-bend -->
+          <path d="M196 258 L449 258 L452 282 L192 282 Z" fill="url(#stBend)" />
+        </g>
+
+        <!-- Fine bright edge glint along lower-left arc of circular cable hole -->
+        <path d="M259 38 A33 33 0 0 0 315 51" stroke="#f0f2f6" stroke-width="1.1" opacity="0.6" />
+
+        <!-- Left-protruding horizontal footplate straddling the 59.69% vertical split seam -->
+        <rect x="64" y="281.5" width="415" height="12.5" rx="2" fill="url(#stFootFront)" />
+        <!-- Crisp top chamfer reflection along footplate -->
+        <line x1="66" y1="282.3" x2="476" y2="282.3" stroke="#ffffff" stroke-width="1.15" opacity="0.78" />
+        <!-- Soft dark shading right at bottom rubber pad -->
+        <rect x="70" y="293.8" width="230" height="2" rx="0.8" fill="#181a22" opacity="0.88" />
+        <rect x="300" y="293.8" width="174" height="1.6" rx="0.6" fill="#1b1d26" opacity="0.52" />
+      </svg>
+
+      <!-- Detached soft ambient shadow behind monitor (NEVER filter: drop-shadow on 3D screen!) -->
+      <div class="display-shadow" id="displayShadow" aria-hidden="true"></div>
+
+      <!-- Exact Low-Angle Upward 3D Apple Studio Display -->
+      <div class="display-stage" id="displayStage">
+        <div class="display-body" id="displayBody">
+          <!-- Thick CNC brushed-aluminum right side wall -->
+          <div class="alum-side-right" aria-hidden="true"></div>
+          <!-- Precision CNC brushed-aluminum bottom underside chin with speaker grille dots! -->
+          <div class="alum-chin-bottom" aria-hidden="true">
+            <span class="vent-dots"></span>
+          </div>
+
+          <!-- Glossy black glass front bezel -->
+          <div class="display-bezel" id="displayBezel">
+            <button type="button" class="webcam-dot" id="btnExpand" data-tip="正视放大体验商户平台 (F)" aria-label="正视放大预览"></button>
+
+            <!-- Crisp, zero-blur LIVE interactive 16:9 web screen -->
+            <div class="web-screen" id="webScreen">
+              <img class="screen-bg" data-asset="loginBg" alt="" aria-hidden="true" />
+
+              <!-- Subtle alive ambient isometric circuit pulses & glow over 3D cloud art -->
+              <svg class="screen-ambient-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="shieldAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28" />
+                    <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="dbAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#00d59e" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                  </radialGradient>
+                  <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="3.5" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
+                <!-- Soft breathing halos around the 3D shield & database cylinder -->
+                <circle class="aura-pulse aura-1" cx="775" cy="395" r="108" fill="url(#shieldAura)" />
+                <circle class="aura-pulse aura-2" cx="950" cy="545" r="84" fill="url(#dbAura)" />
+                <!-- Whisper-quiet traveling energy pulses along right circuit channels -->
+                <path id="sigPath1" d="M490 720 L740 500 L795 450 L920 390 L1035 335" fill="none" stroke="#3b82f6" stroke-opacity="0.16" stroke-width="2" />
+                <path id="sigPath2" d="M620 720 L840 590 L945 535 L1085 455 L1190 400" fill="none" stroke="#00c49a" stroke-opacity="0.14" stroke-width="1.8" />
+                <circle r="4.2" fill="#3b82f6" filter="url(#dotGlow)" opacity="0.85">
+                  <animateMotion dur="4.2s" repeatCount="indefinite" path="M490 720 L740 500 L795 450 L920 390 L1035 335" />
+                </circle>
+                <circle r="3.6" fill="#00d59e" filter="url(#dotGlow)" opacity="0.82">
+                  <animateMotion dur="5.1s" begin="1.4s" repeatCount="indefinite" path="M620 720 L840 590 L945 535 L1085 455 L1190 400" />
+                </circle>
+                <circle r="3.2" fill="#60a5fa" filter="url(#dotGlow)" opacity="0.72">
+                  <animateMotion dur="4.8s" begin="2.7s" repeatCount="indefinite" path="M1035 335 L920 390 L795 450 L740 500 L490 720" />
+                </circle>
+              </svg>
+
+              <!-- Diagonal glass reflection sweep on entrance / replay -->
+              <div class="screen-sheen" aria-hidden="true"></div>
+              <!-- Dynamic mouse-follow subtle specular glare -->
+              <div class="screen-glare" id="screenGlare" aria-hidden="true"></div>
+
+              <!-- View A: Crisp High-Contrast Live Login Portal -->
+              <div class="portal-login" id="portalLogin">
+                <div class="portal-col">
+                  <div class="portal-brand">
+                    <svg class="brand-ic" viewBox="0 0 40 36" aria-hidden="true">
+                      <use href="#brand-logo" />
+                    </svg>
+                    <span class="brand-name">渔资采购系统商户平台</span>
+                  </div>
+
+                  <form class="login-card" id="inlineLoginForm" novalidate>
+                    <h2 class="lc-title">欢迎登录</h2>
+
+                    <label class="lc-field anim-field f-1">
+                      <span class="lc-label">账号</span>
+                      <span class="lc-input-box">
+                        <input type="text" name="username" value="admin" autocomplete="off" placeholder="请输入您的账号" aria-label="账号" />
+                      </span>
+                    </label>
+
+                    <label class="lc-field anim-field f-2">
+                      <span class="lc-label">密码</span>
+                      <span class="lc-input-box">
+                        <input type="password" name="password" value="" autocomplete="off" placeholder="请输入您的密码" aria-label="密码" />
+                        <button type="button" class="eye-btn" data-toggle-pw data-tip="显示 / 隐藏密码" aria-label="切换密码可见性">
+                          <svg class="eye-closed" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 5.5c2 3.2 4.5 4.8 7 4.8s5-1.6 7-4.8" />
+                            <line x1="4.8" y1="8.8" x2="3.6" y2="11" />
+                            <line x1="9" y1="10.3" x2="9" y2="12.6" />
+                            <line x1="13.2" y1="8.8" x2="14.4" y2="11" />
+                          </svg>
+                          <svg class="eye-open" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" hidden>
+                            <path d="M1.5 7s2.8-4.8 7.5-4.8S16.5 7 16.5 7s-2.8 4.8-7.5 4.8S1.5 7 1.5 7Z" />
+                            <circle cx="9" cy="7" r="2.2" />
+                          </svg>
+                        </button>
+                      </span>
+                    </label>
+
+                    <div class="lc-field anim-field f-3">
+                      <span class="lc-label">验证码</span>
+                      <div class="lc-cap-row">
+                        <span class="lc-input-box">
+                          <input type="text" name="captcha" maxlength="4" autocomplete="off" placeholder="请输入您的验证码" aria-label="验证码" />
+                        </span>
+                        <button type="button" class="cap-canvas-btn" data-refresh-cap data-tip="点击刷新验证码" aria-label="刷新图形验证码">
+                          <svg class="cap-svg" viewBox="0 0 74 26" aria-hidden="true"></svg>
+                        </button>
+                        <button type="button" class="cap-ref-btn" data-refresh-cap data-tip="换一张验证码" aria-label="换一张">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7" />
+                            <polyline points="12.5 2 12.6 4.7 9.9 4.6" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="lc-opts anim-field f-4">
+                      <label class="lc-remember">
+                        <input type="checkbox" name="remember" />
+                        <span>记住密码</span>
+                      </label>
+                      <button type="button" class="lc-forgot" data-forgot data-tip="查看演示账号提示">忘记密码</button>
+                    </div>
+
+                    <div class="lc-msg" role="status" aria-live="polite"></div>
+
+                    <button type="submit" class="lc-submit anim-field f-5" data-tip="体验登录商户工作台">
+                      <span>登录</span>
+                      <i class="btn-shimmer" aria-hidden="true"></i>
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- View B: Logged-In Minimalist Merchant Workspace Preview -->
+              <div class="portal-dash" id="portalDash" hidden>
+                <header class="dash-top">
+                  <div class="dash-brand">
+                    <svg class="brand-ic-sm" viewBox="0 0 40 36" aria-hidden="true"><use href="#brand-logo" /></svg>
+                    <span>渔资采购系统商户平台</span>
+                  </div>
+                  <div class="dash-user">
+                    <span class="dash-dot"></span>
+                    <span class="dash-uname" data-user-label>admin</span>
+                    <button type="button" class="dash-logout" data-logout data-tip="返回登录页面">退出登录</button>
+                  </div>
+                </header>
+
+                <div class="dash-body">
+                  <div class="dash-kpis">
+                    <div class="dk-card">
+                      <span class="dk-k">在售渔资</span>
+                      <strong class="dk-v" data-kpi-target="128">128</strong>
+                    </div>
+                    <div class="dk-card">
+                      <span class="dk-k">今日订单</span>
+                      <strong class="dk-v is-blue" data-kpi-target="46">46</strong>
+                    </div>
+                    <div class="dk-card">
+                      <span class="dk-k">待发货</span>
+                      <strong class="dk-v is-amber" data-kpi-target="9">9</strong>
+                    </div>
+                    <div class="dk-card">
+                      <span class="dk-k">本月成交</span>
+                      <strong class="dk-v is-mint" data-kpi-prefix="¥" data-kpi-target="18.6" data-kpi-suffix="万">¥18.6万</strong>
+                    </div>
+                  </div>
+
+                  <div class="dash-panel">
+                    <div class="dp-tabs" role="tablist">
+                      <button type="button" class="dp-tab is-on" data-dash-tab="stock">库存概况</button>
+                      <button type="button" class="dp-tab" data-dash-tab="orders">最新订单</button>
+                      <button type="button" class="dp-tab" data-dash-tab="logistics">物流追踪</button>
+                    </div>
+                    <div class="dp-content" data-dash-content></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== STRAIGHT-ON FULLSCREEN 16:9 PREVIEW MODAL ==================== -->
+  <div class="stage-modal" id="stageModal" role="dialog" aria-modal="true" aria-label="渔资采购系统商户平台正视预览" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-box">
+      <div class="modal-frame">
+        <div class="modal-viewport" id="modalViewport">
+          <img class="screen-bg" data-asset="loginBg" alt="" aria-hidden="true" />
+          <div class="portal-login" id="modalLogin"></div>
+          <div class="portal-dash" id="modalDash" hidden></div>
+        </div>
+      </div>
+      <button type="button" class="modal-close" id="modalClose" data-tip="关闭正视预览 (Esc)" aria-label="关闭预览">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="5" y1="5" x2="15" y2="15" />
+          <line x1="15" y1="5" x2="5" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户动机 · 汇智农小程序</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet top-right utility buttons (max 2) -->
+  <div class="tools-bar" aria-label="页面工具">
+    <button
+      type="button"
+      id="replayBtn"
+      class="tool-btn"
+      data-tip="重播入场动画 (R)"
+      aria-label="重播入场动画"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.5 11.5 A7.5 7.5 0 1 1 6.7 16.9" />
+        <path d="M4.5 7.2 V11.6 H8.9" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="themeBtn"
+      class="tool-btn"
+      data-tip="切换左侧明暗画布 (T)"
+      aria-label="切换左侧明暗画布"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" />
+        <path d="M12 4.5 A7.5 7.5 0 0 1 12 19.5 Z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <main class="stage">
+    <!-- Hand-drawn mint curved arrow bridging BEFORE -> AFTER -->
+    <svg class="seam-arrow" viewBox="0 0 164 72" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-seam12" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#19c48c" />
+          <stop offset="100%" stop-color="#3af2b4" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M 11 45 C 40 37 78 27 124 16 M 11 45 L 18 59 C 46 44 82 31 124 16"
+        stroke="url(#g-seam12)"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M 74 14 C 98 14 120 13 149 10 C 126 24 106 35 90 48"
+        stroke="url(#g-seam12)"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <!-- ================= Left Light Panel (47.07%) ================= -->
+    <section class="panel-left" aria-labelledby="pageTitle">
+      <div class="left-grid">
+        <!-- Sub-col 1: 用户动机 + 4-step deduction flow -->
+        <div class="left-story" data-anim>
+          <div class="story-top">
+            <header class="page-header">
+              <h1 id="pageTitle" class="page-title">用户动机</h1>
+              <svg class="title-diamonds" viewBox="0 0 42 28" aria-hidden="true">
+                <g class="diamond-back">
+                  <polygon points="27,3 38,14 27,25 16,14" fill="#cfc3fb" />
+                </g>
+                <g class="diamond-front">
+                  <polygon points="15,3 26,14 15,25 4,14" fill="#7855fa" />
+                </g>
+              </svg>
+            </header>
+
+            <span class="title-accent-bar" aria-hidden="true"></span>
+
+            <p class="story-copy">
+              在用户进入功能页面时，思考用户浏览的视觉流程，通过用户从上到下的浏览顺序，按照功能的优先级排布，优化每个模块的用户体验，并保持页面的简洁设计避免影响用户的选择判断，提升用户使用产品的愉悦体验。
+            </p>
+          </div>
+
+          <!-- 4-Step Interactive Flow -->
+          <div class="flow-steps" aria-label="设计推导步骤">
+            <button type="button" class="flow-step" data-focus="before" data-tip="对照优化前线框原型" aria-pressed="false">
+              动机判断
+            </button>
+            <svg class="flow-arrow" viewBox="0 0 16 32" fill="none" aria-hidden="true">
+              <line x1="8" y1="2" x2="8" y2="27" stroke="#c3baf2" stroke-width="1.15" />
+              <path d="M4.5 24 L8 28.5 L11.5 24" stroke="#c3baf2" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <button type="button" class="flow-step" data-focus="focus" data-tip="联动高亮首层聚焦区" aria-pressed="false">
+              功能分析
+            </button>
+            <svg class="flow-arrow" viewBox="0 0 16 32" fill="none" aria-hidden="true">
+              <line x1="8" y1="2" x2="8" y2="27" stroke="#c3baf2" stroke-width="1.15" />
+              <path d="M4.5 24 L8 28.5 L11.5 24" stroke="#c3baf2" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <button type="button" class="flow-step" data-focus="snap" data-tip="联动高亮图片抓拍区" aria-pressed="false">
+              设计策略
+            </button>
+            <svg class="flow-arrow" viewBox="0 0 16 32" fill="none" aria-hidden="true">
+              <line x1="8" y1="2" x2="8" y2="27" stroke="#c3baf2" stroke-width="1.15" />
+              <path d="M4.5 24 L8 28.5 L11.5 24" stroke="#c3baf2" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <button type="button" class="flow-step" data-focus="alert" data-tip="联动高亮异常预警区" aria-pressed="false">
+              事件达成
+            </button>
+          </div>
+
+          <!-- Editorial 设计推导 mark -->
+          <div class="deduce-mark">
+            <span class="deduce-title-wrap">
+              <svg class="deduce-loop" viewBox="0 0 88 46" fill="none" aria-hidden="true">
+                <path
+                  d="M 54 6 C 24 4 4 17 5 29 C 6 40 28 43 52 38 C 72 34 83 22 77 12 C 72 4 48 2 32 7"
+                  stroke="#e86b66"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="deduce-text">设计推导</span>
+            </span>
+            <svg class="deduce-rule" viewBox="0 0 240 8" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M 0 6 H 238 L 234 2" stroke="#e86b66" stroke-width="1.1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Sub-col 2: BEFORE Low-Fidelity Prototype -->
+        <div class="before-col" data-anim>
+          <span class="before-label">BEFORE</span>
+
+          <div id="beforeWireframe" class="wireframe" data-tip="优化前 · 传统监控线框稿">
+            <div class="wf-status">
+              <span class="wf-st-grp">
+                <svg viewBox="0 0 16 10" fill="currentColor" aria-hidden="true">
+                  <rect x="0.5" y="6.8" width="2.2" height="2.7" rx="0.4" />
+                  <rect x="4" y="4.8" width="2.2" height="4.7" rx="0.4" />
+                  <rect x="7.5" y="2.8" width="2.2" height="6.7" rx="0.4" />
+                  <rect x="11" y="0.8" width="2.2" height="8.7" rx="0.4" />
+                </svg>
+                <span>中国移动</span>
+              </span>
+              <span>下午2:00</span>
+              <span class="wf-st-grp">
+                <span>100%</span>
+                <svg viewBox="0 0 20 10" fill="currentColor" aria-hidden="true">
+                  <rect x="0.6" y="1.2" width="16" height="7.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1" />
+                  <rect x="2.1" y="2.6" width="13" height="4.8" rx="0.8" />
+                  <rect x="17.4" y="3.5" width="1.5" height="3" rx="0.6" opacity="0.55" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="wf-nav">
+              <svg class="wf-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.5 3.2 L5.5 8 L10.5 12.8" />
+              </svg>
+              <span class="wf-nav-title">养殖监控</span>
+              <span class="wf-capsule" aria-hidden="true">
+                <svg viewBox="0 0 20 12" fill="currentColor">
+                  <circle cx="4" cy="6" r="1.5" />
+                  <circle cx="10" cy="6" r="2.2" />
+                  <circle cx="16" cy="6" r="1.5" />
+                </svg>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="8" cy="8" r="5.5" />
+                  <circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="wf-dev-row">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
+                <line x1="2" y1="8.5" x2="14" y2="8.5" />
+              </svg>
+              <span>监控设备2293994333 ⌄</span>
+              <span class="wf-online">• 在线</span>
+              <span class="wf-flag" aria-hidden="true">3</span>
+            </div>
+
+            <div class="wf-body">
+              <div class="wf-sec-row"><span>实时监控</span></div>
+
+              <div class="wf-cam-box">
+                <div class="wf-cam-inner">
+                  <svg viewBox="0 0 200 116" preserveAspectRatio="none" aria-hidden="true">
+                    <rect width="200" height="116" fill="#ffffff" />
+                    <circle cx="118" cy="26" r="11" fill="#c7cacd" />
+                    <polygon points="4,116 4,62 56,28 112,72 152,44 196,74 196,116" fill="#929598" />
+                  </svg>
+                </div>
+                <div class="wf-cam-bar">
+                  <span>监控名称</span>
+                  <span>2024-08-11 10:10:10</span>
+                </div>
+              </div>
+
+              <div class="wf-actions">
+                <span class="wf-act">
+                  <span class="wf-act-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="8" r="2.2" fill="#a2a6aa"/><polygon points="2,21 9,11 14,16 18,12 22,21" fill="#7c8084"/></svg>
+                  </span>
+                  <span>智能监测</span>
+                </span>
+                <span class="wf-act">
+                  <span class="wf-act-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="8" r="2.2" fill="#a2a6aa"/><polygon points="2,21 9,11 14,16 18,12 22,21" fill="#7c8084"/></svg>
+                  </span>
+                  <span>手动抓捕</span>
+                </span>
+                <span class="wf-act">
+                  <span class="wf-act-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="8" r="2.2" fill="#a2a6aa"/><polygon points="2,21 9,11 14,16 18,12 22,21" fill="#7c8084"/></svg>
+                  </span>
+                  <span>历史画面</span>
+                </span>
+                <span class="wf-act">
+                  <span class="wf-act-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="8" r="2.2" fill="#a2a6aa"/><polygon points="2,21 9,11 14,16 18,12 22,21" fill="#7c8084"/></svg>
+                  </span>
+                  <span>监控设置</span>
+                </span>
+                <span class="wf-flag" aria-hidden="true">4</span>
+              </div>
+
+              <div class="wf-sec-row">
+                <span>图片抓拍</span>
+                <span class="wf-sec-more">历史记录&gt;&gt;</span>
+              </div>
+
+              <div class="wf-snap-grid" aria-hidden="true">
+                <div class="wf-snap-box">
+                  <svg viewBox="0 0 120 68" preserveAspectRatio="none"><rect width="120" height="68" fill="#fff"/><circle cx="72" cy="18" r="7" fill="#c7cacd"/><polygon points="2,68 34,20 68,46 92,30 118,50 118,68" fill="#8f9397"/></svg>
+                  <span class="wf-snap-time">2024-06-11 10:10:10</span>
+                </div>
+                <div class="wf-snap-box">
+                  <svg viewBox="0 0 120 68" preserveAspectRatio="none"><rect width="120" height="68" fill="#fff"/><circle cx="72" cy="18" r="7" fill="#c7cacd"/><polygon points="2,68 34,20 68,46 92,30 118,50 118,68" fill="#8f9397"/></svg>
+                  <span class="wf-snap-time">2024-06-11 10:10:10</span>
+                </div>
+                <div class="wf-snap-box">
+                  <svg viewBox="0 0 120 68" preserveAspectRatio="none"><rect width="120" height="68" fill="#fff"/><circle cx="72" cy="18" r="7" fill="#c7cacd"/><polygon points="2,68 34,20 68,46 92,30 118,50 118,68" fill="#8f9397"/></svg>
+                  <span class="wf-snap-time">2024-06-11 10:10:10</span>
+                </div>
+                <div class="wf-snap-box">
+                  <svg viewBox="0 0 120 68" preserveAspectRatio="none"><rect width="120" height="68" fill="#fff"/><circle cx="72" cy="18" r="7" fill="#c7cacd"/><polygon points="2,68 34,20 68,46 92,30 118,50 118,68" fill="#8f9397"/></svg>
+                  <span class="wf-snap-time">2024-06-11 10:10:10</span>
+                </div>
+              </div>
+
+              <div class="wf-alarm-title">报警名称</div>
+              <div class="wf-alarm-desc">报警详情报警详情报警详情报警详情报警详情报警详情</div>
+              <div class="wf-alarm-btn">联系负责人</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Right Dark Panel (52.93%) ================= -->
+    <section class="panel-right" aria-label="优化后方案与结构拆解">
+      <div id="rightStage" class="right-stage">
+        <!-- Auto-synced dashed mint leader lines -->
+        <svg id="leaderSvg" class="leader-svg" aria-hidden="true"></svg>
+
+        <!-- Sub-col 1: 3 Blueprint Diagrams -->
+        <div class="bp-col" data-anim>
+          <!-- Blueprint 1: 首层聚焦 -->
+          <button
+            type="button"
+            class="bp-card"
+            data-focus="focus"
+            data-tip="点击高亮首层监控与功能区"
+            aria-pressed="false"
+          >
+            <span id="bp-focus-box" class="bp-diagram">
+              <svg viewBox="0 0 236 122" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bp12-g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="rgba(30,215,152,0.28)" />
+                    <stop offset="100%" stop-color="rgba(16,108,88,0.2)" />
+                  </linearGradient>
+                </defs>
+                <!-- Top wide monitor band -->
+                <rect x="0.5" y="0.5" width="235" height="72" rx="3" fill="url(#bp12-g)" stroke="rgba(36,224,160,0.34)" stroke-width="0.9" />
+                <!-- Target crosshair reticle -->
+                <g stroke="#26e8a6" fill="none">
+                  <circle cx="118" cy="36.5" r="14" stroke-width="1" stroke-dasharray="12 6" opacity="0.7" />
+                  <circle cx="118" cy="36.5" r="9.5" stroke-width="1.2" opacity="0.92" />
+                  <line x1="118" y1="19" x2="118" y2="31" stroke-width="1.2" />
+                  <line x1="118" y1="42" x2="118" y2="54" stroke-width="1.2" />
+                  <line x1="100.5" y1="36.5" x2="112.5" y2="36.5" stroke-width="1.2" />
+                  <line x1="123.5" y1="36.5" x2="135.5" y2="36.5" stroke-width="1.2" />
+                  <circle cx="118" cy="36.5" r="1.8" fill="#26e8a6" stroke="none" />
+                </g>
+                <!-- Lower 3 feature strips -->
+                <rect x="0.5" y="77" width="75" height="44" rx="2.5" fill="rgba(18,108,88,0.18)" stroke="rgba(36,224,160,0.2)" stroke-width="0.8" />
+                <rect x="80.5" y="77" width="75" height="44" rx="2.5" fill="rgba(18,108,88,0.18)" stroke="rgba(36,224,160,0.2)" stroke-width="0.8" />
+                <rect x="160.5" y="77" width="75" height="44" rx="2.5" fill="rgba(18,108,88,0.18)" stroke="rgba(36,224,160,0.2)" stroke-width="0.8" />
+              </svg>
+            </span>
+            <span class="bp-caption">
+              <span class="bp-dot" aria-hidden="true"></span>
+              <span>首层聚焦：通过呈现关键功能点，增强用户对固定区域的认知。</span>
+            </span>
+          </button>
+
+          <!-- Blueprint 2: 多种操作 -->
+          <button
+            type="button"
+            class="bp-card"
+            data-focus="snap"
+            data-tip="点击高亮横向图片抓拍区"
+            aria-pressed="false"
+          >
+            <span id="bp-snap-box" class="bp-diagram">
+              <svg viewBox="0 0 236 48" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="74" height="47" rx="3" fill="url(#bp12-g)" stroke="rgba(36,224,160,0.34)" stroke-width="0.9" />
+                <rect x="81" y="0.5" width="74" height="47" rx="3" fill="rgba(22,134,108,0.2)" stroke="rgba(36,224,160,0.24)" stroke-width="0.85" />
+                <rect x="161.5" y="0.5" width="74" height="47" rx="3" fill="rgba(18,112,90,0.14)" stroke="rgba(36,224,160,0.16)" stroke-width="0.8" />
+              </svg>
+            </span>
+            <span class="bp-caption">
+              <span class="bp-dot" aria-hidden="true"></span>
+              <span>多种操作：既可直接左滑或点击更多按钮查看剩余图片抓拍，方便用户在不同情况下进行多种操作。</span>
+            </span>
+          </button>
+
+          <!-- Blueprint 3: 阅读分层 -->
+          <button
+            type="button"
+            class="bp-card"
+            data-focus="alert"
+            data-tip="点击高亮异常信息分层区"
+            aria-pressed="false"
+          >
+            <span id="bp-alert-box" class="bp-diagram">
+              <svg viewBox="0 0 236 48" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="235" height="47" rx="3" fill="url(#bp12-g)" stroke="rgba(36,224,160,0.34)" stroke-width="0.9" />
+                <circle cx="23" cy="24" r="11" fill="rgba(36,224,160,0.28)" />
+                <circle cx="23" cy="24" r="6.5" fill="rgba(36,224,160,0.58)" />
+                <g fill="none" stroke="#26e8a6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 74 11 L 87 24 L 74 37" opacity="0.24" />
+                  <path d="M 92 11 L 105 24 L 92 37" opacity="0.4" />
+                  <path d="M 110 11 L 123 24 L 110 37" opacity="0.58" />
+                  <path d="M 128 11 L 141 24 L 128 37" opacity="0.78" />
+                  <path d="M 146 11 L 159 24 L 146 37" opacity="0.96" />
+                </g>
+              </svg>
+            </span>
+            <span class="bp-caption">
+              <span class="bp-dot" aria-hidden="true"></span>
+              <span>阅读分层：降低视觉疲劳，提升阅读节奏。</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Sub-col 2: AFTER Hero iPhone -->
+        <div class="after-col" data-anim>
+          <h2 class="after-title">AFTER</h2>
+
+          <div class="iphone" aria-label="优化后苗情监测小程序界面">
+            <div class="iphone-bezel">
+              <div class="iphone-screen">
+                <div class="iphone-notch" aria-hidden="true">
+                  <span class="notch-speaker"></span>
+                  <span class="notch-cam"></span>
+                </div>
+
+                <div class="mp-top">
+                  <div class="ios-status" aria-hidden="true">
+                    <span>9:27</span>
+                    <span class="ios-icons">
+                      <svg viewBox="0 0 18 12" fill="currentColor">
+                        <rect x="0.5" y="8" width="2.6" height="3.5" rx="0.6" />
+                        <rect x="4.8" y="5.8" width="2.6" height="5.7" rx="0.6" />
+                        <rect x="9.1" y="3.4" width="2.6" height="8.1" rx="0.6" />
+                        <rect x="13.4" y="1" width="2.6" height="10.5" rx="0.6" />
+                      </svg>
+                      <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                        <path d="M1.8 4.6 A9 9 0 0 1 14.2 4.6" />
+                        <path d="M4.4 7.3 A5.4 5.4 0 0 1 11.6 7.3" />
+                        <circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none" />
+                      </svg>
+                      <svg viewBox="0 0 24 12" fill="currentColor">
+                        <rect x="0.8" y="1.4" width="19.5" height="9.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.2" />
+                        <rect x="2.6" y="3.1" width="15.9" height="5.8" rx="1.2" />
+                        <rect x="21.2" y="4.2" width="1.8" height="3.6" rx="0.8" opacity="0.6" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div class="mp-nav">
+                    <span class="mp-back" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.5 3.2 L5.5 8 L10.5 12.8" />
+                      </svg>
+                    </span>
+                    <span class="mp-title">苗情监测</span>
+                    <div class="mp-capsule" aria-hidden="true">
+                      <svg viewBox="0 0 20 12" fill="currentColor">
+                        <circle cx="4" cy="6" r="1.4" />
+                        <circle cx="10" cy="6" r="2.1" />
+                        <circle cx="16" cy="6" r="1.4" />
+                      </svg>
+                      <span class="mp-capsule-sep"></span>
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="8" cy="8" r="5.5" />
+                        <circle cx="8" cy="8" r="2.1" fill="currentColor" stroke="none" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="dev-bar">
+                    <div class="dev-meta">
+                      <span id="devName" class="dev-name">苗情设备205419</span>
+                      <span class="dev-status">
+                        <span class="dev-status-dot" aria-hidden="true"></span>在线
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      id="devSwitchBtn"
+                      class="dev-switch"
+                      data-tip="切换监测设备"
+                      aria-label="切换监测设备"
+                    >
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 5.5 H13 L10.5 3" />
+                        <path d="M13 10.5 H3 L5.5 13" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="mpContent" class="mp-content">
+                  <!-- Zone 1: Live Monitor + 4 Quick Actions -->
+                  <div id="zone-focus" class="mp-zone" data-zone="focus">
+                    <div id="camFrame" class="cam-frame">
+                      <img id="camImg" src="assets/seedling_field.jpg" alt="农田苗情实时监控画面" />
+                      <div class="cam-shutter" aria-hidden="true"></div>
+                      <span id="camTime" class="cam-time-pill">2024-05-25 10:39:18</span>
+                    </div>
+
+                    <div class="cam-actions">
+                      <button type="button" class="cam-act-btn" data-tip="AI 苗情智能检测" data-toast="启动 AI 苗情长势智能检测">
+                        <svg viewBox="0 0 28 28" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="ca-shield" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#3cdba4" />
+                              <stop offset="100%" stop-color="#1fb386" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M14 3 L23 6.5 V13.8 C23 19.2 19.2 23 14 25 C8.8 23 5 19.2 5 13.8 V6.5 Z" fill="url(#ca-shield)" />
+                          <path d="M10.2 14.1 L12.9 16.8 L18.2 11.4" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>智能检测</span>
+                      </button>
+
+                      <button type="button" id="captureBtn" class="cam-act-btn" data-tip="立即抓拍当前画面">
+                        <svg viewBox="0 0 28 28" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="ca-shot" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#ffa938" />
+                              <stop offset="100%" stop-color="#ff7426" />
+                            </linearGradient>
+                          </defs>
+                          <rect x="4" y="5.5" width="20" height="17" rx="3.4" fill="url(#ca-shot)" />
+                          <circle cx="10.2" cy="11.2" r="2.1" fill="#ffffff" />
+                          <path d="M6.2 19.8 L12.2 13.8 L16.2 17.5 L18.8 14.8 L22.2 19.8 Z" fill="#ffffff" />
+                        </svg>
+                        <span>手动抓拍</span>
+                      </button>
+
+                      <button type="button" class="cam-act-btn" data-tip="查看历史录像回放" data-toast="进入 · 历史监控画面">
+                        <svg viewBox="0 0 28 28" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="ca-hist" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#30b0ff" />
+                              <stop offset="100%" stop-color="#1878f5" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M8.5 21.5 H20.2 A4.8 4.8 0 0 0 20.6 12 A6.8 6.8 0 0 0 7.6 11.2 A5.2 5.2 0 0 0 8.5 21.5 Z" fill="url(#ca-hist)" />
+                          <path d="M12.4 12.6 L17.6 15.6 L12.4 18.6 Z" fill="#ffffff" />
+                        </svg>
+                        <span>历史画面</span>
+                      </button>
+
+                      <button type="button" class="cam-act-btn" data-tip="配置告警阈值与参数" data-toast="打开 · 监控设备设置">
+                        <svg viewBox="0 0 28 28" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="ca-set" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#9072ff" />
+                              <stop offset="100%" stop-color="#6946f2" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M14 3.5 L22.8 8.6 V19.4 L14 24.5 L5.2 19.4 V8.6 Z" fill="url(#ca-set)" stroke="url(#ca-set)" stroke-width="1.6" stroke-linejoin="round" />
+                          <circle cx="14" cy="14" r="3.6" fill="#ffffff" />
+                        </svg>
+                        <span>监控设置</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Zone 2: Horizontal Scrollable 图片抓拍 -->
+                  <div id="zone-snap" class="mp-zone snap-zone" data-zone="snap">
+                    <div class="sec-head">
+                      <span class="sec-title">图片抓拍<span class="leaf-dot" aria-hidden="true"></span></span>
+                      <button type="button" class="sec-more" data-tip="查看全部历史抓拍" data-toast="进入 · 抓拍相册（18张）">更多 &gt;</button>
+                    </div>
+                    <div id="snapStrip" class="snap-strip" aria-label="横向滑动抓拍列表"></div>
+                  </div>
+
+                  <!-- Zone 3: 异常信息 (3) -->
+                  <div id="zone-alert" class="mp-zone alert-zone" data-zone="alert">
+                    <div class="sec-head">
+                      <span class="sec-title">异常信息 (3)<span class="leaf-dot" aria-hidden="true"></span></span>
+                    </div>
+
+                    <div class="alert-list">
+                      <div class="alert-row">
+                        <div class="alert-left">
+                          <span class="alert-icon">
+                            <svg viewBox="0 0 32 32" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="al-dome" x1="0" y1="0" x2="1" y2="1">
+                                  <stop offset="0%" stop-color="#ffaa5c" />
+                                  <stop offset="55%" stop-color="#ff5e47" />
+                                  <stop offset="100%" stop-color="#e33d2e" />
+                                </linearGradient>
+                              </defs>
+                              <g stroke="#ff6e54" stroke-width="1.8" stroke-linecap="round">
+                                <line x1="16" y1="3" x2="16" y2="6.2" />
+                                <line x1="6.8" y1="7.2" x2="9.2" y2="9.6" />
+                                <line x1="25.2" y1="7.2" x2="22.8" y2="9.6" />
+                                <line x1="3.5" y1="16" x2="6.5" y2="16" />
+                                <line x1="25.5" y1="16" x2="28.5" y2="16" />
+                              </g>
+                              <path d="M9.5 23.5 V16.5 A6.5 6.5 0 0 1 22.5 16.5 V23.5 Z" fill="url(#al-dome)" />
+                              <path d="M12.2 15.8 A3.8 3.8 0 0 1 15.2 12.6" fill="none" stroke="#fff3e0" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+                              <rect x="7" y="23" width="18" height="3.8" rx="1.9" fill="#f7b277" />
+                            </svg>
+                          </span>
+                          <span class="alert-text">
+                            <span class="alert-name">苗情长势较弱</span>
+                            <span class="alert-sub">超过预警值</span>
+                          </span>
+                        </div>
+                        <button type="button" class="call-btn" data-tip="呼叫地块负责人" data-toast="正在呼叫负责人 · 苗情长势较弱">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4.6 2.8 L6.4 5.5 L5.2 6.8 C6.1 8.5 7.5 9.9 9.2 10.8 L10.5 9.6 L13.2 11.4 L11.8 13.4 C7.2 13 3 8.8 2.6 4.2 Z" />
+                          </svg>
+                          <span>一键呼叫</span>
+                        </button>
+                      </div>
+
+                      <div class="alert-row">
+                        <div class="alert-left">
+                          <span class="alert-icon">
+                            <svg viewBox="0 0 32 32" aria-hidden="true">
+                              <g stroke="#ff6e54" stroke-width="1.8" stroke-linecap="round">
+                                <line x1="16" y1="3" x2="16" y2="6.2" />
+                                <line x1="6.8" y1="7.2" x2="9.2" y2="9.6" />
+                                <line x1="25.2" y1="7.2" x2="22.8" y2="9.6" />
+                                <line x1="3.5" y1="16" x2="6.5" y2="16" />
+                                <line x1="25.5" y1="16" x2="28.5" y2="16" />
+                              </g>
+                              <path d="M9.5 23.5 V16.5 A6.5 6.5 0 0 1 22.5 16.5 V23.5 Z" fill="url(#al-dome)" />
+                              <path d="M12.2 15.8 A3.8 3.8 0 0 1 15.2 12.6" fill="none" stroke="#fff3e0" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+                              <rect x="7" y="23" width="18" height="3.8" rx="1.9" fill="#f7b277" />
+                            </svg>
+                          </span>
+                          <span class="alert-text">
+                            <span class="alert-name">土壤墒情偏低</span>
+                            <span class="alert-sub">建议开启滴灌</span>
+                          </span>
+                        </div>
+                        <button type="button" class="call-btn" data-tip="呼叫灌溉运维员" data-toast="正在呼叫运维员 · 土壤墒情偏低">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4.6 2.8 L6.4 5.5 L5.2 6.8 C6.1 8.5 7.5 9.9 9.2 10.8 L10.5 9.6 L13.2 11.4 L11.8 13.4 C7.2 13 3 8.8 2.6 4.2 Z" />
+                          </svg>
+                          <span>一键呼叫</span>
+                        </button>
+                      </div>
+
+                      <div class="alert-row">
+                        <div class="alert-left">
+                          <span class="alert-icon">
+                            <svg viewBox="0 0 32 32" aria-hidden="true">
+                              <g stroke="#ff6e54" stroke-width="1.8" stroke-linecap="round">
+                                <line x1="16" y1="3" x2="16" y2="6.2" />
+                                <line x1="6.8" y1="7.2" x2="9.2" y2="9.6" />
+                                <line x1="25.2" y1="7.2" x2="22.8" y2="9.6" />
+                                <line x1="3.5" y1="16" x2="6.5" y2="16" />
+                                <line x1="25.5" y1="16" x2="28.5" y2="16" />
+                              </g>
+                              <path d="M9.5 23.5 V16.5 A6.5 6.5 0 0 1 22.5 16.5 V23.5 Z" fill="url(#al-dome)" />
+                              <path d="M12.2 15.8 A3.8 3.8 0 0 1 15.2 12.6" fill="none" stroke="#fff3e0" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+                              <rect x="7" y="23" width="18" height="3.8" rx="1.9" fill="#f7b277" />
+                            </svg>
+                          </span>
+                          <span class="alert-text">
+                            <span class="alert-name">叶面湿度异常</span>
+                            <span class="alert-sub">超过预警值</span>
+                          </span>
+                        </div>
+                        <button type="button" class="call-btn" data-tip="呼叫农技巡检员" data-toast="正在呼叫巡检员 · 叶面湿度异常">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4.6 2.8 L6.4 5.5 L5.2 6.8 C6.1 8.5 7.5 9.9 9.2 10.8 L10.5 9.6 L13.2 11.4 L11.8 13.4 C7.2 13 3 8.8 2.6 4.2 Z" />
+                          </svg>
+                          <span>一键呼叫</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="home-bar" aria-hidden="true">
+                  <span class="home-indicator"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

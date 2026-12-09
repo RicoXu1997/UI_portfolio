@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>首页决策 · 汇智农小程序</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet top-right utility buttons (max 2) -->
+  <div class="tools-bar" aria-label="页面工具">
+    <button
+      type="button"
+      id="replayBtn"
+      class="tool-btn"
+      data-tip="重播入场动画 (R)"
+      aria-label="重播入场动画"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.5 11.5 A7.5 7.5 0 1 1 6.7 16.9" />
+        <path d="M4.5 7.2 V11.6 H8.9" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="themeBtn"
+      class="tool-btn"
+      data-tip="切换左侧明暗画布 (T)"
+      aria-label="切换左侧明暗画布"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" />
+        <path d="M12 4.5 A7.5 7.5 0 0 1 12 19.5 Z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <main class="stage">
+    <!-- Left Light Panel (35.35%) -->
+    <section class="panel-left" aria-labelledby="pageTitle">
+      <div class="left-inner">
+        <header class="page-header" data-anim>
+          <h1 id="pageTitle" class="page-title">首页决策</h1>
+          <svg class="title-diamonds" viewBox="0 0 42 28" aria-hidden="true">
+            <g class="diamond-back">
+              <polygon points="27,3 38,14 27,25 16,14" fill="#cfc3fb" />
+            </g>
+            <g class="diamond-front">
+              <polygon points="15,3 26,14 15,25 4,14" fill="#7855fa" />
+            </g>
+          </svg>
+        </header>
+
+        <!-- Dual-loop feedback diagram -->
+        <div id="cycleWrap" class="cycle-wrap" data-anim>
+          <svg class="cycle-arc-svg arc-top" viewBox="0 0 360 88" aria-hidden="true">
+            <path d="M 86 78 A 106 102 0 0 1 274 78" />
+            <path d="M 265 74 L 274.5 78.6 L 276.2 68.5" />
+            <text class="cycle-arc-text" x="180" y="51">结合功能分析</text>
+            <text class="cycle-arc-text" x="180" y="70">用户操作行为</text>
+          </svg>
+
+          <div class="cycle-boxes">
+            <button
+              type="button"
+              class="cycle-box"
+              data-group="box-func"
+              data-tip="高亮对应功能模块"
+              aria-pressed="false"
+            >
+              产品功能需求
+            </button>
+            <button
+              type="button"
+              class="cycle-box"
+              data-group="box-user"
+              data-tip="高亮浏览与内容路径"
+              aria-pressed="false"
+            >
+              用户行为习惯
+            </button>
+          </div>
+
+          <svg class="cycle-arc-svg arc-bottom" viewBox="0 0 360 88" aria-hidden="true">
+            <path d="M 274 10 A 106 102 0 0 1 86 10" />
+            <path d="M 95 14 L 85.5 9.4 L 83.8 19.5" />
+            <text class="cycle-arc-text" x="180" y="28">根据用户行为</text>
+            <text class="cycle-arc-text" x="180" y="47">体验达到最佳</text>
+          </svg>
+        </div>
+
+        <!-- Copywriting -->
+        <div class="copy-stack" data-anim>
+          <p class="copy-lead">
+            思考业务功能的优先级排序来建立界面的信息层级，优化用户操作的浏览路径，减少操作步骤和缩短操作链路。
+          </p>
+
+          <button
+            type="button"
+            class="copy-point"
+            data-group="pt-guide"
+            data-tip="点击联动高亮引导与内容层级"
+            aria-pressed="false"
+          >
+            <span class="copy-point-title">- 用户视觉浏览引导</span>
+            <span class="copy-point-desc">
+              进行信息合理组织，保证层级分明，降低用户使用的理解成本，高效分发。
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="copy-point"
+            data-group="pt-quick"
+            data-tip="点击联动高亮高频功能入口"
+            aria-pressed="false"
+          >
+            <span class="copy-point-title">- 高频操作快捷入口</span>
+            <span class="copy-point-desc">
+              将使用频率较高的功能入口：市场行情、气象监测、专家问答等作为核心功能，并支持用户自定义。
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Dark Panel (64.65%) -->
+    <section class="panel-right" aria-label="小程序首页双屏决策拆解">
+      <div id="phonesStage" class="phones-stage">
+        <!-- ================= Phone 1 · 首页第一屏 ================= -->
+        <div class="screen-col" data-anim>
+          <h2 class="screen-heading">首页第一屏</h2>
+          <div class="screen-body">
+            <!-- Precision aligned dimension brackets -->
+            <div id="lane1" class="bracket-lane" aria-label="第一屏结构标注">
+              <button
+                type="button"
+                class="bracket-item"
+                data-bracket="guide"
+                data-tip="定位 · 天气 · 轮播引导区"
+                aria-pressed="false"
+              >
+                <span class="bracket-stem" aria-hidden="true"></span>
+                <span class="bracket-label">引导</span>
+              </button>
+              <button
+                type="button"
+                class="bracket-item"
+                data-bracket="apps"
+                data-tip="8项高频核心功能金刚区"
+                aria-pressed="false"
+              >
+                <span class="bracket-stem" aria-hidden="true"></span>
+                <span class="bracket-label">金刚区</span>
+              </button>
+              <button
+                type="button"
+                class="bracket-item"
+                data-bracket="banner"
+                data-tip="平台主题推广横幅"
+                aria-pressed="false"
+              >
+                <span class="bracket-stem" aria-hidden="true"></span>
+                <span class="bracket-label">banner</span>
+              </button>
+              <button
+                type="button"
+                class="bracket-item"
+                data-bracket="quick"
+                data-tip="农机 / 农资 / 专家快捷入口"
+                aria-pressed="false"
+              >
+                <span class="bracket-stem" aria-hidden="true"></span>
+                <span class="bracket-label">快捷入口</span>
+              </button>
+            </div>
+
+            <!-- Pure-code iPhone Frame 1 -->
+            <div id="phone1" class="iphone" aria-label="汇智农小程序首页第一屏">
+              <div class="iphone-bezel">
+                <div class="iphone-screen">
+                  <div class="iphone-notch" aria-hidden="true">
+                    <span class="notch-speaker"></span>
+                    <span class="notch-cam"></span>
+                  </div>
+
+                  <!-- Zone 1: 引导 -->
+                  <div id="zone-guide" class="p1-hero" data-zone="guide">
+                    <div class="p1-hero-bg" aria-hidden="true">
+                      <img src="assets/field_bg.jpg" alt="" />
+                    </div>
+
+                    <div class="ios-status ios-status--light" aria-hidden="true">
+                      <span>9:27</span>
+                      <span class="ios-icons">
+                        <svg viewBox="0 0 18 12" fill="currentColor">
+                          <rect x="0.5" y="8" width="2.6" height="3.5" rx="0.6" />
+                          <rect x="4.8" y="5.8" width="2.6" height="5.7" rx="0.6" />
+                          <rect x="9.1" y="3.4" width="2.6" height="8.1" rx="0.6" />
+                          <rect x="13.4" y="1" width="2.6" height="10.5" rx="0.6" />
+                        </svg>
+                        <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                          <path d="M1.8 4.6 A9 9 0 0 1 14.2 4.6" />
+                          <path d="M4.4 7.3 A5.4 5.4 0 0 1 11.6 7.3" />
+                          <circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none" />
+                        </svg>
+                        <svg viewBox="0 0 24 12" fill="currentColor">
+                          <rect x="0.8" y="1.4" width="19.5" height="9.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.2" />
+                          <rect x="2.6" y="3.1" width="15.9" height="5.8" rx="1.2" />
+                          <rect x="21.2" y="4.2" width="1.8" height="3.6" rx="0.8" opacity="0.6" />
+                        </svg>
+                      </span>
+                    </div>
+
+                    <div class="mp-nav" style="color:#ffffff;">
+                      <span class="mp-title">汇智农</span>
+                      <div class="mp-capsule mp-capsule--glass" aria-hidden="true">
+                        <svg viewBox="0 0 20 12" fill="currentColor">
+                          <circle cx="4" cy="6" r="1.4" />
+                          <circle cx="10" cy="6" r="2.1" />
+                          <circle cx="16" cy="6" r="1.4" />
+                        </svg>
+                        <span class="mp-capsule-sep"></span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <circle cx="8" cy="8" r="5.5" />
+                          <circle cx="8" cy="8" r="2.1" fill="currentColor" stroke="none" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="p1-weather-row">
+                      <span class="p1-loc">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                          <path d="M8 14 C8 14 3 9.4 3 6 A5 5 0 1 1 13 6 C13 9.4 8 14 8 14 Z" />
+                          <circle cx="8" cy="6" r="1.7" />
+                        </svg>
+                        博兴县
+                      </span>
+                      <span class="p1-weather">
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                          <circle cx="8" cy="8" r="4.4" fill="#ffd447" />
+                        </svg>
+                        晴 22~30℃
+                      </span>
+                    </div>
+
+                    <div class="p1-carousel">
+                      <button
+                        type="button"
+                        id="slidePrevBtn"
+                        class="carousel-peek carousel-peek--left"
+                        data-tip="上一张轮播图"
+                        aria-label="上一张轮播图"
+                      >
+                        <img id="slidePrevImg" src="assets/news_blueberry.jpg" alt="" />
+                      </button>
+                      <button
+                        type="button"
+                        id="slideMainBtn"
+                        class="carousel-main"
+                        data-tip="点击切换航拍轮播"
+                        aria-label="切换下一张轮播图"
+                      >
+                        <img id="slideMainImg" src="assets/banner_farm.jpg" alt="博兴县高标准绿色农田航拍" />
+                        <span id="carouselDots" class="carousel-dots" aria-hidden="true">
+                          <span class="carousel-dot is-active"></span>
+                          <span class="carousel-dot"></span>
+                          <span class="carousel-dot"></span>
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        id="slideNextBtn"
+                        class="carousel-peek carousel-peek--right"
+                        data-tip="下一张轮播图"
+                        aria-label="下一张轮播图"
+                      >
+                        <img id="slideNextImg" src="assets/news_strawberry.jpg" alt="" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="p1-body">
+                    <!-- Zone 2: 金刚区 (常用应用 2×4) -->
+                    <div id="zone-apps" class="mp-card mp-card--apps" data-zone="apps">
+                      <div class="card-head">
+                        <span class="card-title">
+                          常用应用<span class="card-title-leaf" aria-hidden="true"></span>
+                        </span>
+                        <button
+                          type="button"
+                          class="card-more card-more--ribbon"
+                          data-tip="自定义常用应用"
+                          data-toast="进入全部应用与自定义排序"
+                        >
+                          查看更多 &gt;
+                        </button>
+                      </div>
+
+                      <div class="apps-grid">
+                        <button type="button" class="app-btn" data-tip="市场行情 · 实时价格" data-toast="打开 · 市场行情">
+                          <span class="app-halo" style="background:#e9fbf5;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="ai-mkt" x1="0" y1="1" x2="1" y2="0">
+                                  <stop offset="0%" stop-color="#20b88f" />
+                                  <stop offset="100%" stop-color="#5ae0af" />
+                                </linearGradient>
+                              </defs>
+                              <path d="M5 18 L11 12 L15 15.5 L22.5 7.5" fill="none" stroke="url(#ai-mkt)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                              <path d="M18 7.5 H22.5 V12" fill="none" stroke="#28c498" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                              <rect x="6" y="19" width="3.2" height="4" rx="1" fill="url(#ai-mkt)" />
+                              <rect x="12.2" y="17.2" width="3.2" height="5.8" rx="1" fill="url(#ai-mkt)" />
+                              <rect x="18.4" y="14.5" width="3.2" height="8.5" rx="1" fill="url(#ai-mkt)" />
+                            </svg>
+                          </span>
+                          <span class="app-name">市场行情</span>
+                        </button>
+
+                        <button type="button" class="app-btn" data-tip="质量检测 · 农残溯检" data-toast="打开 · 质量检测">
+                          <span class="app-halo" style="background:#fff1ed;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="ai-qc" x1="0" y1="1" x2="1" y2="0">
+                                  <stop offset="0%" stop-color="#ff5442" />
+                                  <stop offset="100%" stop-color="#ff943b" />
+                                </linearGradient>
+                              </defs>
+                              <rect x="6" y="6.5" width="16" height="17" rx="3.2" fill="url(#ai-qc)" />
+                              <rect x="10.2" y="4" width="7.6" height="4" rx="1.6" fill="#ff7d3f" />
+                              <path d="M10.4 15.6 L13 18.2 L18 12.8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                          </span>
+                          <span class="app-name">质量检测</span>
+                        </button>
+
+                        <button type="button" class="app-btn" data-tip="产品追溯 · 一物一码" data-toast="打开 · 产品追溯">
+                          <span class="app-halo" style="background:#ebf6ff;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="ai-qr" x1="0" y1="1" x2="1" y2="0">
+                                  <stop offset="0%" stop-color="#1d85ff" />
+                                  <stop offset="100%" stop-color="#29c3da" />
+                                </linearGradient>
+                              </defs>
+                              <rect x="5.5" y="5.5" width="7" height="7" rx="1.4" fill="none" stroke="url(#ai-qr)" stroke-width="2.4" />
+                              <rect x="15.5" y="5.5" width="7" height="7" rx="1.4" fill="none" stroke="url(#ai-qr)" stroke-width="2.4" />
+                              <rect x="5.5" y="15.5" width="7" height="7" rx="1.4" fill="none" stroke="url(#ai-qr)" stroke-width="2.4" />
+                              <rect x="15" y="15" width="3.2" height="3.2" rx="0.6" fill="url(#ai-qr)" />
+                              <rect x="20" y="15" width="3.2" height="3.2" rx="0.6" fill="url(#ai-qr)" />
+                              <rect x="17.5" y="17.5" width="3.2" height="3.2" rx="0.5" fill="url(#ai-qr)" />
+                              <rect x="15" y="20" width="3.2" height="3.2" rx="0.6" fill="url(#ai-qr)" />
+                              <rect x="20" y="20" width="3.2" height="3.2" rx="0.6" fill="url(#ai-qr)" />
+                            </svg>
+                          </span>
+                          <span class="app-name">产品追溯</span>
+                        </button>
+
+                        <button type="button" class="app-btn" data-tip="农资管理 · 投入品台账" data-toast="打开 · 农资管理">
+                          <span class="app-halo" style="background:#fdfae6;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="ai-res" x1="0" y1="1" x2="1" y2="0">
+                                  <stop offset="0%" stop-color="#c3cc1d" />
+                                  <stop offset="100%" stop-color="#e5d52b" />
+                                </linearGradient>
+                              </defs>
+                              <path d="M13 22 C8 19 5.5 14 7.5 8.5 C10.8 10.2 12.6 14 13 22 Z" fill="url(#ai-res)" />
+                              <path d="M15 22 C20 19 22.5 14 20.5 8.5 C17.2 10.2 15.4 14 15 22 Z" fill="url(#ai-res)" />
+                              <circle cx="14" cy="9" r="2.2" fill="#e6cf26" />
+                            </svg>
+                          </span>
+                          <span class="app-name">农资管理</span>
+                        </button>
+
+                        <button type="button" class="app-btn" data-tip="专家问答 · 在线诊断" data-toast="打开 · 专家问答">
+                          <span class="app-halo" style="background:#edf2fb;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <path d="M14 5.5 L23 9.5 L14 13.5 L5 9.5 Z" fill="#4676a8" />
+                              <circle cx="14" cy="14.5" r="3.6" fill="#5e92c5" />
+                              <path d="M8 22.5 A6 5.2 0 0 1 20 22.5 Z" fill="#3a6695" />
+                            </svg>
+                          </span>
+                          <span class="app-name">专家问答</span>
+                        </button>
+
+                        <button type="button" class="app-btn" data-tip="农技课堂 · 农事课程" data-toast="打开 · 农技课堂">
+                          <span class="app-halo" style="background:#fff6e8;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <circle cx="14" cy="10.2" r="4.1" fill="#ffa126" />
+                              <path d="M7.2 21.8 C7.8 17.4 10.6 15.4 14 15.4 C17.4 15.4 20.2 17.4 20.8 21.8 Z" fill="#ffb83d" />
+                              <path d="M6 20.5 L14 22.6 L22 20.5" fill="none" stroke="#ff8d1a" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                          </span>
+                          <span class="app-name">农技课堂</span>
+                        </button>
+
+                        <button type="button" class="app-btn" data-tip="农机服务 · 作业调度" data-toast="打开 · 农机服务">
+                          <span class="app-halo" style="background:#eefbe9;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <path d="M7.5 16.5 V10.5 H14 L15.8 14 H20.5 V17.5 H7.5 Z" fill="#52c938" />
+                              <circle cx="10.2" cy="19" r="3.6" fill="#34b324" />
+                              <circle cx="10.2" cy="19" r="1.4" fill="#ffffff" />
+                              <circle cx="19.6" cy="19.8" r="2.6" fill="#46bf2e" />
+                              <circle cx="19.6" cy="19.8" r="1" fill="#ffffff" />
+                            </svg>
+                          </span>
+                          <span class="app-name">农机服务</span>
+                        </button>
+
+                        <button type="button" class="app-btn" data-tip="气象监测 · 田间预警" data-toast="打开 · 气象监测">
+                          <span class="app-halo" style="background:#e9f8fd;">
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
+                              <circle cx="11.2" cy="11.2" r="3.8" fill="#54d1eb" opacity="0.7" />
+                              <path d="M9.8 20.6 H19.2 A3.8 3.8 0 0 0 19.6 13.1 A5.2 5.2 0 0 0 9.6 12.2 A4.2 4.2 0 0 0 9.8 20.6 Z" fill="#29b8e8" />
+                            </svg>
+                          </span>
+                          <span class="app-name">气象监测</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Zone 3: banner (100% pure-vector HD illustration) -->
+                    <button
+                      type="button"
+                      id="zone-banner"
+                      class="p1-banner"
+                      data-zone="banner"
+                      data-tip="查看智慧农业专题"
+                      data-toast="打开专题 · 智慧农业高质量发展"
+                    >
+                      <svg viewBox="0 0 520 112" preserveAspectRatio="xMidYMid slice" aria-label="智慧农业 助力农业高质量发展">
+                        <defs>
+                          <linearGradient id="bn-sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#c3ecff" />
+                            <stop offset="65%" stop-color="#e5f7ff" />
+                            <stop offset="100%" stop-color="#bdf0e4" />
+                          </linearGradient>
+                          <linearGradient id="bn-hill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#6dd3b8" />
+                            <stop offset="100%" stop-color="#2fa786" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="520" height="112" fill="url(#bn-sky)" />
+                        <!-- Fluffy soft clouds -->
+                        <g fill="#ffffff" opacity="0.82">
+                          <ellipse cx="145" cy="24" rx="44" ry="12" />
+                          <ellipse cx="170" cy="18" rx="26" ry="12" />
+                          <ellipse cx="378" cy="26" rx="46" ry="13" />
+                          <ellipse cx="352" cy="20" rx="25" ry="11" />
+                          <ellipse cx="260" cy="14" rx="34" ry="9" opacity="0.6" />
+                        </g>
+                        <!-- Distant blue-teal mountains -->
+                        <path d="M0 95 Q85 56 175 84 T345 78 T520 68 V112 H0 Z" fill="#9bdcf0" opacity="0.55" />
+                        <path d="M0 100 Q120 72 245 92 T520 82 V112 H0 Z" fill="url(#bn-hill)" opacity="0.65" />
+                        <!-- Left stylized pine & bushes -->
+                        <g>
+                          <path d="M36 14 L14 68 H24 L10 98 H62 L48 68 H58 Z" fill="#2c9c5c" />
+                          <path d="M36 14 L22 68 H36 Z" fill="#3ab56d" />
+                          <rect x="33" y="96" width="6" height="16" fill="#276e47" />
+                          <circle cx="14" cy="102" r="18" fill="#1d7d4b" />
+                          <circle cx="58" cy="100" r="16" fill="#29945d" />
+                          <circle cx="80" cy="107" r="14" fill="#42b87d" />
+                          <circle cx="102" cy="109" r="10" fill="#5fc892" />
+                        </g>
+                        <!-- Right stylized canopy & bushes -->
+                        <g>
+                          <circle cx="496" cy="64" r="30" fill="#31a566" />
+                          <circle cx="468" cy="82" r="24" fill="#46bd7b" />
+                          <circle cx="508" cy="96" r="22" fill="#1e804e" />
+                          <circle cx="448" cy="100" r="17" fill="#28945d" />
+                          <circle cx="422" cy="108" r="12" fill="#57c38a" />
+                        </g>
+                        <!-- Crisp vector headline -->
+                        <text x="260" y="42" text-anchor="middle" font-size="23" font-weight="800" letter-spacing="4" fill="#1f9b87" font-family="PingFang SC, Microsoft YaHei, sans-serif">智慧农业</text>
+                        <text x="260" y="69" text-anchor="middle" font-size="21" font-weight="800" letter-spacing="2" fill="#147c70" font-family="PingFang SC, Microsoft YaHei, sans-serif">助力农业高质量发展</text>
+                        <!-- Mint circled micro-slogan badges matching p09.jpg -->
+                        <g transform="translate(260 91)" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+                          <g transform="translate(-108 0)"><circle r="8.5" fill="#249f88" /><text y="3.4">科</text></g>
+                          <g transform="translate(-89 0)"><circle r="8.5" fill="#29ab92" /><text y="3.4">技</text></g>
+                          <g transform="translate(-70 0)"><circle r="8.5" fill="#249f88" /><text y="3.4">赋</text></g>
+                          <g transform="translate(-51 0)"><circle r="8.5" fill="#29ab92" /><text y="3.4">能</text></g>
+                          <g transform="translate(-32 0)"><circle r="8.5" fill="#249f88" /><text y="3.4">绿</text></g>
+                          <g transform="translate(-13 0)"><circle r="8.5" fill="#29ab92" /><text y="3.4">色</text></g>
+                          <g transform="translate(13 0)"><circle r="8.5" fill="#249f88" /><text y="3.4">数</text></g>
+                          <g transform="translate(32 0)"><circle r="8.5" fill="#29ab92" /><text y="3.4">字</text></g>
+                          <g transform="translate(51 0)"><circle r="8.5" fill="#249f88" /><text y="3.4">兴</text></g>
+                          <g transform="translate(70 0)"><circle r="8.5" fill="#29ab92" /><text y="3.4">农</text></g>
+                          <g transform="translate(89 0)"><circle r="8.5" fill="#249f88" /><text y="3.4">增</text></g>
+                          <g transform="translate(108 0)"><circle r="8.5" fill="#29ab92" /><text y="3.4">效</text></g>
+                        </g>
+                      </svg>
+                    </button>
+
+                    <!-- Zone 4: 快捷入口 (3 HD 3D assets) -->
+                    <div id="zone-quick" class="mp-card quick-card" data-zone="quick">
+                      <button type="button" class="quick-btn" data-tip="找农机 · 合作社/经销商" data-toast="进入快捷入口 · 找农机">
+                        <span class="quick-art">
+                          <img src="assets/icon_tractor.webp" alt="找农机" />
+                        </span>
+                        <span class="quick-title">找农机</span>
+                        <span class="quick-sub">合作社/经销商</span>
+                      </button>
+
+                      <button type="button" class="quick-btn" data-tip="找农资 · 农药/种子/化肥" data-toast="进入快捷入口 · 找农资">
+                        <span class="quick-art">
+                          <img src="assets/icon_supplies.webp" alt="找农资" />
+                        </span>
+                        <span class="quick-title">找农资</span>
+                        <span class="quick-sub">农药/种子/化肥</span>
+                      </button>
+
+                      <button type="button" class="quick-btn" data-tip="找专家 · 农业专家问答" data-toast="进入快捷入口 · 找专家">
+                        <span class="quick-art">
+                          <img src="assets/icon_expert.webp" alt="找专家" />
+                        </span>
+                        <span class="quick-title">找专家</span>
+                        <span class="quick-sub">农业专家问答</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Bottom TabBar 1 -->
+                  <nav class="mp-tabbar" aria-label="第一屏底部导航">
+                    <div class="tabbar-row">
+                      <button type="button" class="tab-btn is-active" data-tab-idx="0" data-tip="首页">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M4.5 10.6 L12 4.4 L19.5 10.6 V19 A1 1 0 0 1 18.5 20 H5.5 A1 1 0 0 1 4.5 19 Z" fill="currentColor" />
+                          <rect x="9.6" y="13.5" width="4.8" height="2" rx="1" fill="#ffffff" />
+                        </svg>
+                        <span>首页</span>
+                      </button>
+                      <button type="button" class="tab-btn" data-tab-idx="1" data-tip="应用">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 4 L19 8 V16 L12 20 L5 16 V8 Z" />
+                          <path d="M12 12 L19 8 M12 12 L5 8 M12 12 V20" />
+                        </svg>
+                        <span>应用</span>
+                      </button>
+                      <button type="button" class="tab-btn" data-tab-idx="2" data-tip="消息">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                          <path d="M12 4.6 C7.6 4.6 4 7.7 4 11.5 C4 13.7 5.2 15.7 7.1 17 L6.3 20 L9.7 18.4 C10.4 18.5 11.2 18.6 12 18.6 C16.4 18.6 20 15.5 20 11.7 C20 7.8 16.4 4.6 12 4.6 Z" />
+                          <circle cx="9" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                          <circle cx="12" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                          <circle cx="15" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>消息</span>
+                      </button>
+                      <button type="button" class="tab-btn" data-tab-idx="3" data-tip="我的">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                          <circle cx="12" cy="12" r="8" />
+                          <circle cx="12" cy="9.6" r="2.6" />
+                          <path d="M7.4 18 A5.2 4.6 0 0 1 16.6 18" />
+                        </svg>
+                        <span>我的</span>
+                      </button>
+                    </div>
+                    <div class="home-indicator" aria-hidden="true"></div>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= Phone 2 · 首页第二屏 ================= -->
+        <div class="screen-col" data-anim>
+          <h2 class="screen-heading">首页第二屏</h2>
+          <div class="screen-body">
+            <!-- Tall bracket for 内容列表 -->
+            <div id="lane2" class="bracket-lane" aria-label="第二屏结构标注">
+              <button
+                type="button"
+                class="bracket-item"
+                data-bracket="content"
+                data-tip="农技课堂与行业动态信息流"
+                aria-pressed="false"
+              >
+                <span class="bracket-stem" aria-hidden="true"></span>
+                <span class="bracket-label">内容列表</span>
+              </button>
+            </div>
+
+            <!-- Pure-code iPhone Frame 2 -->
+            <div id="phone2" class="iphone" aria-label="汇智农小程序首页第二屏">
+              <div class="iphone-bezel">
+                <div class="iphone-screen">
+                  <div class="iphone-notch" aria-hidden="true">
+                    <span class="notch-speaker"></span>
+                    <span class="notch-cam"></span>
+                  </div>
+
+                  <div class="p2-header">
+                    <div class="ios-status ios-status--dark" aria-hidden="true">
+                      <span>9:27</span>
+                      <span class="ios-icons">
+                        <svg viewBox="0 0 18 12" fill="currentColor">
+                          <rect x="0.5" y="8" width="2.6" height="3.5" rx="0.6" />
+                          <rect x="4.8" y="5.8" width="2.6" height="5.7" rx="0.6" />
+                          <rect x="9.1" y="3.4" width="2.6" height="8.1" rx="0.6" />
+                          <rect x="13.4" y="1" width="2.6" height="10.5" rx="0.6" />
+                        </svg>
+                        <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                          <path d="M1.8 4.6 A9 9 0 0 1 14.2 4.6" />
+                          <path d="M4.4 7.3 A5.4 5.4 0 0 1 11.6 7.3" />
+                          <circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none" />
+                        </svg>
+                        <svg viewBox="0 0 24 12" fill="currentColor">
+                          <rect x="0.8" y="1.4" width="19.5" height="9.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.2" />
+                          <rect x="2.6" y="3.1" width="15.9" height="5.8" rx="1.2" />
+                          <rect x="21.2" y="4.2" width="1.8" height="3.6" rx="0.8" opacity="0.6" />
+                        </svg>
+                      </span>
+                    </div>
+
+                    <div class="mp-nav" style="color:#1c1f23;">
+                      <span class="mp-title">汇智农</span>
+                      <div class="mp-capsule mp-capsule--light" aria-hidden="true">
+                        <svg viewBox="0 0 20 12" fill="currentColor">
+                          <circle cx="4" cy="6" r="1.4" />
+                          <circle cx="10" cy="6" r="2.1" />
+                          <circle cx="16" cy="6" r="1.4" />
+                        </svg>
+                        <span class="mp-capsule-sep"></span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <circle cx="8" cy="8" r="5.5" />
+                          <circle cx="8" cy="8" r="2.1" fill="currentColor" stroke="none" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Zone 5: 内容列表 -->
+                  <div id="zone-content" class="p2-body" data-zone="content">
+                    <!-- 农技课堂 -->
+                    <div class="mp-card">
+                      <div class="card-head">
+                        <span class="card-title">
+                          农技课堂<span class="card-title-leaf" aria-hidden="true"></span>
+                        </span>
+                        <button
+                          type="button"
+                          class="card-more"
+                          data-tip="查看全部农技课程"
+                          data-toast="进入 · 农技课堂列表"
+                        >
+                          查看更多 &gt;
+                        </button>
+                      </div>
+
+                      <div class="course-tabs" role="tablist" aria-label="农技课堂分类">
+                        <button type="button" class="course-tab is-active" role="tab" aria-selected="true" data-tab="prod" data-tip="切换生产指导">
+                          生产指导
+                        </button>
+                        <button type="button" class="course-tab" role="tab" aria-selected="false" data-tab="talent" data-tip="切换人才培训">
+                          人才培训
+                        </button>
+                        <button type="button" class="course-tab" role="tab" aria-selected="false" data-tab="tech" data-tip="切换农技指导">
+                          农技指导
+                        </button>
+                      </div>
+
+                      <div id="courseList" class="course-list"></div>
+                    </div>
+
+                    <!-- 行业动态 -->
+                    <div class="mp-card news-card">
+                      <div class="card-head">
+                        <span class="card-title">
+                          行业动态<span class="card-title-leaf" aria-hidden="true"></span>
+                        </span>
+                        <button
+                          type="button"
+                          class="card-more"
+                          data-tip="查看全部行业资讯"
+                          data-toast="进入 · 行业动态列表"
+                        >
+                          查看更多 &gt;
+                        </button>
+                      </div>
+
+                      <div class="news-list">
+                        <button
+                          type="button"
+                          class="news-item"
+                          data-tip="阅读 · 日照东港蓝莓产业报道"
+                          data-toast="阅读资讯 · 蓝莓飘香绘就“莓”好“蓝”图"
+                        >
+                          <span class="news-thumb">
+                            <img src="assets/news_blueberry.jpg" alt="日照市东港区蓝莓果园" />
+                          </span>
+                          <span class="news-meta">
+                            <span class="news-title">
+                              <span class="badge-new">NEW</span>日照市东港区：蓝莓飘香绘就“莓”好“蓝”图
+                            </span>
+                            <span class="news-excerpt">近日，日照市东港区陈疃镇岳家家庭…</span>
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="news-item"
+                          data-tip="阅读 · 青农大苹果苗木签约"
+                          data-toast="阅读资讯 · “福星”苹果苗木繁育签约"
+                        >
+                          <span class="news-thumb">
+                            <img src="assets/news_apple.jpg" alt="青农大福星苹果苗木繁育签约仪式" />
+                          </span>
+                          <span class="news-meta">
+                            <span class="news-title">
+                              <span class="badge-new">NEW</span>创下最高纪录！青农大“福星”苹果苗木繁育经营权1000…
+                            </span>
+                            <span class="news-excerpt">近日，青岛农业大学科技成果转化签约…</span>
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="news-item"
+                          data-tip="阅读 · 青岛草莓产业升级"
+                          data-toast="阅读资讯 · 青岛草莓谋划产业升级"
+                        >
+                          <span class="news-thumb">
+                            <img src="assets/news_strawberry.jpg" alt="青岛现代化草莓温室大棚" />
+                          </span>
+                          <span class="news-meta">
+                            <span class="news-title">
+                              栽培面积3万亩左右，年产值超10亿元！青岛草莓谋划产业升级
+                            </span>
+                            <span class="news-excerpt">时下，正值草莓上市期，娇艳欲滴的…</span>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom TabBar 2 -->
+                  <nav class="mp-tabbar" aria-label="第二屏底部导航">
+                    <div class="tabbar-row">
+                      <button type="button" class="tab-btn is-active" data-tab-idx="0" data-tip="首页">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M4.5 10.6 L12 4.4 L19.5 10.6 V19 A1 1 0 0 1 18.5 20 H5.5 A1 1 0 0 1 4.5 19 Z" fill="currentColor" />
+                          <rect x="9.6" y="13.5" width="4.8" height="2" rx="1" fill="#ffffff" />
+                        </svg>
+                        <span>首页</span>
+                      </button>
+                      <button type="button" class="tab-btn" data-tab-idx="1" data-tip="应用">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 4 L19 8 V16 L12 20 L5 16 V8 Z" />
+                          <path d="M12 12 L19 8 M12 12 L5 8 M12 12 V20" />
+                        </svg>
+                        <span>应用</span>
+                      </button>
+                      <button type="button" class="tab-btn" data-tab-idx="2" data-tip="消息">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                          <path d="M12 4.6 C7.6 4.6 4 7.7 4 11.5 C4 13.7 5.2 15.7 7.1 17 L6.3 20 L9.7 18.4 C10.4 18.5 11.2 18.6 12 18.6 C16.4 18.6 20 15.5 20 11.7 C20 7.8 16.4 4.6 12 4.6 Z" />
+                          <circle cx="9" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                          <circle cx="12" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                          <circle cx="15" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>消息</span>
+                      </button>
+                      <button type="button" class="tab-btn" data-tab-idx="3" data-tip="我的">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                          <circle cx="12" cy="12" r="8" />
+                          <circle cx="12" cy="9.6" r="2.6" />
+                          <path d="M7.4 18 A5.2 4.6 0 0 1 16.6 18" />
+                        </svg>
+                        <span>我的</span>
+                      </button>
+                    </div>
+                    <div class="home-indicator" aria-hidden="true"></div>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right vertical attention gradient indicator -->
+        <aside id="attentionBar" class="attention-bar" data-anim aria-label="用户关注度由高到低">
+          <span class="attention-text">用户关注度由高到低</span>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Single viewport-anchored floating tooltip (always above element) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Minimal bottom toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

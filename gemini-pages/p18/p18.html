@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>优化交互体验 · 气象监测 | 掌上丰收小程序</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (always above element; left for top-right edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable SVG defs (holographic hex-cube sensor emblem + icons) -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <linearGradient id="hexOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f2f7ff" stop-opacity="0.95" />
+        <stop offset="50%" stop-color="#dbeafe" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#e0f7f4" stop-opacity="0.92" />
+      </linearGradient>
+      <linearGradient id="hexFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4e79ff" />
+        <stop offset="55%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#22e3c0" />
+      </linearGradient>
+      <linearGradient id="hexInnerFill" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c4dbff" stop-opacity="0.62" />
+        <stop offset="55%" stop-color="#99e9f2" stop-opacity="0.52" />
+        <stop offset="100%" stop-color="#5ce8d4" stop-opacity="0.68" />
+      </linearGradient>
+      <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5ffae0" />
+        <stop offset="100%" stop-color="#19d4e6" />
+      </linearGradient>
+      <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#60efff" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#4f8cff" stop-opacity="0.82" />
+      </linearGradient>
+      <linearGradient id="cubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#25e9c8" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#2bb5f5" stop-opacity="0.88" />
+      </linearGradient>
+      <linearGradient id="ribbonLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.35" />
+        <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.82" />
+        <stop offset="100%" stop-color="#4f7cff" stop-opacity="0.95" />
+      </linearGradient>
+      <linearGradient id="ribbonRight" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#34e8c4" stop-opacity="0.78" />
+        <stop offset="100%" stop-color="#99f6e4" stop-opacity="0.16" />
+      </linearGradient>
+      <linearGradient id="chartAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#24c48e" stop-opacity="0.22" />
+        <stop offset="85%" stop-color="#24c48e" stop-opacity="0.03" />
+        <stop offset="100%" stop-color="#24c48e" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00d88b" stop-opacity="0.78" />
+        <stop offset="65%" stop-color="#00f09f" />
+        <stop offset="100%" stop-color="#28f7b0" />
+      </linearGradient>
+
+      <symbol id="sensor-emblem" viewBox="0 0 110 100">
+        <!-- Soft halo -->
+        <ellipse cx="55" cy="54" rx="34" ry="26" fill="#67e8f9" opacity="0.16" />
+        <!-- Left orbiting glass ribbon -->
+        <path d="M27 31 C11 40, 10 62, 23 72 C26 74, 29 72, 28 68 C19 59, 19 45, 29 36 Z" fill="url(#ribbonLeft)" stroke="#4f7cff" stroke-opacity="0.35" stroke-width="0.8" />
+        <!-- Right orbiting mint ribbon -->
+        <path d="M84 29 C97 38, 99 57, 88 68 C86 63, 88 47, 81 37 Z" fill="url(#ribbonRight)" />
+        <!-- Outer frosted hexagon shell -->
+        <polygon points="55,10 86,28 86,66 55,84 24,66 24,28" fill="url(#hexOuterGrad)" stroke="#ffffff" stroke-width="2" />
+        <polygon points="55,10 86,28 55,46 24,28" fill="#ffffff" opacity="0.55" />
+        <!-- Inner glowing prism hexagon -->
+        <polygon points="55,21 76,33 76,61 55,73 34,61 34,33" fill="url(#hexInnerFill)" stroke="url(#hexFrameGrad)" stroke-width="2.1" stroke-linejoin="round" />
+        <!-- Base reflection facet -->
+        <polygon points="55,54 74,61 55,72 36,61" fill="#38bdf8" opacity="0.45" />
+        <!-- Vertical depth spine -->
+        <line x1="55" y1="22" x2="55" y2="36" stroke="#ffffff" stroke-width="1.2" opacity="0.65" />
+        <!-- Floating isometric core cube -->
+        <polygon points="55,32 67,39 55,46 43,39" fill="url(#cubeTop)" stroke="#a7ffeb" stroke-width="0.9" stroke-linejoin="round" />
+        <polygon points="43,39 55,46 55,61 43,54" fill="url(#cubeLeft)" stroke="#bae6fd" stroke-width="0.7" stroke-linejoin="round" />
+        <polygon points="67,39 55,46 55,61 67,54" fill="url(#cubeRight)" stroke="#99f6e4" stroke-width="0.7" stroke-linejoin="round" />
+        <!-- Highlight rim on core -->
+        <polyline points="43,39 55,46 67,39" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.85" />
+        <line x1="55" y1="46" x2="55" y2="61" stroke="#ffffff" stroke-width="0.9" opacity="0.65" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- ==================== LEFT PANEL (47.54% Light) ==================== -->
+    <section class="left-panel" aria-label="设计分析与优化前原型">
+      <header class="page-header anim-item">
+        <h1 class="page-title">优化交互体验</h1>
+        <svg class="title-diamonds" viewBox="0 0 38 26" aria-hidden="true">
+          <polygon class="d-back" points="25,3 35,13 25,23 15,13" fill="#c4bafa" />
+          <polygon class="d-front" points="14,3 24,13 14,23 4,13" fill="#7855fa" />
+        </svg>
+      </header>
+
+      <div class="left-grid">
+        <!-- Left narrative column -->
+        <div class="story-col">
+          <p class="story-intro anim-item">
+            重构视觉布局，通过文档进一步思考业务功能的优先级排序来建立界面的信息层级，优化用户操作的浏览路径，减少操作步骤和缩短操作链路。
+          </p>
+
+          <div class="story-points">
+            <button type="button" class="story-point anim-item" data-story="tabs" data-tip="高亮对比顶部标签栏优化" aria-pressed="false">
+              <span class="sp-dash" aria-hidden="true">-</span>
+              <span>原原型首页存在历史数据展示隐蔽的问题，优化设计时，在页面顶部增设切换式标签栏 (tab)，将历史数据与最新数据分栏呈现。用户仅需点击对应标签，即可便捷切换浏览不同阶段数据，实现信息的高效触达与快速查阅。</span>
+            </button>
+
+            <button type="button" class="story-point anim-item" data-story="hierarchy" data-tip="高亮对比信息层级与阅读动线" aria-pressed="false">
+              <span class="sp-dash" aria-hidden="true">-</span>
+              <span>通过科学梳理信息架构，优化页面层级布局：采用自上而下的呈现逻辑，依次展示最新数据、监测站点、站点内监测点设备及对应监测数据，以最简路径构建清晰流畅的阅读动线，帮助用户快速获取所需信息，提升数据查看效率与浏览体验。</span>
+            </button>
+          </div>
+
+          <button type="button" class="derivation-mark anim-item" id="btnDerivation" data-tip="点击切换设计推导聚焦项" aria-label="设计推导">
+            <span class="dm-text-wrap">
+              <svg class="dm-loop" viewBox="0 0 88 46" fill="none" aria-hidden="true">
+                <path class="dm-loop-path" d="M62 8 C46 2, 16 7, 8 22 C2 34, 15 41, 35 41 C56 41, 77 32, 75 19 C74 11, 61 7, 47 10" stroke="#e45858" stroke-width="1.45" stroke-linecap="round" />
+              </svg>
+              <span class="dm-label">设计推导</span>
+            </span>
+            <svg class="dm-line" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 9.5 L254 9.5 L251 5.5" stroke="#e45858" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right BEFORE wireframe column -->
+        <div class="before-col anim-item">
+          <div class="before-label">BEFORE</div>
+
+          <div class="before-frame" id="beforeFrame" aria-label="优化前气象监测原型">
+            <div class="wf-nav">
+              <span class="wf-back" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.8 2.2 L3.8 6 L7.8 9.8" />
+                </svg>
+              </span>
+              <span class="wf-title">气象监测</span>
+              <span class="wf-capsule" aria-hidden="true">
+                <span class="wf-dots"><i></i><i class="big"></i><i></i></span>
+                <span class="wf-div"></span>
+                <span class="wf-rec"><i></i></span>
+              </span>
+            </div>
+
+            <div class="wf-body">
+              <div class="wf-station-pill">
+                <span id="wfStationText">阎厨村指挥部监测点</span>
+                <svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.2 3.6 L5 6.4 L7.8 3.6" />
+                </svg>
+              </div>
+
+              <div class="wf-card">
+                <div class="wf-dev-row">
+                  <span class="wf-dev-id">气象设备202403080930001</span>
+                  <span class="wf-status"><i></i>在线</span>
+                </div>
+                <div class="wf-time-row">
+                  <span class="wf-time">监测时间：2024-03-08 14:00:01</span>
+                  <button type="button" class="wf-more" id="wfMoreBtn" data-tip="原隐蔽入口：点击对照右侧历史数据标签">更多&gt;</button>
+                </div>
+
+                <div class="wf-tiles" id="wfTiles">
+                  <button type="button" class="wf-tile" data-metric="temp" data-tip="对照优化后空气温度指标">
+                    <span class="wf-k">空气温度</span>
+                    <span class="wf-v">15.57 ℃</span>
+                  </button>
+                  <button type="button" class="wf-tile" data-metric="hum" data-tip="对照优化后空气湿度指标">
+                    <span class="wf-k">空气湿度</span>
+                    <span class="wf-v">32.5%</span>
+                  </button>
+                  <button type="button" class="wf-tile" data-metric="rain" data-tip="对照优化后降雨量指标">
+                    <span class="wf-k">降雨</span>
+                    <span class="wf-v">0 mm</span>
+                  </button>
+                  <button type="button" class="wf-tile" data-metric="wind" data-tip="对照优化后风速指标">
+                    <span class="wf-k">风速</span>
+                    <span class="wf-v">4.02m/s</span>
+                  </button>
+                  <button type="button" class="wf-tile" data-metric="dir" data-tip="对照优化后风向指标">
+                    <span class="wf-k">风向</span>
+                    <span class="wf-v">西北偏北风</span>
+                  </button>
+                  <button type="button" class="wf-tile" data-metric="press" data-tip="对照优化后大气压指标">
+                    <span class="wf-k">大气压</span>
+                    <span class="wf-v">1008.3kPa</span>
+                  </button>
+                  <button type="button" class="wf-tile" data-metric="rad" data-tip="对照优化后太阳辐射指标">
+                    <span class="wf-k">太阳辐射</span>
+                    <span class="wf-v">654.79W/m²</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT PANEL (52.46% Dark Stage) ==================== -->
+    <section class="right-panel" id="rightPanel" aria-label="优化后双端交互界面展示">
+      <!-- Subtle ambient circular backdrop glow matching original slide -->
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="stage-orb" aria-hidden="true"></div>
+
+      <!-- Original top-right editorial eyebrow -->
+      <div class="platform-tag anim-item" aria-hidden="true">APP WEB ANDROID</div>
+
+      <!-- Hand-drawn neon-mint shooting star -->
+      <svg class="shooting-star" id="shootingStar" viewBox="0 0 280 110" fill="none" aria-hidden="true">
+        <path class="star-trail trail-main" d="M12 36 C74 66, 146 66, 212 40" stroke="url(#starGrad)" stroke-width="4.4" stroke-linecap="round" />
+        <path class="star-trail trail-sub" d="M36 62 C88 78, 148 74, 206 49" stroke="url(#starGrad)" stroke-width="3.2" stroke-linecap="round" opacity="0.88" />
+        <path class="star-shape" d="M234 14 L232 41 L212 36 L236 47 L229 73 L244 48 L266 49 L246 39 L255 24 L239 36 Z" stroke="#00ee9e" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+      </svg>
+
+      <!-- Dual Counter-Angled Flagship 3D iPhones (exact 1:2.04 ratio) -->
+      <div class="phones-stage" id="phonesStage">
+
+        <!-- ========== PHONE 1 (Lower-Left · 最新数据) ========== -->
+        <div class="phone-wrap phone-left anim-item" id="phoneLeft" data-phone="left">
+          <!-- Left metallic titanium 3D chassis thickness -->
+          <div class="chassis-edge edge-left" aria-hidden="true">
+            <span class="antenna ant-top"></span>
+            <span class="hw-btn hw-mute"></span>
+            <span class="hw-btn hw-vol1"></span>
+            <span class="hw-btn hw-vol2"></span>
+            <span class="hw-sim"></span>
+          </div>
+
+          <div class="iphone-shell shell-left">
+            <div class="iphone-screen" id="screenLeft">
+              <!-- Notched top + mint atmospheric header -->
+              <div class="mp-head">
+                <div class="ios-status">
+                  <span class="ios-time">9:27</span>
+                  <span class="ios-notch" aria-hidden="true">
+                    <span class="notch-sp"></span>
+                    <span class="notch-cam"></span>
+                  </span>
+                  <span class="ios-icons" aria-hidden="true">
+                    <svg class="ic-sig" viewBox="0 0 18 12" fill="currentColor">
+                      <rect x="0.5" y="8" width="2.8" height="3.5" rx="0.7" />
+                      <rect x="4.7" y="5.8" width="2.8" height="5.7" rx="0.7" />
+                      <rect x="8.9" y="3.3" width="2.8" height="8.2" rx="0.7" />
+                      <rect x="13.1" y="0.8" width="2.8" height="10.7" rx="0.7" />
+                    </svg>
+                    <svg class="ic-wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                      <path d="M1.5 4.2 A9.2 9.2 0 0 1 14.5 4.2" />
+                      <path d="M4.2 7.0 A5.4 5.4 0 0 1 11.8 7.0" />
+                      <circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none" />
+                    </svg>
+                    <svg class="ic-bat" viewBox="0 0 24 12" fill="none">
+                      <rect x="0.8" y="1.4" width="19.4" height="9.2" rx="2.4" stroke="currentColor" stroke-width="1.3" opacity="0.45" />
+                      <rect x="2.6" y="3.1" width="15.8" height="5.8" rx="1.2" fill="currentColor" />
+                      <path d="M21.4 4.1 v3.8 a1.2 1.2 0 0 0 0-3.8z" fill="currentColor" opacity="0.5" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="mp-nav">
+                  <button type="button" class="mp-back" data-action="bring-front" data-target="left" data-tip="前置查看最新数据" aria-label="返回">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.5 3.2 L5.5 8 L10.5 12.8" />
+                    </svg>
+                  </button>
+                  <span class="mp-title">气象监测</span>
+                  <span class="mp-capsule" aria-hidden="true">
+                    <span class="cap-dots"><i></i><i class="big"></i><i></i></span>
+                    <span class="cap-line"></span>
+                    <span class="cap-eye"><i></i></span>
+                  </span>
+                </div>
+
+                <!-- Interactive Top Tab Switcher -->
+                <div class="mp-tabs zone-tabs" role="tablist" aria-label="数据阶段切换">
+                  <button type="button" class="mp-tab is-active" data-phone-tab="left:live" role="tab" aria-selected="true" data-tip="查看实时最新数据">最新数据</button>
+                  <button type="button" class="mp-tab" data-phone-tab="left:history" role="tab" aria-selected="false" data-tip="切换查看历史数据趋势">历史数据</button>
+                </div>
+
+                <!-- Dynamic Sub-header banner -->
+                <div class="mp-banner zone-station" id="leftBanner">
+                  <div class="banner-copy">
+                    <div class="banner-line1">
+                      <span class="banner-h">数据看板</span>
+                      <span class="banner-sep">|</span>
+                      <button type="button" class="station-btn" id="stationSwitchBtn" data-tip="点击切换监测站点">
+                        <svg class="pin-ic" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
+                          <path d="M6 0.5A4.6 4.6 0 0 0 1.4 5.1c0 3.2 4.6 8.4 4.6 8.4s4.6-5.2 4.6-8.4A4.6 4.6 0 0 0 6 0.5zm0 6.3a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z" />
+                        </svg>
+                        <span id="stationNameText">阎厨村指挥部监测点</span>
+                        <span class="caret" aria-hidden="true">▾</span>
+                      </button>
+                    </div>
+                  </div>
+                  <svg class="banner-emblem" viewBox="0 0 110 100" aria-hidden="true">
+                    <use href="#sensor-emblem" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Scrollable Live Data Body -->
+              <div class="mp-scroll" id="leftScroll">
+                <div class="live-view" id="leftLiveView">
+                  <div class="dev-meta zone-device">
+                    <div class="dev-meta-top">
+                      <span class="online-pill"><i></i>在线</span>
+                      <span class="meta-time" id="liveTimestamp">2024-12-08 14:00:25</span>
+                    </div>
+                    <div class="dev-code" id="liveDeviceCode">气象设备202403080935</div>
+                  </div>
+
+                  <div class="kpi-grid zone-kpis" id="kpiGrid">
+                    <!-- Rendered via JS -->
+                  </div>
+                </div>
+
+                <!-- Embedded History mirror view when user clicks 历史数据 directly on Phone 1 -->
+                <div class="mirror-view" id="leftHistoryView" hidden>
+                  <div class="mirror-note">
+                    <span>已同步至历史记录视图</span>
+                    <button type="button" class="mirror-link" data-action="focus-right">聚焦右侧大屏 &gt;</button>
+                  </div>
+                  <div class="mini-detail-list" id="leftMiniHistory"></div>
+                </div>
+              </div>
+
+              <div class="ios-home-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== PHONE 2 (Upper-Right · 历史数据) ========== -->
+        <div class="phone-wrap phone-right anim-item" id="phoneRight" data-phone="right">
+          <!-- Right metallic titanium 3D chassis thickness -->
+          <div class="chassis-edge edge-right" aria-hidden="true">
+            <span class="antenna ant-top"></span>
+            <span class="hw-btn hw-power"></span>
+            <span class="hw-mmwave"></span>
+            <span class="antenna ant-bot"></span>
+          </div>
+
+          <div class="iphone-shell shell-right">
+            <div class="iphone-screen" id="screenRight">
+              <!-- Notched top + mint atmospheric header -->
+              <div class="mp-head">
+                <div class="ios-status">
+                  <span class="ios-time">9:27</span>
+                  <span class="ios-notch" aria-hidden="true">
+                    <span class="notch-sp"></span>
+                    <span class="notch-cam"></span>
+                  </span>
+                  <span class="ios-icons" aria-hidden="true">
+                    <svg class="ic-sig" viewBox="0 0 18 12" fill="currentColor">
+                      <rect x="0.5" y="8" width="2.8" height="3.5" rx="0.7" />
+                      <rect x="4.7" y="5.8" width="2.8" height="5.7" rx="0.7" />
+                      <rect x="8.9" y="3.3" width="2.8" height="8.2" rx="0.7" />
+                      <rect x="13.1" y="0.8" width="2.8" height="10.7" rx="0.7" />
+                    </svg>
+                    <svg class="ic-wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                      <path d="M1.5 4.2 A9.2 9.2 0 0 1 14.5 4.2" />
+                      <path d="M4.2 7.0 A5.4 5.4 0 0 1 11.8 7.0" />
+                      <circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none" />
+                    </svg>
+                    <svg class="ic-bat" viewBox="0 0 24 12" fill="none">
+                      <rect x="0.8" y="1.4" width="19.4" height="9.2" rx="2.4" stroke="currentColor" stroke-width="1.3" opacity="0.45" />
+                      <rect x="2.6" y="3.1" width="15.8" height="5.8" rx="1.2" fill="currentColor" />
+                      <path d="M21.4 4.1 v3.8 a1.2 1.2 0 0 0 0-3.8z" fill="currentColor" opacity="0.5" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="mp-nav">
+                  <button type="button" class="mp-back" data-action="bring-front" data-target="right" data-tip="前置查看历史数据" aria-label="返回">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.5 3.2 L5.5 8 L10.5 12.8" />
+                    </svg>
+                  </button>
+                  <span class="mp-title">气象监测</span>
+                  <span class="mp-capsule" aria-hidden="true">
+                    <span class="cap-dots"><i></i><i class="big"></i><i></i></span>
+                    <span class="cap-line"></span>
+                    <span class="cap-eye"><i></i></span>
+                  </span>
+                </div>
+
+                <!-- Interactive Top Tab Switcher -->
+                <div class="mp-tabs zone-tabs" role="tablist" aria-label="历史数据标签切换">
+                  <button type="button" class="mp-tab" data-phone-tab="right:live" role="tab" aria-selected="false" data-tip="切换查看最新数据看板">最新数据</button>
+                  <button type="button" class="mp-tab is-active" data-phone-tab="right:history" role="tab" aria-selected="true" data-tip="查看历史趋势与记录">历史数据</button>
+                </div>
+
+                <!-- History Header Banner -->
+                <div class="mp-banner mp-banner-hist zone-station" id="rightBanner">
+                  <div class="banner-copy">
+                    <div class="banner-line1">
+                      <span class="banner-h">历史记录</span>
+                      <span class="banner-sep">|</span>
+                      <span class="banner-dev" id="histDeviceCode">气象设备0527</span>
+                    </div>
+                    <button type="button" class="date-range-btn" id="dateRangeBtn" data-tip="点击切换查询日期区间">
+                      <svg class="cal-ic" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" aria-hidden="true">
+                        <rect x="1.5" y="2.5" width="11" height="10" rx="1.6" />
+                        <line x1="1.5" y1="5.6" x2="12.5" y2="5.6" />
+                        <line x1="4.5" y1="1.2" x2="4.5" y2="3.4" />
+                        <line x1="9.5" y1="1.2" x2="9.5" y2="3.4" />
+                      </svg>
+                      <span id="dateStartText">2024-06-16</span>
+                      <span class="caret" aria-hidden="true">▾</span>
+                      <span class="date-to">至</span>
+                      <span id="dateEndText">2024-06-22</span>
+                      <span class="caret" aria-hidden="true">▾</span>
+                    </button>
+                  </div>
+                  <svg class="banner-emblem" viewBox="0 0 110 100" aria-hidden="true">
+                    <use href="#sensor-emblem" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Scrollable History Body -->
+              <div class="mp-scroll mp-scroll-hist" id="rightScroll">
+                <div class="hist-view" id="rightHistoryView">
+                  <!-- Trend chart section -->
+                  <section class="trend-sec zone-device" aria-label="气象趋势">
+                    <div class="sec-head">
+                      <h2 class="sec-title">气象趋势</h2>
+                      <button type="button" class="metric-select-btn" id="metricSelectBtn" data-tip="点击切换趋势监测指标">
+                        <span id="metricSelectLabel">空气温度(℃)</span>
+                        <span class="caret" aria-hidden="true">▾</span>
+                      </button>
+                    </div>
+
+                    <div class="chart-box" id="chartBox" data-tip="悬停或点击曲线查看各时段数值">
+                      <svg class="trend-svg" id="trendSvg" viewBox="0 0 264 134" role="img" aria-label="气象趋势折线图"></svg>
+                      <div class="chart-tooltip" id="chartTooltip">
+                        <div class="ct-time" id="ctTime">2024-06-16 08:00:00</div>
+                        <div class="ct-val" id="ctVal">27℃</div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Section divider strip -->
+                  <div class="sec-gap" aria-hidden="true"></div>
+
+                  <!-- Data Details Timeline -->
+                  <section class="detail-sec zone-kpis" aria-label="数据详情">
+                    <div class="sec-head">
+                      <h2 class="sec-title">数据详情</h2>
+                    </div>
+                    <div class="timeline" id="historyTimeline">
+                      <!-- Rendered via JS -->
+                    </div>
+                  </section>
+                </div>
+
+                <!-- Embedded Live mirror view when user clicks 最新数据 directly on Phone 2 -->
+                <div class="mirror-view" id="rightLiveView" hidden>
+                  <div class="mirror-note">
+                    <span>已同步至实时数据看板</span>
+                    <button type="button" class="mirror-link" data-action="focus-left">聚焦左侧看板 &gt;</button>
+                  </div>
+                  <div class="kpi-grid kpi-grid-compact" id="rightMiniKpis"></div>
+                </div>
+              </div>
+
+              <div class="ios-home-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

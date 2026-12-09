@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汇智农小程序 v1.0 — PART.1 | UI/UX 作品集</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="showcase" id="showcase">
+    <!-- ==================== 顶部角标与微工具栏 ==================== -->
+    <header class="corner-header">
+      <div class="lucky-mark" data-anim="fade-down" style="--d: 0.04s;">
+        <span class="lucky-dots" aria-hidden="true">
+          <span class="dot-solid"></span>
+          <span class="dot-ring"></span>
+        </span>
+        <span>LUCKY 2025</span>
+        <svg class="lucky-arrow" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2 2 L10 10 M10 4 L10 10 L4 10" />
+        </svg>
+      </div>
+
+      <div class="header-right" data-anim="fade-down" style="--d: 0.08s;">
+        <span class="part-label">PART.1</span>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <div class="toolbar-actions" aria-label="页面快捷控制">
+          <button type="button" class="icon-btn" id="previewBtn" title="体验纯代码交互式小程序 (快捷键 Space)" aria-label="体验交互式小程序界面">
+            <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="replayBtn" title="重播入场动效 (快捷键 R)" aria-label="重播入场动效">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="themeBtn" title="切换深色/浅色主题 (快捷键 T)" aria-label="切换深色/浅色主题">
+            <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="printBtn" title="打印或另存为 PDF" aria-label="打印或另存为 PDF">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 16:9 精密层叠舞台 ==================== -->
+    <main class="stage-frame" id="stageFrame">
+      <!-- 1. 左侧品牌与项目介绍 -->
+      <section class="hero-copy" aria-labelledby="projectTitle">
+        <button type="button" class="app-icon-btn" id="appIconBtn" data-anim="icon-pop" title="点击触发汇智农图标田垄波浪动效" aria-label="汇智农应用图标">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <clipPath id="hznClip">
+                <rect x="0" y="0" width="100" height="100" rx="18" ry="18" />
+              </clipPath>
+              <linearGradient id="gO1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f9cf94"/><stop offset="100%" stop-color="#f6bb71"/></linearGradient>
+              <linearGradient id="gO2" x1="0" y1="0.5" x2="1" y2="0"><stop offset="0%" stop-color="#f8b04d"/><stop offset="100%" stop-color="#f49d35"/></linearGradient>
+              <linearGradient id="gO3" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f5911f"/><stop offset="100%" stop-color="#ea7d12"/></linearGradient>
+              <linearGradient id="gG1" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#a2cf35"/><stop offset="100%" stop-color="#87bc29"/></linearGradient>
+              <linearGradient id="gG2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#599f33"/><stop offset="100%" stop-color="#408629"/></linearGradient>
+              <linearGradient id="gG3" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#2c732e"/><stop offset="100%" stop-color="#1f5b24"/></linearGradient>
+            </defs>
+            <g clip-path="url(#hznClip)">
+              <rect width="100" height="100" fill="#ffffff" />
+              <path class="field-strip" style="--i:0" fill="url(#gO1)" d="M -4 -4 L 62 -4 Q 26 8, -4 30 Z" />
+              <path class="field-strip" style="--i:1" fill="url(#gO2)" d="M -4 39 Q 31 12, 82 -4 L 87 -2 Q 37 22, -4 66 Z" />
+              <path class="field-strip" style="--i:2" fill="url(#gO3)" d="M -4 78 Q 38 28, 95 2 L 97 5 Q 50 42, 22 104 L -4 104 Z" />
+              <path class="field-strip" style="--i:3" fill="url(#gG1)" d="M 30 104 Q 56 45, 99 8 L 101 11 Q 67 52, 54 104 Z" />
+              <path class="field-strip" style="--i:4" fill="url(#gG2)" d="M 63 104 Q 74 56, 102 16 L 104 19 Q 86 60, 84 104 Z" />
+              <path class="field-strip" style="--i:5" fill="url(#gG3)" d="M 92 104 Q 93 64, 104 28 L 104 104 Z" />
+            </g>
+          </svg>
+        </button>
+
+        <div class="title-row">
+          <div class="title-mask">
+            <h1 class="hero-title" id="projectTitle" data-anim="title-up">汇智农小程序</h1>
+          </div>
+          <button type="button" class="version-badge" id="versionBadge" data-anim="badge-pop" title="点击查看版本说明">v1.0</button>
+        </div>
+
+        <p class="hero-desc" data-anim="fade-up" style="--d: 0.30s;">
+          "汇智农"是一款专注于农业现代化发展的智能小程序，致力于为<span class="kw" data-dim="users">农民</span>、<span class="kw" data-dim="users">农业合作社</span>、<span class="kw" data-dim="users">农技专家</span>及<span class="kw" data-dim="users">农业企业</span>提供<span class="kw" data-dim="impact">全链条数字化服务</span>。平台整合<span class="kw" data-dim="tech">AI技术</span>、<span class="kw" data-dim="tech">大数据分析</span>与<span class="kw" data-dim="tech">农业专业知识</span>，打造<span class="kw" data-dim="eco">"技术赋能+资源共享"</span>的<span class="kw" data-dim="eco">智慧农业生态圈</span>，助力<span class="kw" data-dim="impact">乡村振兴</span>与<span class="kw" data-dim="impact">农业数字化转型</span>。
+        </p>
+
+        <div class="oodd-bar">
+          <div class="oodd-group" id="ooddGroup" role="group" aria-label="点击几何图形高亮核心关键词">
+            <button type="button" class="oodd-chip" data-dim="users" data-tone="mint" data-anim="chip-pop" style="--d: 0.44s;" title="高亮：服务对象">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#42c1a3"/></svg>
+            </button>
+            <button type="button" class="oodd-chip" data-dim="tech" data-tone="gold" data-anim="chip-pop" style="--d: 0.50s;" title="高亮：核心技术">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fec62b"/></svg>
+            </button>
+            <button type="button" class="oodd-chip" data-dim="eco" data-tone="mint" data-anim="chip-pop" style="--d: 0.56s;" title="高亮：生态定位">
+              <svg viewBox="0 0 13 24" aria-hidden="true"><path d="M 1 1 A 11 11 0 0 1 1 23 Z" fill="#42c1a3"/></svg>
+            </button>
+            <button type="button" class="oodd-chip" data-dim="impact" data-tone="gold" data-anim="chip-pop" style="--d: 0.62s;" title="高亮：社会价值">
+              <svg viewBox="0 0 13 24" aria-hidden="true"><path d="M 1 1 A 11 11 0 0 1 1 23 Z" fill="#fec62b"/></svg>
+            </button>
+          </div>
+
+          <div class="oodd-hint" id="ooddHint" aria-live="polite">
+            <span class="oodd-hint-dot" aria-hidden="true"></span>
+            <span id="ooddHintText"></span>
+            <button type="button" class="hint-clear" id="hintClearBtn">清除</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 深色航拍背景 + 双纯代码 3D iPhone 样机 -->
+      <div class="mobile-visual-spacer" style="display: contents;" id="visualSpacer">
+        <div class="field-backdrop" data-anim="field-wipe" aria-hidden="true">
+          <img class="field-bg-img" src="assets/hd_field_bg.jpg" alt="" draggable="false" />
+        </div>
+
+        <!-- 左侧 3D 倾斜 iPhone（纯代码登录页组件） -->
+        <div class="phone-anchor phone-login-anchor" id="phoneLoginBtn" role="button" tabindex="0" title="点击打开高清交互式「登录页」" aria-label="打开汇智农小程序登录页交互预览">
+          <div class="phone-reveal-left">
+            <div class="phone-float-box">
+              <div class="iphone-3d-frame is-tilt-left">
+                <span class="hw-btn hw-action" aria-hidden="true"></span>
+                <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+                <span class="hw-btn hw-vol-dn" aria-hidden="true"></span>
+                <div class="iphone-glass">
+                  <div class="stage-phone-screen" id="stageLoginMount"></div>
+                </div>
+                <span class="phone-pill">
+                  <span class="phone-pill-dot" aria-hidden="true"></span>
+                  体验登录页
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧 3D 倾斜 iPhone（纯代码首页组件） -->
+        <div class="phone-anchor phone-home-anchor" id="phoneHomeBtn" role="button" tabindex="0" title="点击打开高清交互式「首页」" aria-label="打开汇智农小程序首页交互预览">
+          <div class="phone-reveal-right">
+            <div class="phone-float-box">
+              <div class="iphone-3d-frame is-tilt-right">
+                <span class="hw-btn hw-power" aria-hidden="true"></span>
+                <div class="iphone-glass">
+                  <div class="stage-phone-screen" id="stageHomeMount"></div>
+                </div>
+                <span class="phone-pill">
+                  <span class="phone-pill-dot" aria-hidden="true"></span>
+                  体验首页
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 跨界等轴测 SVG 网格 -->
+      <div class="iso-grid-layer" data-anim="grid-fade" aria-hidden="true">
+        <svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" id="isoGridSvg"></svg>
+      </div>
+
+      <!-- 4. 悬浮红翼 3D 矢量卫星 + 遥感雷达波束 -->
+      <button type="button" class="satellite-layer" id="satelliteBtn" title="点击触发卫星遥感巡田扫描" aria-label="触发卫星遥感巡田扫描">
+        <div class="sat-reveal">
+          <div class="satellite-orbit">
+            <svg class="sat-beam-cone" viewBox="0 0 220 152" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38d4ad" stop-opacity="0.34" />
+                  <stop offset="65%" stop-color="#38d4ad" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#38d4ad" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <polygon points="110,2 18,140 202,140" fill="url(#beamGrad)" />
+              <ellipse class="sonar-ring" cx="110" cy="108" rx="56" ry="22" />
+              <ellipse class="sonar-ring sonar-ring-2" cx="110" cy="108" rx="56" ry="22" />
+            </svg>
+
+            <svg class="sat-svg" viewBox="0 0 240 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="satPanelTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff6686" />
+                  <stop offset="100%" stop-color="#f03f63" />
+                </linearGradient>
+                <linearGradient id="satPanelSide" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#c92347" />
+                  <stop offset="100%" stop-color="#a81a39" />
+                </linearGradient>
+                <linearGradient id="satBody" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#eceff4" />
+                  <stop offset="28%" stop-color="#ffffff" />
+                  <stop offset="72%" stop-color="#dfe4ec" />
+                  <stop offset="100%" stop-color="#c4cbd6" />
+                </linearGradient>
+                <linearGradient id="satDish" x1="0" y1="0" x2="1" y2="0.4">
+                  <stop offset="0%" stop-color="#f4f6fa" />
+                  <stop offset="35%" stop-color="#ffffff" />
+                  <stop offset="75%" stop-color="#d5dbe5" />
+                  <stop offset="100%" stop-color="#b9c1ce" />
+                </linearGradient>
+                <filter id="satShadow" x="-15%" y="-15%" width="130%" height="145%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1a1f2c" flood-opacity="0.14"/>
+                </filter>
+              </defs>
+              <g filter="url(#satShadow)">
+                <polygon points="8,24 44,7 84,23 48,40" fill="url(#satPanelTop)" />
+                <polygon points="8,24 48,40 48,45 8,29" fill="url(#satPanelSide)" />
+                <polygon points="48,40 84,23 84,28 48,45" fill="#9a1733" />
+
+                <polygon points="52,42 88,25 118,37 82,54" fill="url(#satPanelTop)" />
+                <polygon points="52,42 82,54 82,59 52,47" fill="url(#satPanelSide)" />
+                <polygon points="82,54 118,37 118,42 82,59" fill="#9a1733" />
+
+                <ellipse class="sat-sensor-glow" cx="119" cy="107" rx="8" ry="4" fill="#2e9dff" opacity="0.55" />
+                <circle cx="119" cy="105" r="4.2" fill="#1e88e5" />
+                <circle cx="117.6" cy="103.6" r="1.3" fill="#b7e2ff" />
+
+                <ellipse cx="119" cy="87" rx="46" ry="18" fill="#adb6c4" />
+                <path d="M 73 84 C 73 72, 92 64, 119 64 C 146 64, 165 72, 165 84 C 165 95, 145 103, 119 103 C 93 103, 73 95, 73 84 Z" fill="url(#satDish)" />
+                <ellipse cx="119" cy="81" rx="28" ry="10" fill="rgba(130, 142, 160, 0.22)" />
+
+                <path d="M 94 28 L 94 78 C 94 85, 105 90, 119 90 C 133 90, 144 85, 144 78 L 144 28 Z" fill="url(#satBody)" />
+                <ellipse cx="119" cy="28" rx="25" ry="10.5" fill="#ffffff" stroke="#e2e6ee" stroke-width="0.8" />
+
+                <polygon points="122,61 158,44 196,59 160,76" fill="url(#satPanelTop)" />
+                <polygon points="122,61 160,76 160,81 122,66" fill="url(#satPanelSide)" />
+                <polygon points="160,76 196,59 196,64 160,81" fill="#9a1733" />
+
+                <polygon points="164,78 200,61 232,74 196,91" fill="url(#satPanelTop)" />
+                <polygon points="164,78 196,91 196,96 164,83" fill="url(#satPanelSide)" />
+                <polygon points="196,91 232,74 232,79 196,96" fill="#9a1733" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </button>
+
+      <!-- 5. 高清 3D 四区块等轴测智慧农田图层 -->
+      <div class="farm-layer" id="farmLayer" role="button" tabindex="0" title="点击触发农田遥感扫描动效" aria-label="智慧农田等轴测模型，点击扫描">
+        <div class="farm-reveal">
+          <div class="farm-inner">
+            <img class="farm-img" src="assets/hd_iso_farm.webp" alt="高清3D等轴测四区块智慧农田" draggable="false" />
+            <div class="farm-scan-overlay" aria-hidden="true">
+              <div class="farm-scan-beam"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 左下角 MINI PROGRAMS ==================== -->
+    <footer class="corner-footer">
+      <span class="mini-programs-label" data-anim="fade-up" style="--d: 0.68s;">MINI PROGRAMS</span>
+    </footer>
+  </div>
+
+  <!-- ==================== 交互式真机预览弹窗（100% 纯代码组件） ==================== -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-topbar">
+      <span id="modalTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">汇智农小程序纯代码交互预览</span>
+      <div class="seg-tabs" role="tablist" aria-label="切换预览界面">
+        <button type="button" class="seg-tab is-active" id="tabLogin" role="tab" aria-selected="true">登录页</button>
+        <button type="button" class="seg-tab" id="tabHome" role="tab" aria-selected="false">首页</button>
+      </div>
+      <button type="button" class="modal-close" id="modalCloseBtn" title="关闭预览 (Esc)" aria-label="关闭预览">
+        <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-device-stage" id="modalDeviceStage">
+      <div class="modal-iphone-shell" id="modalIphoneShell">
+        <div class="device-screen" id="deviceScreen">
+          <div class="screen-slide is-login" id="modalLoginMount"></div>
+          <div class="screen-slide is-home" id="modalHomeMount"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="modal-caption" id="modalCaption">可输入任意账号密码后点击「登录」，直接跳转体验纯代码构建的首页与各底部标签页</p>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

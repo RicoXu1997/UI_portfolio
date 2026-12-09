@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-surface="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>页面分析 · 专家问答 | 掌上丰收小程序</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Single deduplicated image pool (referenced via JS so standalone HTML embeds each asset once) -->
+  <div id="assetPool" hidden aria-hidden="true">
+    <img id="imgWangCy" src="assets/av_wang_cy.jpg" alt="" />
+    <img id="imgZheng" src="assets/av_zheng.jpg" alt="" />
+  </div>
+
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全页浅色画布 (T)" data-tip-pos="left" aria-label="切换全页明暗主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <main class="slide" id="slide">
+    <!-- ==================== LEFT COLUMN (~39%) ==================== -->
+    <section class="left-col" aria-label="页面分析说明">
+      <header class="page-header anim-item">
+        <h1 class="page-title">页面分析</h1>
+        <svg class="title-diamonds" viewBox="0 0 38 26" aria-hidden="true">
+          <polygon class="d-back" points="25,3 35,13 25,23 15,13" fill="#6d649d" />
+          <polygon class="d-front" points="14,3 24,13 14,23 4,13" fill="#7855fa" />
+        </svg>
+      </header>
+
+      <!-- Block 1: 价值关联 -->
+      <div class="callout-block anim-item" id="blockValue" data-focus-block="value">
+        <button type="button" class="callout-head" data-focus="value" data-tip="高亮联动右侧专家头部信息区" aria-pressed="false">
+          <h2 class="callout-title">价值关联</h2>
+          <p class="callout-desc">
+            在页面头部，以简洁明了的方式呈现专家的专业履历与资质信息，并同步展示咨询次数、回复量、回复率等核心服务数据。其中，咨询量、回复量、回复率等关键指标采用品牌主色调进行加粗处理，以视觉化形式强化重点信息，快速消除用户问诊前的顾虑，提升决策效率，增强用户对专家专业能力的信任感。
+          </p>
+        </button>
+
+        <!-- Sculpted floating isolated expert card with top-right circular avatar cutout -->
+        <div class="iso-expert-wrap" role="button" tabindex="0" data-focus="value" data-tip="点击高亮对应模块 · 双击放大体验详情页">
+          <div class="iso-expert-card">
+            <div class="iso-notch-cap" aria-hidden="true"></div>
+            <div class="iso-av">
+              <img data-asset="wang" alt="王朝阳头像" />
+            </div>
+
+            <div class="iso-head-row">
+              <span class="exp-name">王朝阳</span>
+              <span class="role-badge">高级农艺师</span>
+            </div>
+            <div class="exp-org">河南省郑州市二七区郑州市蔬菜研究所</div>
+
+            <div class="exp-stats">
+              <div class="stat-col">
+                <span class="stat-num">403</span>
+                <span class="stat-lbl">咨询量</span>
+              </div>
+              <div class="stat-col">
+                <span class="stat-num">397</span>
+                <span class="stat-lbl">回复量</span>
+              </div>
+              <div class="stat-col">
+                <span class="stat-num">99%</span>
+                <span class="stat-lbl">回复率</span>
+              </div>
+            </div>
+
+            <p class="exp-bio">
+              <span class="bio-tag">专家简介</span>
+              从业经验8年。毕业于河南科技学院(本科)和河南农业大学(研究生)的园艺专业，目前在郑州市蔬菜研究所工作，擅长马铃薯和其他根茎类作物的种植技术管理。在全国各类期刊杂志发表栽培管理技术文章50余篇，编写技术书籍2本!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 2: 热门问答 -->
+      <div class="callout-block anim-item" id="blockHot" data-focus-block="hot">
+        <button type="button" class="callout-head" data-focus="hot" data-tip="高亮联动右侧热门问答列表" aria-pressed="false">
+          <h2 class="callout-title">热门问答</h2>
+          <p class="callout-desc">
+            在专家个人信息板块下方，同步展示该专家过往的高频问答记录。用户可通过浏览这些热门问题及对应解决方案，快速找到同类问题的答案，既能避免重复提问，节省咨询时间，也能提高专家服务效率，实现供需双方的双向减负。
+          </p>
+        </button>
+
+        <!-- Isolated floating Q&A card -->
+        <button type="button" class="iso-qa-card" data-focus="hot" data-open-qa="0" data-tip="点击高亮对应问答 · 双击打开对话详情">
+          <div class="qa-line qa-q">
+            <span class="qa-tag is-q" aria-hidden="true">问</span>
+            <span class="qa-q-text">以前用滑石粉拌土豆种植，请教老师白云石粉可以拌土豆种植吗?</span>
+          </div>
+          <div class="qa-line qa-a">
+            <span class="qa-tag is-a" aria-hidden="true">答</span>
+            <span class="qa-a-text">种土豆时使用滑石粉，主要是为了稀释杀菌剂原药的浓度，同时补充钙离子!白云石粉主要是为了补充土壤中的镁元素，将少量的白云石粉直...</span>
+          </div>
+          <div class="qa-foot">
+            <span>全部3条信息</span>
+            <span>更新于2024-12-15</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT MASONRY (3 Staggered App Columns) ==================== -->
+    <section class="masonry-stage" id="masonryStage" aria-label="专家问答多页面界面展示">
+      <div class="masonry-grid">
+
+        <!-- ========== COLUMN 1: 专家详情 + 我的问答 ========== -->
+        <div class="m-col m-col-1 anim-item">
+          <!-- Screen 1A: 专家详情 (standard 1:1.98 iPhone frame with internal vertical scroll/swipe) -->
+          <article class="app-frame frame-detail" data-screen="detail" aria-label="专家详情页面">
+            <div class="app-screen">
+              <div class="mp-head-mint" data-open-modal="detail" data-tip="点击放大体验「专家详情」">
+                <div class="ios-status">
+                  <span class="ios-time">9:27</span>
+                  <span class="ios-icons" aria-hidden="true">
+                    <svg class="ic-sig" viewBox="0 0 18 12" fill="currentColor"><rect x="0.5" y="8" width="2.8" height="3.5" rx="0.7"/><rect x="4.7" y="5.8" width="2.8" height="5.7" rx="0.7"/><rect x="8.9" y="3.3" width="2.8" height="8.2" rx="0.7"/><rect x="13.1" y="0.8" width="2.8" height="10.7" rx="0.7"/></svg>
+                    <svg class="ic-wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2A9.2 9.2 0 0 1 14.5 4.2"/><path d="M4.2 7A5.4 5.4 0 0 1 11.8 7"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+                    <svg class="ic-bat" viewBox="0 0 24 12" fill="none"><rect x="0.8" y="1.4" width="19.4" height="9.2" rx="2.4" stroke="currentColor" stroke-width="1.3" opacity="0.45"/><rect x="2.6" y="3.1" width="15.8" height="5.8" rx="1.2" fill="currentColor"/><path d="M21.4 4.1v3.8a1.2 1.2 0 0 0 0-3.8z" fill="currentColor" opacity="0.5"/></svg>
+                  </span>
+                </div>
+                <div class="mp-nav">
+                  <span class="mp-back" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3.2L5.5 8l5 4.8"/></svg></span>
+                  <span class="mp-title">专家详情</span>
+                  <span class="mp-capsule" aria-hidden="true"><span class="cap-dots"><i></i><i class="big"></i><i></i></span><span class="cap-line"></span><span class="cap-eye"><i></i></span></span>
+                </div>
+              </div>
+
+              <div class="scroll-host">
+                <div class="detail-scroll js-drag-scroll" id="masonryDetailScroll" data-tip="滚轮或上下拖拽滑动浏览全部问答">
+                <div class="detail-hero zone-value" data-open-modal="detail" data-tip="上下滑动浏览 · 点击放大查看">
+                  <div class="dh-top">
+                    <div class="dh-info">
+                      <div class="dh-title-row">
+                        <span class="exp-name">王朝阳</span>
+                        <span class="role-badge">高级农艺师</span>
+                      </div>
+                      <div class="exp-org">河南省郑州市二七区郑州市蔬菜研究所</div>
+                    </div>
+                    <div class="dh-av">
+                      <img data-asset="wang" alt="王朝阳头像" />
+                    </div>
+                  </div>
+
+                  <div class="exp-stats">
+                    <div class="stat-col">
+                      <span class="stat-num">403</span>
+                      <span class="stat-lbl">咨询量</span>
+                    </div>
+                    <div class="stat-col">
+                      <span class="stat-num">397</span>
+                      <span class="stat-lbl">回复量</span>
+                    </div>
+                    <div class="stat-col">
+                      <span class="stat-num">99%</span>
+                      <span class="stat-lbl">回复率</span>
+                    </div>
+                  </div>
+
+                  <p class="exp-bio">
+                    <span class="bio-tag">专家简介</span>
+                    从业经验8年。毕业于河南科技学院(本科)和河南农业大学(研究生)的园艺专业，目前在郑州市蔬菜研究所工作，擅长马铃薯和其他根茎类作物的种植技术管理。在全国各类期刊杂志发表栽培管理技术文章50余篇，编写技术书籍2本!
+                  </p>
+                </div>
+
+                  <div class="detail-qa-list zone-hot" id="masonryDetailQa">
+                    <!-- Rendered by JS -->
+                  </div>
+                </div>
+                <div class="ios-scroll-track" aria-hidden="true"><span class="ios-scroll-thumb"></span></div>
+              </div>
+
+              <div class="detail-cta-bar">
+                <button type="button" class="mint-cta-btn" data-open-modal="ask" data-tip="打开「我要提问」交互页面">我要提问</button>
+              </div>
+              <div class="ios-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </article>
+
+          <!-- Screen 1B: 我的问答 (bottom edge bleed) -->
+          <article class="app-frame frame-mine" data-screen="mine" aria-label="我的问答页面">
+            <div class="app-screen">
+              <div class="mp-head-mint" data-open-modal="mine" data-tip="点击放大体验「我的问答」页面">
+                <div class="ios-status">
+                  <span class="ios-time">9:27</span>
+                  <span class="ios-icons" aria-hidden="true">
+                    <svg class="ic-sig" viewBox="0 0 18 12" fill="currentColor"><rect x="0.5" y="8" width="2.8" height="3.5" rx="0.7"/><rect x="4.7" y="5.8" width="2.8" height="5.7" rx="0.7"/><rect x="8.9" y="3.3" width="2.8" height="8.2" rx="0.7"/><rect x="13.1" y="0.8" width="2.8" height="10.7" rx="0.7"/></svg>
+                    <svg class="ic-wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2A9.2 9.2 0 0 1 14.5 4.2"/><path d="M4.2 7A5.4 5.4 0 0 1 11.8 7"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+                    <svg class="ic-bat" viewBox="0 0 24 12" fill="none"><rect x="0.8" y="1.4" width="19.4" height="9.2" rx="2.4" stroke="currentColor" stroke-width="1.3" opacity="0.45"/><rect x="2.6" y="3.1" width="15.8" height="5.8" rx="1.2" fill="currentColor"/><path d="M21.4 4.1v3.8a1.2 1.2 0 0 0 0-3.8z" fill="currentColor" opacity="0.5"/></svg>
+                  </span>
+                </div>
+                <div class="mp-nav">
+                  <span class="mp-back" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3.2L5.5 8l5 4.8"/></svg></span>
+                  <span class="mp-title">我的问答</span>
+                  <span class="mp-capsule" aria-hidden="true"><span class="cap-dots"><i></i><i class="big"></i><i></i></span><span class="cap-line"></span><span class="cap-eye"><i></i></span></span>
+                </div>
+              </div>
+              <div class="mine-scroll zone-hot js-drag-scroll" id="masonryMineList">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ========== COLUMN 2: 底部提问页 + 专家问答列表 ========== -->
+        <div class="m-col m-col-2 anim-item">
+          <!-- Screen 2A: Clean bottom portion of detail/ask screen bleeding at top (matching p19.jpg) -->
+          <article class="app-frame frame-top-stub" data-screen="detail" aria-label="提问入口底部视图">
+            <div class="app-screen stub-screen">
+              <div class="stub-space" data-open-modal="ask" data-tip="点击打开「我要提问」页面"></div>
+              <div class="stub-footer">
+                <button type="button" class="mint-cta-btn" data-open-modal="ask" data-tip="点击发起专家提问">我要提问</button>
+              </div>
+              <div class="ios-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </article>
+
+          <!-- Screen 2B: 专家问答 list -->
+          <article class="app-frame frame-experts" data-screen="experts" aria-label="专家问答列表页面">
+            <div class="app-screen experts-screen">
+              <div class="mp-head-mint" data-open-modal="experts" data-tip="点击放大体验「专家问答」列表">
+                <div class="ios-status">
+                  <span class="ios-time">9:27</span>
+                  <span class="ios-icons" aria-hidden="true">
+                    <svg class="ic-sig" viewBox="0 0 18 12" fill="currentColor"><rect x="0.5" y="8" width="2.8" height="3.5" rx="0.7"/><rect x="4.7" y="5.8" width="2.8" height="5.7" rx="0.7"/><rect x="8.9" y="3.3" width="2.8" height="8.2" rx="0.7"/><rect x="13.1" y="0.8" width="2.8" height="10.7" rx="0.7"/></svg>
+                    <svg class="ic-wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2A9.2 9.2 0 0 1 14.5 4.2"/><path d="M4.2 7A5.4 5.4 0 0 1 11.8 7"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+                    <svg class="ic-bat" viewBox="0 0 24 12" fill="none"><rect x="0.8" y="1.4" width="19.4" height="9.2" rx="2.4" stroke="currentColor" stroke-width="1.3" opacity="0.45"/><rect x="2.6" y="3.1" width="15.8" height="5.8" rx="1.2" fill="currentColor"/><path d="M21.4 4.1v3.8a1.2 1.2 0 0 0 0-3.8z" fill="currentColor" opacity="0.5"/></svg>
+                  </span>
+                </div>
+                <div class="mp-nav">
+                  <span class="mp-back" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3.2L5.5 8l5 4.8"/></svg></span>
+                  <span class="mp-title">专家问答</span>
+                  <span class="mp-capsule" aria-hidden="true"><span class="cap-dots"><i></i><i class="big"></i><i></i></span><span class="cap-line"></span><span class="cap-eye"><i></i></span></span>
+                </div>
+              </div>
+
+              <!-- Live inline search bar -->
+              <div class="exp-search-wrap">
+                <div class="search-pill">
+                  <svg class="search-ic" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="6.2" cy="6.2" r="4.4" />
+                    <line x1="9.6" y1="9.6" x2="12.5" y2="12.5" />
+                  </svg>
+                  <input type="text" id="inlineSearchInput" class="search-input" placeholder="请输入关键词" aria-label="搜索专家关键词" />
+                  <button type="button" id="inlineSearchBtn" class="search-btn" data-tip="按关键词筛选专家">搜索</button>
+                </div>
+
+                <div class="sort-row">
+                  <button type="button" class="sort-btn" id="inlineSortBtn" data-tip="点击切换排序方式">
+                    <span id="inlineSortLabel">综合排序</span>
+                    <span class="caret" aria-hidden="true">▾</span>
+                  </button>
+                  <button type="button" class="sort-btn" id="inlineCatBtn" data-tip="点击切换擅长领域">
+                    <span id="inlineCatLabel">领域分类</span>
+                    <span class="caret" aria-hidden="true">▾</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="experts-scroll zone-value js-drag-scroll" id="masonryExpertsList">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Floating mint pill: 我的问答 -->
+              <button type="button" class="fab-mine" data-open-modal="mine" data-tip="打开「我的问答」记录">
+                <span class="fab-q" aria-hidden="true">?</span>
+                <span>我的问答</span>
+              </button>
+              <div class="ios-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ========== COLUMN 3: 问答详情对话 + 我要提问 (editorial right bleed) ========== -->
+        <div class="m-col m-col-3 anim-item">
+          <!-- Screen 3A: 问答详情对话页 -->
+          <article class="app-frame frame-chat" data-screen="chat" aria-label="问答详情对话页面">
+            <div class="app-screen chat-screen">
+              <div class="chat-scroll zone-hot js-drag-scroll" id="masonryChatScroll" data-open-modal="chat" data-tip="点击放大查看完整对话并追问">
+                <div class="chat-time">2024-12-15 12:30:00</div>
+                <div class="chat-msg">
+                  <div class="chat-av">
+                    <img data-asset="zheng" alt="郑俊伟头像" />
+                  </div>
+                  <div class="chat-body">
+                    <div class="chat-sender">郑俊伟</div>
+                    <div class="chat-bubble">
+                      <p>虽然滑石粉具有很多优良的特性，但在使用的过程中也需要注意一些事项。首先，滑石粉的使用量不能过多，一般不宜超过土豆重量的5%。过多的滑石粉会对土豆的生长产生负面影响。</p>
+                      <p>另外，滑石粉的选择也需要谨慎。要选择无污染、无害的滑石粉，以免对土豆产生伤害。同时，使用滑石粉的每一步骤也需要非常细心，以确保滑石粉能够均匀地分布在土豆表面，不会对土豆生长造成抑制。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <form class="chat-input-bar" id="inlineChatForm">
+                <div class="chat-field">
+                  <svg class="cam-ic" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1.5 4.2A1.4 1.4 0 0 1 2.9 2.8h1.8l1-1.4h4.6l1 1.4h1.8a1.4 1.4 0 0 1 1.4 1.4v6.6a1.4 1.4 0 0 1-1.4 1.4H2.9a1.4 1.4 0 0 1-1.4-1.4V4.2Z" />
+                    <circle cx="8" cy="7.4" r="2.2" />
+                  </svg>
+                  <input type="text" id="inlineChatInput" placeholder="描述您的问题继续提问" aria-label="继续提问输入框" />
+                </div>
+                <button type="submit" class="chat-send-btn" data-tip="发送追问">发送</button>
+              </form>
+              <div class="ios-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </article>
+
+          <!-- Screen 3B: 我要提问 -->
+          <article class="app-frame frame-ask" data-screen="ask" aria-label="我要提问页面">
+            <div class="app-screen ask-screen" data-open-modal="ask" data-tip="点击放大体验「我要提问」表单">
+              <div class="mp-head-mint">
+                <div class="ios-status">
+                  <span class="ios-time">9:27</span>
+                  <span class="ios-icons" aria-hidden="true">
+                    <svg class="ic-sig" viewBox="0 0 18 12" fill="currentColor"><rect x="0.5" y="8" width="2.8" height="3.5" rx="0.7"/><rect x="4.7" y="5.8" width="2.8" height="5.7" rx="0.7"/><rect x="8.9" y="3.3" width="2.8" height="8.2" rx="0.7"/><rect x="13.1" y="0.8" width="2.8" height="10.7" rx="0.7"/></svg>
+                    <svg class="ic-wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2A9.2 9.2 0 0 1 14.5 4.2"/><path d="M4.2 7A5.4 5.4 0 0 1 11.8 7"/><circle cx="8" cy="10.1" r="1.2" fill="currentColor" stroke="none"/></svg>
+                    <svg class="ic-bat" viewBox="0 0 24 12" fill="none"><rect x="0.8" y="1.4" width="19.4" height="9.2" rx="2.4" stroke="currentColor" stroke-width="1.3" opacity="0.45"/><rect x="2.6" y="3.1" width="15.8" height="5.8" rx="1.2" fill="currentColor"/><path d="M21.4 4.1v3.8a1.2 1.2 0 0 0 0-3.8z" fill="currentColor" opacity="0.5"/></svg>
+                  </span>
+                </div>
+                <div class="mp-nav">
+                  <span class="mp-back" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3.2L5.5 8l5 4.8"/></svg></span>
+                  <span class="mp-title">我要提问</span>
+                  <span class="mp-capsule" aria-hidden="true"><span class="cap-dots"><i></i><i class="big"></i><i></i></span><span class="cap-line"></span><span class="cap-eye"><i></i></span></span>
+                </div>
+              </div>
+
+              <div class="ask-preview-body">
+                <p class="ask-placeholder">请清楚描述您的问题，补充品种、地域等信息。上传图片，便于专家回答更准确</p>
+                <div class="ask-upload-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 20" fill="currentColor">
+                    <path d="M9 1.5L7.1 4H3.5A2.5 2.5 0 0 0 1 6.5v10A2.5 2.5 0 0 0 3.5 19h17a2.5 2.5 0 0 0 2.5-2.5v-10A2.5 2.5 0 0 0 20.5 4h-3.6L15 1.5H9zm3 13.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" />
+                  </svg>
+                </div>
+              </div>
+              <div class="ask-bottom-tint" aria-hidden="true"></div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULL INTERACTIVE 1:2.04 iPHONE MODAL ==================== -->
+  <div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-label="交互式小程序预览" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-shell">
+      <div class="modal-tabs" role="tablist" aria-label="切换预览页面">
+        <button type="button" class="m-pill" data-modal-route="detail" role="tab">专家详情</button>
+        <button type="button" class="m-pill" data-modal-route="experts" role="tab">专家问答</button>
+        <button type="button" class="m-pill" data-modal-route="mine" role="tab">我的问答</button>
+        <button type="button" class="m-pill" data-modal-route="chat" role="tab">问答详情</button>
+        <button type="button" class="m-pill" data-modal-route="ask" role="tab">我要提问</button>
+      </div>
+
+      <div class="modal-iphone">
+        <div class="modal-screen" id="modalScreen">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <button type="button" class="modal-close" id="modalClose" data-tip="关闭预览 (Esc)" aria-label="关闭预览">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="5" y1="5" x2="15" y2="15" />
+          <line x1="15" y1="5" x2="5" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

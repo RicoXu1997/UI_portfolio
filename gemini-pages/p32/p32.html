@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-surface="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>组件系统-设计规范</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Quiet Top-Right Utility Controls (Max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面控制">
+    <button class="util-btn" id="btnReplay" type="button" data-tip="重播入场动效 (R)" aria-label="重播入场动效">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 9.5a5.5 5.5 0 1 1 1.4 3.7" />
+        <path d="M4.5 5.6v3.9h3.9" />
+      </svg>
+    </button>
+    <button class="util-btn" id="btnTheme" type="button" data-tip="切换深浅主题 (T)" aria-label="切换深浅主题">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="5.8" />
+        <path d="M10 4.2a5.8 5.8 0 0 1 0 11.6z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Viewport-Anchored Hover Tooltip -->
+  <div class="hover-tip" id="hoverTip" role="tooltip" aria-hidden="true"></div>
+
+  <main class="slide" id="slide">
+    <!-- ==================== TOP DARK HERO BAND (54%) ==================== -->
+    <section class="top-band">
+      <!-- Left Editorial Column -->
+      <div class="hero-col reveal" style="--d: 0ms">
+        <h1 class="hero-title"><span class="t-purple">组件系统</span>-<span class="t-main">设计规范</span></h1>
+
+        <div class="hero-block">
+          <h2 class="hb-h">- 组件颗粒度</h2>
+          <p class="hb-p">
+            本次以该项目为基点，组件粒度以「原子设计理论」为指导，按照原子、分子、组件、模板、页面5个层面，构架一套TSD生态组件系统，往后即可投产到其他应用平台中去。
+          </p>
+        </div>
+
+        <div class="hero-block">
+          <h2 class="hb-h">- 持续迭代</h2>
+          <p class="hb-p">
+            根据组件的使用频率、适配时间、可复用性进行排序，制定了逐步更新计划。
+          </p>
+        </div>
+      </div>
+
+      <!-- Center 5-Column Atomic Design Matrix -->
+      <div class="atomic-grid reveal" style="--d: 140ms" role="list" aria-label="原子设计五层级">
+        <button class="atom-col" type="button" data-level="atom" data-tip="点击高亮对应基础规范面板">
+          <svg class="atom-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <ellipse cx="14" cy="14" rx="10" ry="4.4" transform="rotate(42 14 14)" stroke="#4f8ef7" stroke-width="1.4" />
+            <ellipse cx="14" cy="14" rx="10" ry="4.4" transform="rotate(-42 14 14)" stroke="#24d39a" stroke-width="1.4" />
+            <circle cx="14" cy="14" r="2.2" fill="#24d39a" />
+          </svg>
+          <span class="atom-name">原子</span>
+          <ul class="atom-list">
+            <li>颜色</li>
+            <li>字体</li>
+            <li>阴影</li>
+            <li>圆角</li>
+            <li>…</li>
+          </ul>
+        </button>
+
+        <button class="atom-col" type="button" data-level="molecule" data-tip="点击高亮对应分子组件面板">
+          <svg class="atom-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M10 18L18 10" stroke="#4f8ef7" stroke-width="1.4" />
+            <circle cx="10" cy="18" r="3.4" stroke="#4f8ef7" stroke-width="1.4" />
+            <circle cx="18" cy="10" r="3.4" stroke="#24d39a" stroke-width="1.4" />
+            <circle cx="18" cy="10" r="1.4" fill="#24d39a" />
+          </svg>
+          <span class="atom-name">分子</span>
+          <ul class="atom-list">
+            <li>按钮</li>
+            <li>单选</li>
+            <li>输入框</li>
+            <li>选择器</li>
+            <li>…</li>
+          </ul>
+        </button>
+
+        <button class="atom-col" type="button" data-level="organism" data-tip="点击高亮对应复合组件面板">
+          <svg class="atom-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <polygon points="14,5 18,7.3 18,11.7 14,14 10,11.7 10,7.3" stroke="#24d39a" stroke-width="1.35" />
+            <polygon points="10,12 14,14.3 14,18.7 10,21 6,18.7 6,14.3" stroke="#4f8ef7" stroke-width="1.35" />
+            <polygon points="18,12 22,14.3 22,18.7 18,21 14,18.7 14,14.3" stroke="#4f8ef7" stroke-width="1.35" />
+            <circle cx="14" cy="13.5" r="1.6" fill="#24d39a" />
+          </svg>
+          <span class="atom-name">组件</span>
+          <ul class="atom-list">
+            <li>导航</li>
+            <li>列表</li>
+            <li>弹窗</li>
+            <li>表单</li>
+            <li>…</li>
+          </ul>
+        </button>
+
+        <button class="atom-col" type="button" data-level="template" data-tip="点击高亮对应模板布局面板">
+          <svg class="atom-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="6.5" height="6.5" rx="1.2" stroke="#4f8ef7" stroke-width="1.35" />
+            <rect x="15.5" y="6" width="6.5" height="6.5" rx="1.2" stroke="#24d39a" stroke-width="1.35" />
+            <rect x="6" y="15.5" width="6.5" height="6.5" rx="1.2" stroke="#4f8ef7" stroke-width="1.35" />
+            <rect x="15.5" y="15.5" width="6.5" height="6.5" rx="1.2" stroke="#4f8ef7" stroke-width="1.35" />
+            <circle cx="18.75" cy="9.25" r="1.4" fill="#24d39a" />
+          </svg>
+          <span class="atom-name">模板</span>
+          <ul class="atom-list">
+            <li>框架</li>
+            <li>卡片分布区</li>
+            <li>间距分割</li>
+            <li>…</li>
+          </ul>
+        </button>
+
+        <button class="atom-col" type="button" data-level="page" data-tip="点击高亮对应页面级规范面板">
+          <svg class="atom-ico" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="14" height="14" rx="2" stroke="#4f8ef7" stroke-width="1.35" />
+            <rect x="12" y="12" width="9" height="9" rx="1.2" stroke="#24d39a" stroke-width="1.35" />
+            <circle cx="16.5" cy="16.5" r="1.4" fill="#24d39a" />
+          </svg>
+          <span class="atom-name">页面</span>
+          <ul class="atom-list">
+            <li>列表页</li>
+            <li>详情页</li>
+            <li>结果页</li>
+            <li>…</li>
+          </ul>
+        </button>
+      </div>
+
+      <!-- Right Venn Diagram (统一性 · 效率 · 协作) -->
+      <div class="venn-col reveal" style="--d: 220ms" aria-label="设计系统三大价值">
+        <div class="venn-caption v-top">
+          <span>产品体验一致性</span>
+          <i class="v-chev v-up" aria-hidden="true"></i>
+        </div>
+
+        <svg class="venn-svg" viewBox="0 0 260 226" aria-hidden="false">
+          <g class="venn-ring is-cons" data-venn="consistency" tabindex="0" role="button" aria-label="统一性 Consistency">
+            <circle cx="130" cy="76" r="64" fill="rgba(116, 102, 242, 0.22)" stroke="#7c6cf5" stroke-width="1.25" />
+            <text x="130" y="64" text-anchor="middle" class="vn-zh" fill="#8b7ef8">统一性</text>
+            <text x="130" y="81" text-anchor="middle" class="vn-en" fill="rgba(162, 152, 250, 0.78)">Consistency</text>
+          </g>
+          <g class="venn-ring is-eff" data-venn="effectiveness" tabindex="0" role="button" aria-label="效率 Effectiveness">
+            <circle cx="88" cy="150" r="64" fill="rgba(26, 193, 140, 0.16)" stroke="#1ac18c" stroke-width="1.25" />
+            <text x="72" y="150" text-anchor="middle" class="vn-zh" fill="#24d39a">效率</text>
+            <text x="72" y="167" text-anchor="middle" class="vn-en" fill="rgba(54, 214, 162, 0.75)">Effectiveness</text>
+          </g>
+          <g class="venn-ring is-col" data-venn="collaboration" tabindex="0" role="button" aria-label="协作 Collaboration">
+            <circle cx="172" cy="150" r="64" fill="rgba(224, 92, 100, 0.16)" stroke="#e05c64" stroke-width="1.25" />
+            <text x="188" y="150" text-anchor="middle" class="vn-zh" fill="#eb6d74">协作</text>
+            <text x="188" y="167" text-anchor="middle" class="vn-en" fill="rgba(235, 118, 125, 0.75)">Collaboration</text>
+          </g>
+        </svg>
+
+        <div class="venn-bottom-row">
+          <div class="venn-caption">
+            <i class="v-chev v-dn" aria-hidden="true"></i>
+            <span>设计/产研团队效率提升</span>
+          </div>
+          <div class="venn-caption">
+            <i class="v-chev v-dn" aria-hidden="true"></i>
+            <span>全链路协同</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM COMPONENT LIBRARY WALL (46%) ==================== -->
+    <section class="wall-band reveal" style="--d: 300ms" aria-label="TSD 组件规范画板墙">
+      <!-- Col 1: Empty States -->
+      <article class="spec-board" data-board="empty" data-levels="page template" tabindex="0" role="button" data-tip="点击交互体验「Empty 空状态组件」">
+        <div class="board-mount" data-mount="empty"></div>
+      </article>
+
+      <!-- Col 2: Select -->
+      <article class="spec-board" data-board="select" data-levels="molecule atom" tabindex="0" role="button" data-tip="点击交互体验「Select 选择器组件」">
+        <div class="board-head">Select</div>
+        <div class="board-mount" data-mount="select"></div>
+      </article>
+
+      <!-- Col 3: Card (Top) + Form (Bottom) -->
+      <div class="spec-stack">
+        <article class="spec-board is-card-top" data-board="card" data-levels="template page" tabindex="0" role="button" data-tip="点击交互体验「Card 卡片组件」">
+          <div class="board-head">Card</div>
+          <div class="board-mount" data-mount="card"></div>
+        </article>
+        <article class="spec-board is-form-bot" data-board="form" data-levels="organism molecule" tabindex="0" role="button" data-tip="点击交互体验「Form 表单控件集」">
+          <div class="board-head">Form</div>
+          <div class="board-mount" data-mount="form"></div>
+        </article>
+      </div>
+
+      <!-- Col 4: Cascader -->
+      <article class="spec-board" data-board="cascader" data-levels="organism molecule" tabindex="0" role="button" data-tip="点击交互体验「Cascader 级联选择器」">
+        <div class="board-head">Cascader</div>
+        <div class="board-mount" data-mount="cascader"></div>
+      </article>
+
+      <!-- Col 5: Timeline (Top) + Banner (Bottom) -->
+      <div class="spec-stack">
+        <article class="spec-board is-tl-top" data-board="timeline" data-levels="organism template" tabindex="0" role="button" data-tip="点击交互体验「Timeline 时间轴组件」">
+          <div class="board-head">Timeline</div>
+          <div class="board-mount" data-mount="timeline"></div>
+        </article>
+        <article class="spec-board is-bn-bot" data-board="banner" data-levels="organism atom" tabindex="0" role="button" data-tip="点击交互体验「Banner 公告提示条」">
+          <div class="board-head">Banner</div>
+          <div class="board-mount" data-mount="banner"></div>
+        </article>
+      </div>
+
+      <!-- Col 6: Button -->
+      <article class="spec-board" data-board="button" data-levels="atom molecule" tabindex="0" role="button" data-tip="点击交互体验「Button 按钮规范」">
+        <div class="board-head">Button</div>
+        <div class="board-mount" data-mount="button"></div>
+      </article>
+    </section>
+
+    <div class="page-toast" id="pageToast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Live Interactive Component Playground Modal -->
+  <div class="modal-backdrop" id="compModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="mh-left">
+          <span class="mh-tag">TSD Design System</span>
+          <h2 id="modalTitle">组件交互预览</h2>
+        </div>
+        <button class="mh-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

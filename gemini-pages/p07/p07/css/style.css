@@ -1,0 +1,552 @@
+/* ==========================================================================
+   1. 设计变量（极简纯净，精确复刻 p07.jpg，所有交互统一 0.3s 零延迟）
+   ========================================================================== */
+:root {
+  --top-bg: #f6f7f9;
+  --dark-bg: #1a1826;
+  --text-primary: #22242c;
+  --text-on-dark: rgba(226, 228, 238, 0.78);
+  --diamond-front: #7855fa;
+  --diamond-back: #cfc3fb;
+  --brand: #42C2A3;
+  --icon-muted: #989ca8;
+
+  --dur: 0.3s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+               -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-en: "Helvetica Neue", "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Helvetica Neue", "Inter", ui-monospace, "SFMono-Regular", monospace;
+}
+
+[data-theme="dark"] {
+  --top-bg: #12111b;
+  --dark-bg: #0c0b13;
+  --text-primary: #f2f3f8;
+  --diamond-back: #3e346e;
+  --icon-muted: #7f8498;
+}
+
+/* ==========================================================================
+   2. 基础重置（彻底去除浏览器默认焦点框）
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button, [role="button"], [tabindex] {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72);
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--dark-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s var(--ease-out), color 0.3s ease;
+}
+
+/* ==========================================================================
+   3. 跨界双层背景（复刻原稿：浅灰主画布 + 底部 35.3% 深色基座）
+   ========================================================================== */
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--top-bg);
+  overflow-x: clip;
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.dark-foundation {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35.3%;
+  min-height: 210px;
+  background-color: var(--dark-bg);
+  z-index: 0;
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.content-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: clamp(28px, 4.8vh, 58px) clamp(24px, 4.6vw, 90px) clamp(24px, 4vh, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(20px, 3.6vh, 42px);
+}
+
+/* ==========================================================================
+   4. 极简顶部标题栏（仅保留 色彩系统 ◆◆ + 2 枚克制微图标）
+   ========================================================================== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+}
+
+.page-title {
+  font-size: clamp(26px, 2.55vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  line-height: 1.18;
+}
+
+.diamond-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.diamond-svg {
+  width: clamp(32px, 2.7vw, 44px);
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.d-front, .d-back {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s var(--ease-out);
+}
+.d-front { fill: var(--diamond-front); }
+.d-back { fill: var(--diamond-back); }
+.diamond-btn:hover .d-front { transform: rotate(90deg) scale(1.08); }
+.diamond-btn:hover .d-back { transform: translateX(3px); }
+
+.mini-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--icon-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.icon-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(120, 85, 250, 0.08);
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-btn.is-spinning svg {
+  animation: spinOnce 0.3s var(--ease-out);
+}
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* ==========================================================================
+   5. 瑞士极简 Bento 色彩矩阵（精准还原原稿比例，微圆角 4px + 克制阴影 + 点击即复制）
+   ========================================================================== */
+.bento-board {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.78fr) minmax(0, 1.00fr);
+  gap: 11px;
+  min-height: clamp(340px, 52vh, 490px);
+  max-height: 520px;
+}
+
+.swatch {
+  position: relative;
+  appearance: none;
+  border: none;
+  border-radius: 4px;
+  padding: clamp(14px, 1.45vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  color: #ffffff;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+/* 浅色块克制切换高对比深色字（保留通透感，消除原稿白字发虚） */
+.swatch.is-amber-ink { color: #3a2b00; }
+.swatch.is-mint-ink  { color: #19473c; }
+.swatch.is-grey-ink  { color: #2b2f30; }
+
+.swatch:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(10, 12, 24, 0.32);
+  z-index: 4;
+}
+
+.swatch:active {
+  transform: scale(0.99);
+}
+
+/* 无缝拼接条（字体 4 级灰 & 状态 3 级绿） */
+.strip-group {
+  display: grid;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.strip-group.is-4 { grid-template-columns: repeat(4, 1fr); }
+.strip-group.is-3 { grid-template-columns: repeat(3, 1fr); }
+
+.strip-group .swatch {
+  border-radius: 0;
+  padding: clamp(12px, 1.15vw, 18px) clamp(10px, 0.95vw, 15px);
+}
+
+.strip-group .swatch:hover {
+  transform: translateY(0) scale(1.025);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+
+/* 其余 3 级灰阶默认保持原稿纯净留白，悬停时 0.3s 轻柔浮现精确色值 */
+.swatch.is-reveal-hover .sw-code,
+.swatch.is-reveal-hover .sw-name {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+}
+.swatch.is-reveal-hover:hover .sw-code,
+.swatch.is-reveal-hover:hover .sw-name {
+  opacity: 0.92;
+  transform: translateY(0);
+}
+
+/* 内部列网格 */
+.col-mid {
+  display: grid;
+  grid-template-rows: 1.42fr 1fr;
+  gap: 11px;
+}
+.col-mid-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.col-right {
+  display: grid;
+  grid-template-rows: 0.56fr 1.16fr 0.56fr;
+  gap: 11px;
+}
+.col-right-mid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+/* 纯净文字排版 */
+.sw-code {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 0.9vw, 14px);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+.strip-group .sw-code {
+  align-self: flex-start;
+  font-size: clamp(9.5px, 0.72vw, 12px);
+  margin-bottom: 4px;
+}
+
+.strip-group .sw-body-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sw-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.swatch-brand {
+  padding: clamp(20px, 2.2vw, 32px);
+  background-color: var(--brand);
+}
+.swatch-brand .sw-code {
+  font-size: clamp(13px, 1.08vw, 17px);
+}
+
+.brand-title {
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.22;
+}
+
+.brand-en {
+  font-family: var(--font-en);
+  font-size: clamp(13px, 1.08vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  opacity: 0.94;
+}
+
+.sw-name {
+  font-size: clamp(14px, 1.12vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+
+.sw-sub {
+  font-family: var(--font-en);
+  font-size: clamp(8.5px, 0.62vw, 10px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.86;
+  text-transform: uppercase;
+}
+
+.strip-group .sw-name {
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 600;
+}
+
+/* 复制轻反馈 */
+.sw-copied-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(20, 18, 32, 0.82);
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+}
+.swatch.is-copied .sw-copied-pill {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ==========================================================================
+   6. 底部深色区（极简呼吸感：左双环绿色箭头 + 右完整色彩心理学段落）
+   ========================================================================== */
+.bottom-dark-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.34fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 4.6vw, 84px);
+  align-items: center;
+  padding: clamp(6px, 1.2vh, 14px) 0 clamp(2px, 0.6vh, 8px);
+}
+
+.loop-arrow-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+  width: clamp(150px, 15.5vw, 240px);
+  justify-self: center;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.loop-arrow-btn:hover {
+  transform: translate(-3px, -3px) scale(1.03);
+}
+
+.loop-arrow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.la-path, .la-head {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.loop-arrow-btn:hover .la-path,
+.loop-arrow-btn:hover .la-head {
+  stroke: #5be6c4;
+}
+
+.la-tick {
+  fill: #ffffff;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.loop-arrow-btn.is-burst .la-tick {
+  animation: tickPop 0.3s var(--ease-out);
+}
+
+@keyframes tickPop {
+  0% { transform: scale(0.5); opacity: 0.3; }
+  65% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.rationale-text {
+  font-size: clamp(12.5px, 0.92vw, 14.5px);
+  line-height: 2.15;
+  color: var(--text-on-dark);
+  letter-spacing: 0.025em;
+  text-align: justify;
+  max-width: 920px;
+}
+
+/* ==========================================================================
+   7. 入场 0.3s 极速动效 & 轻提示 Toast
+   ========================================================================== */
+[data-anim] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+}
+.is-playing [data-anim] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.is-settled .swatch {
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+.is-settled .swatch:hover {
+  transform: translateY(-4px);
+}
+.is-settled .strip-group .swatch:hover {
+  transform: scale(1.025);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(16, 15, 26, 0.92);
+  color: #f4f5fa;
+  font-size: 12px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+}
+.toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+/* ==========================================================================
+   8. 响应式适配
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .dark-foundation { height: 40%; }
+  .bento-board {
+    grid-template-columns: 1fr 1fr;
+    max-height: none;
+    min-height: auto;
+  }
+  .swatch-brand { grid-column: 1 / -1; min-height: 180px; }
+  .col-mid, .col-right { min-height: 290px; }
+  .bottom-dark-row {
+    grid-template-columns: 1fr;
+    padding-top: 12px;
+  }
+  .loop-arrow-btn { display: none; }
+}
+
+@media (max-width: 600px) {
+  .bento-board { grid-template-columns: 1fr; }
+  .strip-group.is-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-anim] { opacity: 1 !important; transform: none !important; }
+}
+
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mini-actions, .toast { display: none !important; }
+}

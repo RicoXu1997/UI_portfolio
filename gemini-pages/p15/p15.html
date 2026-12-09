@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视觉引导 · 掌上丰收小程序</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Single deduplicated image pool -->
+  <div style="display:none;" aria-hidden="true">
+    <img id="assetTractor" src="assets/aerial_tractor.jpg" alt="" />
+    <img id="assetExp" src="assets/exp_1.jpg" alt="" />
+  </div>
+
+  <!-- Whisper-quiet top-right utility buttons (max 2) -->
+  <div class="tools-bar" aria-label="页面工具">
+    <button
+      type="button"
+      id="replayBtn"
+      class="tool-btn"
+      data-tip="重播入场动画 (R)"
+      aria-label="重播入场动画"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.5 11.5 A7.5 7.5 0 1 1 6.7 16.9" />
+        <path d="M4.5 7.2 V11.6 H8.9" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="themeBtn"
+      class="tool-btn"
+      data-tip="切换深浅画布 (T)"
+      aria-label="切换深浅画布"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" />
+        <path d="M12 4.5 A7.5 7.5 0 0 1 12 19.5 Z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <main class="stage">
+    <div class="stage-grid">
+      <!-- ================= Left Column · BEFORE ================= -->
+      <section class="col-left" aria-labelledby="pageTitle">
+        <header class="page-header" data-anim>
+          <h1 id="pageTitle" class="page-title">视觉引导</h1>
+          <svg class="title-diamonds" viewBox="0 0 42 28" aria-hidden="true">
+            <g class="diamond-back">
+              <polygon points="27,3 38,14 27,25 16,14" fill="var(--purple-back)" />
+            </g>
+            <g class="diamond-front">
+              <polygon points="15,3 26,14 15,25 4,14" fill="var(--purple-front)" />
+            </g>
+          </svg>
+        </header>
+
+        <div class="before-section" data-anim>
+          <span class="before-label">BEFORE</span>
+
+          <div class="before-pair">
+            <!-- Mini Screen 1: 您还未登录 -->
+            <button
+              type="button"
+              class="mini-screen-btn is-active"
+              data-modal-pick="login"
+              data-tip="点击在右侧手机预览「未登录」弹窗"
+              aria-pressed="true"
+            >
+              <div id="beforeBg1" class="mini-bg" aria-hidden="true"></div>
+              <div class="mini-dim">
+                <div class="mini-modal">
+                  <span class="mini-m-title">您还未登录</span>
+                  <span class="mini-m-sub">请先登录之后再进行操作</span>
+                  <span id="beforeArt1" class="mini-m-art"></span>
+                  <span class="mini-m-btn-full">立即登录</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Mini Screen 2: 停止灌溉 -->
+            <button
+              type="button"
+              class="mini-screen-btn"
+              data-modal-pick="stop"
+              data-tip="点击在右侧手机预览「停止灌溉」弹窗"
+              aria-pressed="false"
+            >
+              <div id="beforeBg2" class="mini-bg" aria-hidden="true"></div>
+              <div class="mini-dim">
+                <div class="mini-modal">
+                  <span class="mini-m-title">停止灌溉</span>
+                  <span class="mini-m-sub">停止后设备将不再进行灌溉</span>
+                  <span id="beforeArt2" class="mini-m-art"></span>
+                  <span class="mini-m-btn-row">
+                    <span class="mini-m-btn-ghost">取消</span>
+                    <span class="mini-m-btn-full">确定</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Purple diagnostic box + coral spiral doodle -->
+        <div class="diag-box" data-anim>
+          <p class="diag-item">
+            <span class="diag-num">01</span>
+            <span>视觉动线较乱，浮窗的交互逻辑表意不明，信息层次没有区分开来</span>
+          </p>
+          <p class="diag-item">
+            <span class="diag-num">02</span>
+            <span>字段的描述不够精准，个别信息描述冗长</span>
+          </p>
+          <p class="diag-item">
+            <span class="diag-num">03</span>
+            <span>设计表现与页面信息匹配度不够</span>
+          </p>
+
+          <svg class="spiral-doodle" viewBox="0 0 64 68" fill="none" aria-hidden="true">
+            <path
+              d="M 12 62 C 12 46 22 40 34 40 C 48 40 56 31 54 19 C 52 8 40 4 29 7 C 19 10 14 20 18 29 C 22 36 32 37 39 32 C 44 28 44 20 39 17 C 34 14 28 17 28 22 C 28 26 32 27 35 25"
+              stroke="#ea5d55"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ================= Center Column · AFTER Hero Phone ================= -->
+      <section class="col-center" aria-label="优化后浮窗下潜真机演示" data-anim>
+        <h2 class="after-heading">AFTER</h2>
+
+        <div class="iphone">
+          <div class="iphone-bezel">
+            <div id="afterScreen" class="iphone-screen">
+              <div class="iphone-notch" aria-hidden="true">
+                <span class="notch-speaker"></span>
+                <span class="notch-cam"></span>
+              </div>
+
+              <div id="afterBgHost" style="position:absolute;inset:0;" aria-hidden="true"></div>
+
+              <!-- Optional interactive thumb-zone heat overlay -->
+              <svg class="thumb-overlay" viewBox="0 0 180 368" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="180" height="368" fill="#10252a" />
+                <path d="M 180 18 C 122 22 92 78 68 122 C 42 168 0 188 0 188 V 368 H 180 Z" fill="#114b46" />
+                <path d="M 180 112 C 110 116 64 156 36 206 C 14 244 0 250 0 250 V 368 H 180 Z" fill="#0e6e58" />
+                <path d="M 180 202 C 118 200 66 238 42 292 C 26 326 0 318 0 318 V 368 H 180 Z" fill="#0d8f6d" />
+              </svg>
+
+              <!-- Dimmed backdrop & bottom-sheet floating modal -->
+              <div id="afterDim" class="after-dim">
+                <div id="afterModal" class="after-modal" role="dialog" aria-label="底部浮窗预览"></div>
+              </div>
+
+              <div class="after-home-ind" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Right Column · Ergonomics & Anatomy ================= -->
+      <section class="col-right" aria-label="指控热区与弹窗层级规范" data-anim>
+        <div class="top-diagrams">
+          <!-- Thumb heat-zone blueprint -->
+          <button
+            type="button"
+            id="bpThumbBtn"
+            class="bp-btn"
+            data-tip="点击叠加单手指控热区到手机"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 180 338" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="180" height="338" fill="#11262c" />
+              <path d="M 180 14 C 118 18 86 76 62 118 C 36 164 0 176 0 176 V 338 H 180 Z" fill="#114240" />
+              <path d="M 180 100 C 106 106 58 144 32 192 C 12 228 0 232 0 232 V 338 H 180 Z" fill="#0f5e50" />
+              <path d="M 180 182 C 118 180 72 214 48 262 C 32 294 0 288 0 288 V 338 H 180 Z" fill="#0e775e" />
+              <g fill="rgba(220,255,244,0.68)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" letter-spacing="1.4">
+                <text x="116" y="96" text-anchor="middle">OUCH</text>
+                <text x="58" y="198" text-anchor="middle">STRETCH</text>
+                <text x="128" y="274" text-anchor="middle">NATURAL</text>
+              </g>
+            </svg>
+          </button>
+
+          <!-- Content drop-down blueprint -->
+          <button
+            type="button"
+            id="bpDropBtn"
+            class="bp-btn is-active"
+            data-tip="点击切换手机弹窗下潜 / 居中对比"
+            aria-pressed="true"
+          >
+            <svg viewBox="0 0 180 338" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="drop-purple" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7855fa" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#7855fa" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+              <rect width="180" height="338" fill="#11282d" />
+              <!-- Upper ghost traditional center modal -->
+              <rect x="12" y="88" width="156" height="106" fill="rgba(20,104,88,0.16)" stroke="rgba(30,215,152,0.22)" stroke-width="0.9" />
+              <!-- Active bottom-dropped modal box -->
+              <rect x="12" y="210" width="156" height="106" fill="rgba(16,134,104,0.34)" stroke="rgba(36,227,160,0.62)" stroke-width="1" />
+              <!-- Vertical purple descent rail -->
+              <rect x="30" y="128" width="5.5" height="148" rx="2.75" fill="url(#drop-purple)" />
+              <text x="94" y="268" text-anchor="middle" font-size="14" font-weight="500" letter-spacing="2" fill="#24e3a0" font-family="PingFang SC, Microsoft YaHei, sans-serif">内容下潜</text>
+            </svg>
+          </button>
+        </div>
+
+        <p class="right-caption">
+          <span class="right-dot" aria-hidden="true"></span>
+          <span>指控热区：浮窗下潜，近手指无力距离，操作更便捷，粗颗粒度意图的布局在下方为点击行为降低门槛难度。</span>
+        </p>
+
+        <!-- Bottom anatomy comparison -->
+        <div class="bottom-anatomy">
+          <button
+            type="button"
+            class="irrig-card"
+            data-modal-pick="irrig"
+            data-tip="点击在手机内预览「灌溉中」弹窗"
+            aria-pressed="false"
+          >
+            <span class="irrig-title" data-layer="title">灌溉中… 56%</span>
+            <span class="irrig-sub" data-layer="sub">灌溉完成后自动停止运行设备</span>
+            <span id="irrigArtSide" class="irrig-art" data-layer="art"></span>
+          </button>
+
+          <div class="hier-frame" aria-label="弹窗信息层级拆解">
+            <button type="button" class="hier-band" data-hl="title" data-tip="高亮一级标题层" aria-pressed="false">强调/一级标题</button>
+            <button type="button" class="hier-band" data-hl="sub" data-tip="高亮说明文字层" aria-pressed="false">次要/说明文字</button>
+            <button type="button" class="hier-band hier-band--tall" data-hl="art" data-tip="高亮辅助视觉图层" aria-pressed="false">辅助/视觉图</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

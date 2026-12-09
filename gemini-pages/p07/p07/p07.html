@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p07 — 色彩系统 | 汇智农作品集</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-shell" id="pageShell">
+    <div class="dark-foundation" aria-hidden="true"></div>
+
+    <div class="content-wrap">
+      <!-- ==================== 极简顶部标题 ==================== -->
+      <header class="page-header" data-anim>
+        <div class="title-row">
+          <h1 class="page-title">色彩系统</h1>
+          <button type="button" class="diamond-btn" id="diamondBtn" title="重播动效" aria-label="重播入场动效">
+            <svg class="diamond-svg" viewBox="0 0 46 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon class="d-back" points="30,2 42,14 30,26 18,14" />
+              <polygon class="d-front" points="15,2 27,14 15,26 3,14" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mini-actions" aria-label="快捷控制">
+          <button type="button" class="icon-btn" id="replayBtn" title="重播动效 (R)" aria-label="重播动效">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="themeBtn" title="切换浅色/深色画布 (T)" aria-label="切换画布主题">
+            <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== 纯净 Bento 色彩矩阵（点击任意色块复制 HEX） ==================== -->
+      <main class="bento-board" aria-label="汇智农色彩系统色板">
+        <!-- 左：品牌主色 -->
+        <button type="button" class="swatch swatch-brand" data-hex="#42C2A3" title="点击复制 #42C2A3" data-anim>
+          <span class="sw-copied-pill">已复制</span>
+          <span class="sw-code">#42C2A3</span>
+          <div class="sw-bottom">
+            <div class="brand-title">品牌主色</div>
+            <div class="brand-en">BRAND COLOR</div>
+          </div>
+        </button>
+
+        <!-- 中：蓝 + 橙 / 红 -->
+        <div class="col-mid">
+          <button type="button" class="swatch" data-hex="#2BB5FF" title="点击复制 #2BB5FF" style="background:#2BB5FF;" data-anim>
+            <span class="sw-copied-pill">已复制</span>
+            <span class="sw-code">#2BB5FF</span>
+            <div class="sw-bottom">
+              <div class="sw-name">辅助色</div>
+              <div class="sw-sub">AUXILIARY COLOR</div>
+            </div>
+          </button>
+
+          <div class="col-mid-bottom">
+            <button type="button" class="swatch" data-hex="#FF952B" title="点击复制 #FF952B" style="background:#FF952B;" data-anim>
+              <span class="sw-copied-pill">已复制</span>
+              <span class="sw-code">#FF952B</span>
+              <div class="sw-bottom">
+                <div class="sw-name">辅助色</div>
+                <div class="sw-sub">AUXILIARY COLOR</div>
+              </div>
+            </button>
+
+            <button type="button" class="swatch" data-hex="#FF5447" title="点击复制 #FF5447" style="background:#FF5447;" data-anim>
+              <span class="sw-copied-pill">已复制</span>
+              <span class="sw-code">#FF5447</span>
+              <div class="sw-bottom">
+                <div class="sw-name">辅助色</div>
+                <div class="sw-sub">AUXILIARY COLOR</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右：4 级字体灰 + 绿 / 黄 + 3 级主色状态 -->
+        <div class="col-right">
+          <div class="strip-group is-4" data-anim>
+            <button type="button" class="swatch" data-hex="#222726" title="点击复制 #222726" style="background:#222726;">
+              <span class="sw-copied-pill">已复制</span>
+              <div class="sw-body-bottom">
+                <span class="sw-code">#222726</span>
+                <div class="sw-name">字体</div>
+              </div>
+            </button>
+            <button type="button" class="swatch is-reveal-hover" data-hex="#4C5051" title="点击复制 #4C5051" style="background:#4C5051;">
+              <span class="sw-copied-pill">已复制</span>
+              <div class="sw-body-bottom">
+                <span class="sw-code">#4C5051</span>
+                <div class="sw-name">次级</div>
+              </div>
+            </button>
+            <button type="button" class="swatch is-reveal-hover" data-hex="#767A7B" title="点击复制 #767A7B" style="background:#767A7B;">
+              <span class="sw-copied-pill">已复制</span>
+              <div class="sw-body-bottom">
+                <span class="sw-code">#767A7B</span>
+                <div class="sw-name">辅助</div>
+              </div>
+            </button>
+            <button type="button" class="swatch is-grey-ink is-reveal-hover" data-hex="#ADAEB0" title="点击复制 #ADAEB0" style="background:#ADAEB0;">
+              <span class="sw-copied-pill">已复制</span>
+              <div class="sw-body-bottom">
+                <span class="sw-code">#ADAEB0</span>
+                <div class="sw-name">占位</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-right-mid">
+            <button type="button" class="swatch" data-hex="#41B845" title="点击复制 #41B845" style="background:#41B845;" data-anim>
+              <span class="sw-copied-pill">已复制</span>
+              <span class="sw-code">#41B845</span>
+              <div class="sw-bottom">
+                <div class="sw-name">辅助色</div>
+                <div class="sw-sub">AUXILIARY COLOR</div>
+              </div>
+            </button>
+
+            <button type="button" class="swatch is-amber-ink" data-hex="#FFD32B" title="点击复制 #FFD32B" style="background:#FFD32B;" data-anim>
+              <span class="sw-copied-pill">已复制</span>
+              <span class="sw-code">#FFD32B</span>
+              <div class="sw-bottom">
+                <div class="sw-name">辅助色</div>
+                <div class="sw-sub">AUXILIARY COLOR</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="strip-group is-3" data-anim>
+            <button type="button" class="swatch" data-hex="#35A289" title="点击复制 #35A289" style="background:#35A289;">
+              <span class="sw-copied-pill">已复制</span>
+              <div class="sw-body-bottom">
+                <span class="sw-code">#35A289</span>
+                <div class="sw-name">悬停</div>
+              </div>
+            </button>
+            <button type="button" class="swatch" data-hex="#29816F" title="点击复制 #29816F" style="background:#29816F;">
+              <span class="sw-copied-pill">已复制</span>
+              <div class="sw-body-bottom">
+                <span class="sw-code">#29816F</span>
+                <div class="sw-name">点击</div>
+              </div>
+            </button>
+            <button type="button" class="swatch is-mint-ink" data-hex="#AAE7D5" title="点击复制 #AAE7D5" style="background:#AAE7D5;">
+              <span class="sw-copied-pill">已复制</span>
+              <div class="sw-body-bottom">
+                <span class="sw-code">#AAE7D5</span>
+                <div class="sw-name">禁用</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== 极简底部深色区（左双环箭头 + 右说明文字） ==================== -->
+      <footer class="bottom-dark-row" data-anim>
+        <button type="button" class="loop-arrow-btn" id="loopArrowBtn" title="点击重绘箭头" aria-label="重绘手绘引导箭头">
+          <svg class="loop-arrow-svg" viewBox="0 0 260 158" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g transform="translate(24 33) rotate(32)"><ellipse class="la-tick" cx="0" cy="0" rx="9.5" ry="3.2" /></g>
+            <g transform="translate(46 14)"><ellipse class="la-tick" cx="0" cy="0" rx="3.2" ry="9.8" /></g>
+            <g transform="translate(71 23) rotate(-40)"><ellipse class="la-tick" cx="0" cy="0" rx="8.0" ry="2.5" /></g>
+            <path
+              id="laPath"
+              class="la-path"
+              d="M 238 132 C 206 154, 166 138, 152 104 C 142 79, 146 65, 156 69 C 170 75, 168 108, 146 116 C 122 124, 102 96, 98 68 C 96 52, 108 43, 118 52 C 128 62, 120 86, 96 86 C 72 86, 57 67, 50 47"
+            />
+            <path
+              id="laHead"
+              class="la-head"
+              d="M 52 70 C 53 59, 51 51, 50 47 C 55 56, 68 64, 82 65"
+            />
+          </svg>
+        </button>
+
+        <p class="rationale-text">
+          提取代表清新、自然且带有科技感的绿松石色作为产品的主色，通过其自然与科技的双重属性，既能传递生态友好的价值观，又能体现现代农业的智能化。合理运用该颜色可提升品牌识别度、优化用户体验，并潜移默化地增强用户对农业服务的信任感。在颜色的心理学上，蓝绿色通常与自然、环保、健康相关，这对农业小程序来说非常重要，尤其是涉及有机农业或可持续农业的场景。同时研究表明，冷色调（如绿松石色）比暖色更易促使用户专注操作。
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" id="toastDot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

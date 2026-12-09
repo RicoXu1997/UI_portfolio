@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多重合复用 · 表格组件化 | 物联网设备中台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable SVG gradients & mini icons -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="arrowG" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0ec486" />
+        <stop offset="100%" stop-color="#00f0a0" />
+      </linearGradient>
+      <symbol id="ic-edit" viewBox="0 0 14 14">
+        <path d="M2.2 9.8V11.8h2l5.8-5.8-2-2-5.8 5.8zM10.9 2.6l.5.5a.9.9 0 0 1 0 1.3l-.9.9-2-2 .9-.9a.9.9 0 0 1 1.5.2z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ic-eye" viewBox="0 0 14 14">
+        <path d="M1.2 7s2.3-3.5 5.8-3.5S12.8 7 12.8 7s-2.3 3.5-5.8 3.5S1.2 7 1.2 7z" fill="none" stroke="currentColor" stroke-width="1.1" />
+        <circle cx="7" cy="7" r="1.4" fill="currentColor" />
+      </symbol>
+      <symbol id="ic-trash" viewBox="0 0 14 14">
+        <path d="M2.6 3.8h8.8M5.2 3.8V2.5a.8.8 0 0 1 .8-.8h2a.8.8 0 0 1 .8.8v1.3M3.8 3.8l.5 7.4a1 1 0 0 0 1 .9h3.4a1 1 0 0 0 1-.9l.5-7.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- Hand-drawn Neon-Mint Bridging Arrow straddling the 69.4% seam -->
+    <svg class="bridge-arrow" viewBox="0 0 112 72" fill="none" aria-hidden="true">
+      <path class="ba-path" d="M8 46 L13 62 C32 54, 54 42, 76 30 L64 46 L104 14 L54 17 L69 24 C48 35, 29 45, 8 46 Z" stroke="url(#arrowG)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+    </svg>
+
+    <!-- ==================== LEFT LIGHT PANEL (69.4%) ==================== -->
+    <section class="left-panel" aria-label="物联网设备中台流量卡列表">
+      <header class="page-header anim-item">
+        <h1 class="page-title">多重合复用</h1>
+        <svg class="title-diamonds" viewBox="0 0 38 26" aria-hidden="true">
+          <polygon class="d-back" points="25,3 35,13 25,23 15,13" fill="#c4bafa" />
+          <polygon class="d-front" points="14,3 24,13 14,23 4,13" fill="#7855fa" />
+        </svg>
+      </header>
+
+      <!-- Admin Stage with popped-out interactive table card matching p29.jpg -->
+      <div class="admin-stage anim-frame" id="adminStage">
+        <div class="admin-frame" id="adminFrame">
+          <div class="admin-screen">
+            <!-- Emerald Top Header -->
+            <header class="adm-top">
+              <span class="adm-brand">物联网设备中台</span>
+              <div class="adm-top-r">
+                <span>2024-04-25 星期四</span>
+                <i class="adm-ic" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1.5a3.5 3.5 0 0 0-3.5 3.5v2.2L2.3 9v.8h9.4V9l-1.2-1.8V5A3.5 3.5 0 0 0 7 1.5zm0 11a1.4 1.4 0 0 0 1.3-1H5.7a1.4 1.4 0 0 0 1.3 1z"/></svg>
+                  <b class="red-dot"></b>
+                </i>
+                <i class="adm-ic" aria-hidden="true"><svg viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="4.8" r="2.3"/><path d="M2.6 12c.4-2.3 2.1-3.6 4.4-3.6s4 1.3 4.4 3.6H2.6z"/></svg></i>
+                <i class="adm-ic" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M7 2v4"/><path d="M4.2 3.8a4.5 4.5 0 1 0 5.6 0"/></svg></i>
+              </div>
+            </header>
+
+            <div class="adm-body">
+              <!-- Sidebar -->
+              <aside class="adm-side" aria-label="系统导航">
+                <div class="side-nav">
+                  <div class="sn-i"><i></i>运行概览</div>
+                  <div class="sn-i"><i></i>站点管理</div>
+                  <div class="sn-i"><i></i>设备管理</div>
+                  <div class="sn-i is-on"><i></i>流量卡管理</div>
+                  <div class="sn-i"><i></i>维保记录</div>
+                  <div class="sn-i"><i></i>接口服务</div>
+                  <div class="sn-i"><i></i>消息管理</div>
+                </div>
+                <div class="side-bot" aria-hidden="true">≡</div>
+              </aside>
+
+              <!-- Main Content Pane -->
+              <div class="adm-main">
+                <!-- Live Filter Bar -->
+                <form class="flt-bar" id="fltForm" novalidate>
+                  <label class="flt-item">
+                    <span>ICCID</span>
+                    <input type="text" id="fIccid" placeholder="请输入ICCID" autocomplete="off" />
+                  </label>
+                  <label class="flt-item">
+                    <span>设备名称</span>
+                    <input type="text" id="fDevName" placeholder="请输入设备名称" autocomplete="off" />
+                  </label>
+                  <label class="flt-item">
+                    <span>设备编码</span>
+                    <input type="text" id="fDevCode" placeholder="请输入设备编码" autocomplete="off" />
+                  </label>
+                  <div class="flt-acts">
+                    <button type="button" class="flt-exp" id="btnFltExp" data-tip="切换更多筛选项">展开 ∨</button>
+                    <button type="button" class="flt-btn" id="btnFltReset" data-tip="重置筛选与勾选">重置</button>
+                    <button type="submit" class="flt-btn is-mint" data-tip="按条件查询流量卡">查询</button>
+                  </div>
+                </form>
+
+                <!-- Placeholder spacing for the elevated floating table card -->
+                <div class="table-slot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elevated Popped-Out 流量卡列表 Table Card (extends cleanly past right bezel like p29.jpg!) -->
+        <div class="table-pop-card size-large align-left" id="tablePopCard">
+          <div class="tp-toolbar">
+            <div class="tp-title">流量卡列表</div>
+            <div class="tp-btns">
+              <button type="button" class="mint-pill" data-toast="已打开新增流量卡弹窗（演示）">⊕ 添加</button>
+              <button type="button" class="mint-pill" data-toast="支持批量导入 ICCID 表格（演示）">↑ 上传</button>
+              <button type="button" class="mint-pill" data-toast="已打开流量告警阈值设置（演示）">⚙ 设置</button>
+              <button type="button" class="mint-pill" data-toast="正在导出当前 10 条流量卡数据">↓ 下载</button>
+            </div>
+          </div>
+
+          <div class="tp-table-wrap">
+            <table class="sim-table" id="simTable" aria-label="流量卡数据列表">
+              <thead>
+                <tr>
+                  <th class="col-chk">
+                    <button type="button" class="chk-box is-indet" id="chkAllBtn" data-tip="全选 / 取消全选" aria-label="全选"></button>
+                  </th>
+                  <th>ICCID</th>
+                  <th class="col-st">使用状态</th>
+                  <th>运营商</th>
+                  <th class="col-pin-l">设备名称</th>
+                  <th>设备编号</th>
+                  <th class="col-num">月流量额度(MB)</th>
+                  <th class="col-num">当月已用流量(MB)</th>
+                  <th class="col-num">流量告警阈值(MB)</th>
+                  <th class="col-pin-r">操作</th>
+                </tr>
+              </thead>
+              <tbody id="simTbody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="tp-pager">
+            <span id="pagerTotal">共11条</span>
+            <div class="pg-nums" id="pgNums">
+              <button type="button" class="pg-btn" data-pg="prev" aria-label="上一页">&lt;</button>
+              <button type="button" class="pg-btn is-on" data-pg="1">1</button>
+              <button type="button" class="pg-btn" data-pg="2">2</button>
+              <button type="button" class="pg-btn" data-pg="3">3</button>
+              <button type="button" class="pg-btn" data-pg="4">4</button>
+              <span class="pg-dots">...</span>
+              <button type="button" class="pg-btn" data-pg="10">10</button>
+              <button type="button" class="pg-btn" data-pg="11">11</button>
+              <button type="button" class="pg-btn" data-pg="next" aria-label="下一页">&gt;</button>
+            </div>
+            <span class="pg-size">10条/页 ∨</span>
+          </div>
+
+          <div class="card-toast" id="cardToast" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT DARK PANEL (30.6%) ==================== -->
+    <aside class="right-panel" aria-label="组件调用与连轴复用说明">
+      <!-- Top Block: Live Interactive Figma Variants Inspector -->
+      <div class="variants-block anim-right">
+        <div class="sec-badge">组件调用</div>
+
+        <div class="var-matrix">
+          <!-- Column 1: 7 Live Cell Variant Samples -->
+          <div class="var-cells" aria-label="表格单元格组件变体预览">
+            <div class="vc-row is-head">单元格</div>
+            <div class="vc-row">
+              <button type="button" class="chk-box" id="demoChk" data-tip="单元格变体：复选框"></button>
+            </div>
+            <div class="vc-row">
+              <button type="button" class="st-pill is-ok" id="demoTag" data-tip="点击切换正常 / 异常标签变体">正常</button>
+            </div>
+            <div class="vc-row vc-ops">
+              <span class="op-demo"><svg viewBox="0 0 14 14"><use href="#ic-edit"/></svg>编辑</span>
+              <span class="op-demo"><svg viewBox="0 0 14 14"><use href="#ic-trash"/></svg>删除</span>
+            </div>
+            <div class="vc-row vc-txt">气象设备001</div>
+            <div class="vc-row vc-link">文件详情</div>
+            <div class="vc-row">
+              <button type="button" class="mint-switch is-on" id="demoSwitch" role="switch" aria-checked="true" data-tip="单元格变体：开关控件" aria-label="演示开关"></button>
+            </div>
+          </div>
+
+          <!-- Column 2: Live Figma Component Properties Panel (drives the left table!) -->
+          <div class="var-props" aria-label="组件属性实时配置面板">
+            <div class="vp-top">
+              <div class="vp-r">
+                <span>size 尺寸</span>
+                <button type="button" class="vp-dd" id="propSizeBtn" data-tip="点击切换左侧表格行高尺寸">
+                  <em id="propSizeTxt">large 大...</em><b>▾</b>
+                </button>
+              </div>
+              <div class="vp-r">
+                <span>align 排列方式</span>
+                <button type="button" class="vp-dd" id="propAlignBtn" data-tip="点击切换左侧表格对齐方式">
+                  <em id="propAlignTxt">left 左</em><b>▾</b>
+                </button>
+              </div>
+              <div class="vp-r"><span>prefixIcon 前置...</span><button type="button" class="vp-sw" data-prop-sw="prefix" aria-pressed="false"></button></div>
+              <div class="vp-r"><span>text 文字</span><button type="button" class="vp-sw" data-prop-sw="text" aria-pressed="false"></button></div>
+              <div class="vp-r"><span>operations 操作</span><button type="button" class="vp-sw" data-prop-sw="ops" aria-pressed="false"></button></div>
+              <div class="vp-r"><span>button 按钮</span><button type="button" class="vp-sw" data-prop-sw="btn" aria-pressed="false"></button></div>
+              <div class="vp-r"><span>state 状态</span><button type="button" class="vp-sw" data-prop-sw="state" aria-pressed="false"></button></div>
+              <div class="vp-r"><span>tag 标签</span><button type="button" class="vp-sw is-on" data-prop-sw="tag" aria-pressed="true" data-tip="控制左侧表格状态标签样式"></button></div>
+              <div class="vp-r"><span>zebra 斑马纹</span><button type="button" class="vp-sw" id="swZebra" data-prop-sw="zebra" aria-pressed="false" data-tip="实时开启 / 关闭左侧表格斑马纹"></button></div>
+            </div>
+
+            <!-- Interactive Figma Size Dropdown Card -->
+            <div class="vp-menu-box">
+              <div class="vp-menu-row"><span>size 尺寸</span><em>medium 中</em></div>
+              <div class="vp-dark-pop" role="group" aria-label="切换表格尺寸">
+                <button type="button" class="dp-opt" data-set-size="medium" data-tip="切换为中尺寸行高">medium 中尺寸</button>
+                <button type="button" class="dp-opt" data-set-size="small" data-tip="切换为紧凑小尺寸">small 小尺寸</button>
+                <button type="button" class="dp-opt is-cur" data-set-size="large" data-tip="切换为大尺寸行高">✓ large 大尺寸</button>
+              </div>
+            </div>
+
+            <!-- Interactive Figma Align Dropdown Card -->
+            <div class="vp-menu-box">
+              <div class="vp-menu-row"><span>align 排列方式</span><em>left 左</em></div>
+              <div class="vp-dark-pop" role="group" aria-label="切换表格对齐">
+                <button type="button" class="dp-opt is-cur" data-set-align="left" data-tip="左侧表格文字左对齐">✓ left 左</button>
+                <button type="button" class="dp-opt" data-set-align="center" data-tip="左侧表格文字居中对齐">center 中</button>
+                <button type="button" class="dp-opt" data-set-align="right" data-tip="左侧表格文字右对齐">right 右</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: 3 Emerald Index Strips (01 / 01 / 01) -->
+          <div class="var-idx" aria-hidden="true">
+            <div class="vi-box vi-1">01</div>
+            <div class="vi-box vi-2">01</div>
+            <div class="vi-box vi-3">01</div>
+          </div>
+        </div>
+
+        <p class="right-note">
+          <i class="rn-dot" aria-hidden="true"></i>
+          <span>灵活配置：基于表格单元格预期出现的所有状态及样式应用Figma-Combine as variants工具的特性将其组件化，即可根据属性进行切换，大大提高了工作效率及节约了时间成本，也便于后续组件封装。</span>
+        </p>
+      </div>
+
+      <!-- Bottom Block: 连轴复用 Connected Circles Diagram -->
+      <div class="linkage-block anim-right">
+        <svg class="linkage-svg" viewBox="0 0 320 138" fill="none" aria-label="连轴复用示意图">
+          <!-- Left linked circle pair -->
+          <g class="orb-grp orb-left">
+            <circle cx="64" cy="70" r="46" fill="#134540" fill-opacity="0.72" stroke="#18b985" stroke-width="1.15" />
+            <circle cx="118" cy="96" r="28" fill="#12403c" fill-opacity="0.78" stroke="#18b985" stroke-width="1.15" />
+            <line x1="79" y1="26" x2="128" y2="70" stroke="#18b985" stroke-width="0.95" opacity="0.82" />
+            <line x1="56" y1="115" x2="112" y2="123" stroke="#18b985" stroke-width="0.95" opacity="0.82" />
+          </g>
+          <!-- Right linked circle pair -->
+          <g class="orb-grp orb-right">
+            <circle cx="206" cy="40" r="21" fill="#12403c" fill-opacity="0.78" stroke="#18b985" stroke-width="1.15" />
+            <circle cx="250" cy="84" r="45" fill="#134540" fill-opacity="0.72" stroke="#18b985" stroke-width="1.15" />
+            <line x1="215" y1="21" x2="270" y2="43" stroke="#18b985" stroke-width="0.95" opacity="0.82" />
+            <line x1="191" y1="54" x2="213" y2="108" stroke="#18b985" stroke-width="0.95" opacity="0.82" />
+          </g>
+        </svg>
+
+        <p class="right-note">
+          <i class="rn-dot" aria-hidden="true"></i>
+          <span>连轴复用：表单样式在整个平台中应用频次是最高的，同时在后续其他项目中可替换性最高。</span>
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

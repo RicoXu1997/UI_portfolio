@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>页面分析 · 商户工作台 | 渔资采购系统商户平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable SVG gradients & 3D frosted yen shield icon -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="shieldBodyG" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8bb8ff" />
+        <stop offset="50%" stop-color="#4e86f7" />
+        <stop offset="100%" stop-color="#2c62df" />
+      </linearGradient>
+      <linearGradient id="shieldRimG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#f2f7ff" />
+        <stop offset="100%" stop-color="#bfd7ff" />
+      </linearGradient>
+      <linearGradient id="shieldSideG" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6096fb" />
+        <stop offset="100%" stop-color="#234ec4" />
+      </linearGradient>
+      <linearGradient id="ringOrbitG" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#6ca4ff" stop-opacity="0.3" />
+        <stop offset="45%" stop-color="#2b6ef5" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#79b4ff" stop-opacity="0.7" />
+      </linearGradient>
+      <linearGradient id="trendAreaG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22" />
+        <stop offset="82%" stop-color="#60a5fa" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="medalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffe074" />
+        <stop offset="100%" stop-color="#e59516" />
+      </linearGradient>
+
+      <symbol id="shield-yen-3d" viewBox="0 0 112 88">
+        <!-- Soft isometric platform shadow -->
+        <ellipse cx="56" cy="74" rx="34" ry="8" fill="#4e86f7" opacity="0.16" />
+        <polygon points="56,58 92,71 56,83 20,71" fill="#e6f0ff" opacity="0.75" />
+        <!-- Back orbit arc -->
+        <path d="M22 46 C14 34, 24 22, 42 20" fill="none" stroke="#6aa2ff" stroke-width="3.2" stroke-linecap="round" opacity="0.55" />
+        <path d="M74 22 C92 26, 98 40, 86 52" fill="none" stroke="#5390fa" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
+        <!-- 3D extruded shield depth backplate -->
+        <path d="M59 10 L81 18 C82 39, 75 56, 58 67 L52 67 C37 56, 32 40, 33 19 L54 10 Z" fill="url(#shieldSideG)" />
+        <!-- Frosted white bezel rim -->
+        <path d="M53 11 L74 19 C75 40, 68 57, 52 68 C36 57, 29 40, 30 19 Z" fill="url(#shieldRimG)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" />
+        <!-- Inner glowing cobalt shield face -->
+        <path d="M52 16 L69 22.5 C70 39.5, 64 53.5, 51.5 62.5 C39 53.5, 33 39.5, 34 22.5 Z" fill="url(#shieldBodyG)" />
+        <!-- Diagonal glass highlight -->
+        <path d="M35 23 L52 16.5 L59 19 L37 44 Z" fill="#ffffff" opacity="0.22" />
+        <!-- Crisp ¥ emblem -->
+        <text x="51" y="49" text-anchor="middle" fill="#ffffff" font-size="27" font-weight="800" font-family="system-ui, sans-serif">¥</text>
+        <!-- Foreground sweeping arrow orbit -->
+        <path d="M89 47 C82 61, 52 66, 29 56" fill="none" stroke="url(#ringOrbitG)" stroke-width="4" stroke-linecap="round" />
+        <polygon points="24,54 34,51 31,61" fill="#2b6ef5" />
+      </symbol>
+
+      <symbol id="mini-bars" viewBox="0 0 18 16">
+        <rect x="1.5" y="4" width="3.4" height="8" rx="1.2" fill="#8fb8ff" />
+        <rect x="7" y="1.5" width="3.6" height="13" rx="1.2" fill="#2d72f4" />
+        <rect x="12.7" y="5.5" width="3.4" height="6.5" rx="1.2" fill="#5e98fa" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- Dynamic full-slide orthogonal dashed neon-mint leader lines (computed via ResizeObserver) -->
+    <svg class="leader-svg" id="leaderSvg" aria-hidden="true"></svg>
+
+    <!-- ==================== LEFT PANEL (66.60% Light) ==================== -->
+    <section class="left-panel" aria-label="商户工作台界面拆解">
+      <header class="page-header anim-item">
+        <h1 class="page-title">页面分析</h1>
+        <svg class="title-diamonds" viewBox="0 0 38 26" aria-hidden="true">
+          <polygon class="d-back" points="25,3 35,13 25,23 15,13" fill="#c4bafa" />
+          <polygon class="d-front" points="14,3 24,13 14,23 4,13" fill="#7855fa" />
+        </svg>
+      </header>
+
+      <!-- Workspace Canvas Stage (Base Admin Frame + 3 Popped-Out Elevated Cards) -->
+      <div class="board-stage" id="boardStage">
+
+        <!-- Base Admin Dashboard Browser/Display Frame -->
+        <div class="admin-frame anim-frame" id="adminFrame" aria-label="渔资采购系统商户平台工作台底图">
+          <div class="admin-screen">
+            <!-- Soft geometric blue top header ribbon -->
+            <header class="adm-topbar">
+              <div class="adm-prism-bg" aria-hidden="true"></div>
+              <div class="adm-brand">
+                <span>渔资采购系统商户平台</span>
+                <span class="adm-brand-dot"></span>
+              </div>
+              <div class="adm-top-right">
+                <span class="adm-date">2024-04-25 星期四</span>
+                <span class="adm-ic" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1.5a3.5 3.5 0 0 0-3.5 3.5v2.2L2.3 9v.8h9.4V9l-1.2-1.8V5A3.5 3.5 0 0 0 7 1.5zm0 11a1.4 1.4 0 0 0 1.3-1H5.7a1.4 1.4 0 0 0 1.3 1z"/></svg>
+                  <i class="adm-red-dot"></i>
+                </span>
+                <span class="adm-ic" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="4.8" r="2.3"/><path d="M2.6 12c.4-2.3 2.1-3.6 4.4-3.6s4 1.3 4.4 3.6H2.6z"/></svg>
+                </span>
+                <span class="adm-ic" aria-hidden="true">
+                  <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M7 2v4"/><path d="M4.2 3.8a4.5 4.5 0 1 0 5.6 0"/></svg>
+                </span>
+              </div>
+            </header>
+
+            <div class="adm-body">
+              <!-- Left Sidebar Nav -->
+              <aside class="adm-sidebar" aria-hidden="true">
+                <div class="side-item is-active">工作台</div>
+                <div class="side-item">商品管理</div>
+                <div class="side-item">订单列表</div>
+                <div class="side-item">售后管理</div>
+                <div class="side-item">物流管理</div>
+                <div class="side-item">财务核销</div>
+                <div class="side-item">运费设置</div>
+                <div class="side-item">退货地址</div>
+                <div class="side-item">用户管理</div>
+                <div class="side-item">消息通知</div>
+              </aside>
+
+              <!-- Main Content Pane -->
+              <div class="adm-main">
+                <!-- Tabs ribbon -->
+                <div class="adm-tabs-bar" aria-hidden="true">
+                  <span class="adm-tab is-on">工作台</span>
+                  <span class="adm-tab">标签栏二</span>
+                  <span class="adm-tab">标签栏三</span>
+                  <span class="adm-tab">标签栏四</span>
+                </div>
+
+                <!-- Row 1 Ghost/Underlay behind popped-out KPI & Trend cards -->
+                <div class="adm-row-1" aria-hidden="true">
+                  <div class="adm-under-kpi">
+                    <div class="auk-org">渔资产品销售有限公司</div>
+                    <div class="auk-banner">
+                      <svg viewBox="0 0 112 88" class="auk-shield"><use href="#shield-yen-3d" /></svg>
+                    </div>
+                    <div class="auk-grid">
+                      <div><strong>10258</strong><span>本月销售额(元)</span></div>
+                      <div><strong>10258</strong><span>待发货订单</span></div>
+                      <div><strong>10258</strong><span>售后订单</span></div>
+                    </div>
+                  </div>
+                  <div class="adm-under-trend">
+                    <div class="aut-dates">
+                      <span>2024-12-30</span>
+                      <span>2024-12-31</span>
+                      <span>2025-01-01</span>
+                      <span>2025-01-02</span>
+                      <span>2025-01-03</span>
+                      <span>2025-01-04</span>
+                      <span>2025-01-05</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2: Live 商品类目销售分析 Table + Mini Donut -->
+                <div class="adm-row-2" id="admCategoryRow">
+                  <div class="ar2-head">
+                    <div class="card-heading">
+                      <i class="h-diamond"></i>
+                      <span>商品类目销售分析</span>
+                    </div>
+                    <div class="period-pills" role="group" aria-label="类目统计周期">
+                      <button type="button" class="p-pill is-on" data-cat-period="week" data-tip="按本周统计类目">本周</button>
+                      <button type="button" class="p-pill" data-cat-period="month" data-tip="按本月统计类目">本月</button>
+                      <button type="button" class="p-pill" data-cat-period="quarter" data-tip="按本季度统计类目">本季度</button>
+                      <button type="button" class="p-pill" data-cat-period="custom" data-tip="自定义统计区间">自定义</button>
+                    </div>
+                  </div>
+
+                  <div class="ar2-grid">
+                    <!-- Subtle mini donut matching base layer under floating card -->
+                    <div class="ar2-mini-donut" aria-hidden="true">
+                      <svg id="miniDonutSvg" viewBox="0 0 150 112"></svg>
+                    </div>
+
+                    <!-- Full Interactive 8-Row Category Table -->
+                    <div class="ar2-table-wrap">
+                      <table class="cat-table" aria-label="商品分类销售数据表">
+                        <thead>
+                          <tr>
+                            <th>商品分类</th>
+                            <th>订单数量</th>
+                            <th>数量比例</th>
+                            <th>销售金额(元)</th>
+                            <th>金额比例</th>
+                          </tr>
+                        </thead>
+                        <tbody id="catTableBody">
+                          <!-- Rendered via JS -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3: 销售排行 peek at bottom -->
+                <div class="adm-row-3" aria-hidden="true">
+                  <div class="card-heading">
+                    <i class="h-diamond"></i>
+                    <span>销售排行</span>
+                  </div>
+                  <div class="rank-head">
+                    <span>排行</span>
+                    <span></span>
+                    <span>订单数量</span>
+                    <span>销售金额(元)</span>
+                    <span>上架时间 ⇅</span>
+                  </div>
+                  <div class="rank-row">
+                    <span class="rank-medal">
+                      <svg viewBox="0 0 22 22"><circle cx="11" cy="12" r="7.5" fill="url(#medalGold)" /><text x="11" y="15.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">1</text></svg>
+                    </span>
+                    <span class="rank-name"></span>
+                    <span>379</span>
+                    <span>10000.00</span>
+                    <span>2024-03-03 12:34</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== POPPED-OUT CARD 1: 数据展示 (Top-Left) ========== -->
+        <div class="pop-card pop-kpi" id="popKpi" data-module="kpi" tabindex="0" role="region" aria-label="核心数据展示卡片">
+          <div class="kpi-hero-banner" data-tip="点击联动高亮「数据展示」说明">
+            <div class="kh-copy">
+              <strong class="kh-num" data-kpi-field="total">3652</strong>
+              <span class="kh-lbl">总销售额(万元)</span>
+            </div>
+            <svg class="kh-shield" viewBox="0 0 112 88" aria-hidden="true">
+              <use href="#shield-yen-3d" />
+            </svg>
+          </div>
+
+          <div class="kpi-sub-card">
+            <div class="kpi-cell" data-tip="今日实时成交总额">
+              <div class="kc-top">
+                <strong class="kc-num" data-kpi-field="todaySales">3652</strong>
+                <svg class="kc-bars" viewBox="0 0 18 16" aria-hidden="true"><use href="#mini-bars" /></svg>
+              </div>
+              <span class="kc-lbl">今日销售额(元)</span>
+            </div>
+            <div class="kpi-cell" data-tip="本月累计成交总额">
+              <div class="kc-top">
+                <strong class="kc-num" data-kpi-field="monthSales">10258</strong>
+                <svg class="kc-bars" viewBox="0 0 18 16" aria-hidden="true"><use href="#mini-bars" /></svg>
+              </div>
+              <span class="kc-lbl">本月销售额(元)</span>
+            </div>
+            <div class="kpi-cell" data-tip="今日新增有效订单">
+              <div class="kc-top">
+                <strong class="kc-num" data-kpi-field="todayOrders">3652</strong>
+                <svg class="kc-bars" viewBox="0 0 18 16" aria-hidden="true"><use href="#mini-bars" /></svg>
+              </div>
+              <span class="kc-lbl">今日订单</span>
+            </div>
+            <div class="kpi-cell" data-tip="当前等待出库订单">
+              <div class="kc-top">
+                <strong class="kc-num" data-kpi-field="pendingShip">10258</strong>
+                <svg class="kc-bars" viewBox="0 0 18 16" aria-hidden="true"><use href="#mini-bars" /></svg>
+              </div>
+              <span class="kc-lbl">待发货订单</span>
+            </div>
+            <div class="kpi-cell" data-tip="门店/港口待自提订单">
+              <div class="kc-top">
+                <strong class="kc-num" data-kpi-field="pendingPick">3652</strong>
+                <svg class="kc-bars" viewBox="0 0 18 16" aria-hidden="true"><use href="#mini-bars" /></svg>
+              </div>
+              <span class="kc-lbl">待自提订单</span>
+            </div>
+            <div class="kpi-cell" data-tip="退换货与售后处理中">
+              <div class="kc-top">
+                <strong class="kc-num" data-kpi-field="afterSale">10258</strong>
+                <svg class="kc-bars" viewBox="0 0 18 16" aria-hidden="true"><use href="#mini-bars" /></svg>
+              </div>
+              <span class="kc-lbl">售后订单</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== POPPED-OUT CARD 2: 销售金额趋势图 (Top-Center-Right) ========== -->
+        <div class="pop-card pop-trend" id="popTrend" data-module="trend" tabindex="0" role="region" aria-label="销售金额趋势图卡片">
+          <div class="pt-head">
+            <div class="card-heading">
+              <i class="h-diamond"></i>
+              <span>销售金额趋势图</span>
+            </div>
+            <div class="period-pills" role="group" aria-label="趋势图周期切换">
+              <button type="button" class="p-pill is-on" data-trend-period="week" data-tip="查看近一周销售趋势">本周</button>
+              <button type="button" class="p-pill" data-trend-period="month" data-tip="查看近一月销售趋势">本月</button>
+              <button type="button" class="p-pill" data-trend-period="custom" data-tip="查看自定义区间趋势">自定义</button>
+            </div>
+          </div>
+
+          <div class="trend-chart-wrap" id="trendChartWrap" data-tip="悬停或点击曲线查看每日销售额">
+            <svg class="trend-svg" id="trendSvg" viewBox="0 0 460 156" role="img" aria-label="销售金额趋势曲线图"></svg>
+            <div class="trend-float-tip" id="trendFloatTip" hidden>
+              <div class="tft-date" id="tftDate">2025-01-01</div>
+              <div class="tft-val" id="tftVal">¥334</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== POPPED-OUT CARD 3: 商品类目销售分析环形图 (Bottom-Left) ========== -->
+        <div class="pop-card pop-donut" id="popDonut" data-module="donut" tabindex="0" role="region" aria-label="商品类目销售分析环形图卡片">
+          <div class="card-heading">
+            <i class="h-diamond"></i>
+            <span>商品类目销售分析</span>
+          </div>
+
+          <div class="donut-wrap" id="donutWrap">
+            <svg class="donut-svg" id="donutSvg" viewBox="0 0 280 176" role="img" aria-label="商品类目销售占比环形图"></svg>
+            <div class="donut-center" id="donutCenter" aria-hidden="true">
+              <span class="dc-lbl" id="dcLbl"></span>
+              <strong class="dc-val" id="dcVal"></strong>
+            </div>
+          </div>
+
+          <div class="donut-legend" id="donutLegend" role="list">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT DARK PANEL (33.40%) ==================== -->
+    <aside class="right-panel" aria-label="布局结构与设计说明">
+      <!-- Interactive Dark-Emerald Structural Wireframe Blueprint -->
+      <div class="blueprint-box anim-right" aria-label="工作台信息架构示意图">
+        <div class="bp-frame">
+          <div class="bp-side" data-tip="左侧固定功能导航栏"></div>
+          <div class="bp-main">
+            <div class="bp-top-strip" aria-hidden="true"></div>
+            <div class="bp-grid">
+              <button type="button" class="bp-cell bp-kpi" data-focus="kpi" data-tip="高亮「数据展示」模块" aria-label="高亮数据展示模块"></button>
+              <button type="button" class="bp-cell bp-trend" data-focus="trend" data-tip="高亮「销售金额趋势」模块" aria-label="高亮销售金额趋势模块"></button>
+              <button type="button" class="bp-cell bp-donut" data-focus="donut" data-tip="高亮「可视化数据分析」模块" aria-label="高亮可视化数据分析模块"></button>
+              <button type="button" class="bp-cell bp-table" data-focus="donut" data-tip="高亮「类目数据明细表」" aria-label="高亮类目数据明细表"></button>
+              <div class="bp-cell bp-rank" data-tip="底部销售排行区域"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="right-intro anim-right">
+        工作台整合各类关键信息与功能，提供全局视角，方便运营人员快速掌握数据动态，处理任务。能提升工作效率与协同性，让管理更集中便捷，是系统运行的核心枢纽。
+      </p>
+
+      <div class="notes-stack">
+        <button type="button" class="note-item anim-right" id="noteKpi" data-focus="kpi" data-tip="点击联动聚焦「数据展示」卡片" aria-pressed="false">
+          <h2 class="note-title">数据展示</h2>
+          <div class="note-body-row">
+            <span class="note-anchor" id="anchorKpi" aria-hidden="true"></span>
+            <p class="note-desc">
+              将这些数据放工作台第一排，可让商家一眼明晰关键指标，及时掌握销售、流量、交易及问题状况，利于快速决策和应对，提升工作效率和运营效果，确保业务的良好运转。
+            </p>
+          </div>
+        </button>
+
+        <button type="button" class="note-item anim-right" id="noteTrend" data-focus="trend" data-tip="点击联动聚焦「销售金额趋势图」" aria-pressed="false">
+          <h2 class="note-title">销售金额趋势</h2>
+          <div class="note-body-row">
+            <span class="note-anchor" id="anchorTrend" aria-hidden="true"></span>
+            <p class="note-desc">
+              销售金额趋势图直观反映近一周销售动态，能助商家及时洞察业绩变化，发现规律与异常，评估策略效果，预测未来走向，以便迅速调整经营举措，对把握市场、优化销售决策至关重要。
+            </p>
+          </div>
+        </button>
+
+        <button type="button" class="note-item anim-right" id="noteDonut" data-focus="donut" data-tip="点击联动聚焦「可视化数据分析」" aria-pressed="false">
+          <h2 class="note-title">可视化数据分析</h2>
+          <div class="note-body-row">
+            <span class="note-anchor" id="anchorDonut" aria-hidden="true"></span>
+            <p class="note-desc">
+              数据可视化可以提高用户对内容的认知，占比和曲线图，能够很明确地提高工作效率。
+            </p>
+          </div>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

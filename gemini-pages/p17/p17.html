@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计优化 · 掌上丰收小程序</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Single deduplicated HD avatar pool -->
+  <div style="display:none;" aria-hidden="true">
+    <img id="avZhang" src="assets/av_zhang.jpg" alt="" />
+    <img id="avWang" src="assets/av_wang.jpg" alt="" />
+    <img id="avCai" src="assets/av_cai.jpg" alt="" />
+    <img id="avFang" src="assets/av_fang.jpg" alt="" />
+  </div>
+
+  <!-- Whisper-quiet top-right utility buttons (max 2) -->
+  <div class="tools-bar" aria-label="页面工具">
+    <button
+      type="button"
+      id="replayBtn"
+      class="tool-btn"
+      data-tip="重播入场动画 (R)"
+      aria-label="重播入场动画"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.5 11.5 A7.5 7.5 0 1 1 6.7 16.9" />
+        <path d="M4.5 7.2 V11.6 H8.9" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="themeBtn"
+      class="tool-btn"
+      data-tip="切换深浅画布 (T)"
+      aria-label="切换深浅画布"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" />
+        <path d="M12 4.5 A7.5 7.5 0 0 1 12 19.5 Z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <main class="stage">
+    <div id="stageInner" class="stage-inner">
+      <!-- Auto-synced orthogonal dashed mint leader lines -->
+      <svg id="leaderSvg" class="leader-svg" aria-hidden="true"></svg>
+
+      <!-- ================= Left Column · BEFORE ================= -->
+      <section class="col-left" aria-labelledby="pageTitle">
+        <header class="page-header" data-anim>
+          <h1 id="pageTitle" class="page-title">设计优化</h1>
+          <svg class="title-diamonds" viewBox="0 0 42 28" aria-hidden="true">
+            <g class="diamond-back">
+              <polygon points="27,3 38,14 27,25 16,14" fill="var(--purple-back)" />
+            </g>
+            <g class="diamond-front">
+              <polygon points="15,3 26,14 15,25 4,14" fill="var(--purple-front)" />
+            </g>
+          </svg>
+        </header>
+
+        <div class="before-wrap" data-anim>
+          <span class="before-label">BEFORE</span>
+
+          <div class="before-screen" data-tip="优化前 · 扁平堆砌消息列表">
+            <div class="b-top">
+              <div class="b-status" aria-hidden="true">
+                <span>9:27</span>
+                <span style="display:inline-flex;align-items:center;gap:3px;">
+                  <svg viewBox="0 0 18 12" fill="currentColor">
+                    <rect x="0.5" y="8" width="2.6" height="3.5" rx="0.6" />
+                    <rect x="4.8" y="5.8" width="2.6" height="5.7" rx="0.6" />
+                    <rect x="9.1" y="3.4" width="2.6" height="8.1" rx="0.6" />
+                    <rect x="13.4" y="1" width="2.6" height="10.5" rx="0.6" />
+                  </svg>
+                  <svg viewBox="0 0 24 12" fill="currentColor">
+                    <rect x="0.8" y="1.4" width="19.5" height="9.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.2" />
+                    <rect x="2.6" y="3.1" width="15.9" height="5.8" rx="1.2" />
+                  </svg>
+                </span>
+              </div>
+              <div class="b-nav">
+                <span>消息</span>
+                <span class="b-cap" aria-hidden="true">
+                  <svg viewBox="0 0 20 12" fill="currentColor"><circle cx="4" cy="6" r="1.5" /><circle cx="10" cy="6" r="2.2" /><circle cx="16" cy="6" r="1.5" /></svg>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.5" /><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" /></svg>
+                </span>
+              </div>
+            </div>
+
+            <div id="beforeList" class="b-list"></div>
+
+            <div class="b-tabbar" aria-hidden="true">
+              <span class="b-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10.6 L12 4.4 L19.5 10.6 V19 H4.5 Z" /></svg>
+                <span>首页</span>
+              </span>
+              <span class="b-tab is-active">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4.5" y="5.5" width="15" height="13" rx="2" /><path d="M8 10 H16 M8 14 H13" stroke="#fff" stroke-width="1.6" stroke-linecap="round" /></svg>
+                <span>消息</span>
+              </span>
+              <span class="b-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="5.5" height="5.5" rx="1" /><rect x="13.5" y="5" width="5.5" height="5.5" rx="1" /><rect x="5" y="13.5" width="5.5" height="5.5" rx="1" /><rect x="13.5" y="13.5" width="5.5" height="5.5" rx="1" /></svg>
+                <span>应用</span>
+              </span>
+              <span class="b-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.2" /><path d="M5.5 19.5 A6.8 5.5 0 0 1 18.5 19.5" /></svg>
+                <span>我的</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bridging neon-mint squiggle arrow -->
+      <div class="bridge-arrow" data-anim aria-hidden="true">
+        <svg viewBox="0 0 112 86" fill="none">
+          <defs>
+            <linearGradient id="g-br17" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#15b884" />
+              <stop offset="100%" stop-color="#3cf2b6" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 10 56 C 22 30 40 24 44 46 C 48 66 44 74 56 64 C 70 50 84 32 98 14"
+            stroke="url(#g-br17)"
+            stroke-width="4.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 76 18 L 100 12 L 96 36"
+            stroke="url(#g-br17)"
+            stroke-width="4.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <!-- ================= Center Column · AFTER Hero Phone ================= -->
+      <section class="col-center" aria-label="优化后消息中心真机交互" data-anim>
+        <h2 class="after-heading">AFTER</h2>
+
+        <div class="iphone">
+          <div class="iphone-bezel">
+            <div id="afterScreen" class="iphone-screen">
+              <div class="iphone-notch" aria-hidden="true">
+                <span class="notch-speaker"></span>
+                <span class="notch-cam"></span>
+              </div>
+
+              <div class="ios-status" aria-hidden="true">
+                <span>9:27</span>
+                <span class="ios-icons">
+                  <svg viewBox="0 0 18 12" fill="currentColor">
+                    <rect x="0.5" y="8" width="2.6" height="3.5" rx="0.6" />
+                    <rect x="4.8" y="5.8" width="2.6" height="5.7" rx="0.6" />
+                    <rect x="9.1" y="3.4" width="2.6" height="8.1" rx="0.6" />
+                    <rect x="13.4" y="1" width="2.6" height="10.5" rx="0.6" />
+                  </svg>
+                  <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M1.8 4.6 A9 9 0 0 1 14.2 4.6" />
+                    <path d="M4.4 7.3 A5.4 5.4 0 0 1 11.6 7.3" />
+                    <circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none" />
+                  </svg>
+                  <svg viewBox="0 0 24 12" fill="currentColor">
+                    <rect x="0.8" y="1.4" width="19.5" height="9.2" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.2" />
+                    <rect x="2.6" y="3.1" width="15.9" height="5.8" rx="1.2" />
+                    <rect x="21.2" y="4.2" width="1.8" height="3.6" rx="0.8" opacity="0.6" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="mp-nav">
+                <span class="mp-title">消息</span>
+                <div class="mp-capsule" aria-hidden="true">
+                  <svg viewBox="0 0 20 12" fill="currentColor">
+                    <circle cx="4" cy="6" r="1.4" />
+                    <circle cx="10" cy="6" r="2.1" />
+                    <circle cx="16" cy="6" r="1.4" />
+                  </svg>
+                  <span class="mp-capsule-sep"></span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="8" cy="8" r="5.5" />
+                    <circle cx="8" cy="8" r="2.1" fill="currentColor" stroke="none" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Zone 1: 告警 / 通知 / 问答 -->
+              <div id="zoneCat" class="zone-box" data-zone="cat"></div>
+
+              <!-- Zone 2: 全部 / 未读 + 一键已读 -->
+              <div id="zoneFilter" class="zone-box" data-zone="filter"></div>
+
+              <!-- Zone 3: Color-coded interactive list -->
+              <div id="zoneList" class="zone-box msg-list" data-zone="role">
+                <div id="msgList"></div>
+              </div>
+
+              <nav class="mp-tabbar" aria-label="底部导航">
+                <div class="mp-tab-row">
+                  <button type="button" class="mp-tab" data-tip="首页">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10.6 L12 4.4 L19.5 10.6 V19 H4.5 Z" /></svg>
+                    <span>首页</span>
+                  </button>
+                  <button type="button" class="mp-tab is-active" data-tip="消息">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4.5" y="5.5" width="15" height="13" rx="2" /><path d="M8 10 H16 M8 14 H13" stroke="#fff" stroke-width="1.6" stroke-linecap="round" /></svg>
+                    <span>消息</span>
+                  </button>
+                  <button type="button" class="mp-tab" data-tip="应用">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="5.5" height="5.5" rx="1" /><rect x="13.5" y="5" width="5.5" height="5.5" rx="1" /><rect x="5" y="13.5" width="5.5" height="5.5" rx="1" /><rect x="13.5" y="13.5" width="5.5" height="5.5" rx="1" /></svg>
+                    <span>应用</span>
+                  </button>
+                  <button type="button" class="mp-tab" data-tip="我的">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.2" /><path d="M5.5 19.5 A6.8 5.5 0 0 1 18.5 19.5" /></svg>
+                    <span>我的</span>
+                  </button>
+                </div>
+                <div class="home-indicator" aria-hidden="true"></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Right Column · 3 Live Component Callouts ================= -->
+      <section class="col-right" aria-label="消息中心优化拆解" data-anim>
+        <div id="cb-cat" class="callout-block" data-blk="cat">
+          <button type="button" class="callout-head" data-focus-trigger="cat" data-tip="点击高亮顶部分类标签">
+            <span class="callout-title">整合信息，分类标签切换</span>
+            <span class="callout-desc">
+              第一版消息列表冗杂堆砌，消息过多时，用户需不断下滑界面，不能快速找到所需消息。修改后，顶部将第一版设备告警信息、系统通知信息、问答相关互动整合在tab中，可快速查看相关信息。
+            </span>
+          </button>
+          <div id="sideCatCard" class="callout-card"></div>
+        </div>
+
+        <div id="cb-filter" class="callout-block" data-blk="filter">
+          <button type="button" class="callout-head" data-focus-trigger="filter" data-tip="点击高亮未读筛选栏">
+            <span class="callout-title">消息列表按实际需求分类</span>
+            <span class="callout-desc">
+              新增“全部”和“未读”的标签切换，用户可以快速过滤已读信息，查看未读消息。
+            </span>
+          </button>
+          <div id="sideFilterCard" class="callout-card"></div>
+        </div>
+
+        <div id="cb-role" class="callout-block" data-blk="role">
+          <button type="button" class="callout-head" data-focus-trigger="role" data-tip="点击高亮专家职称标签">
+            <span class="callout-title">专家职称列表展示</span>
+            <span class="callout-desc">
+              列表中专家的对话框同时展示专家职称，方便用户获取信息，无需重复进入专家主页再次查看。
+            </span>
+          </button>
+          <div id="sideRoleCard" class="callout-card"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-surface="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>验收机制 — 云效设计走查表</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Quiet Top-Right Utility Controls (Max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面控制">
+    <button class="util-btn" id="btnReplay" type="button" data-tip="重播入场动效 (R)" aria-label="重播入场动效">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 9.5a5.5 5.5 0 1 1 1.4 3.7" />
+        <path d="M4.5 5.6v3.9h3.9" />
+      </svg>
+    </button>
+    <button class="util-btn" id="btnTheme" type="button" data-tip="切换深浅主题 (T)" aria-label="切换深浅主题">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="5.8" />
+        <path d="M10 4.2a5.8 5.8 0 0 1 0 11.6z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Viewport-Anchored Hover Tooltip -->
+  <div class="hover-tip" id="hoverTip" role="tooltip" aria-hidden="true"></div>
+
+  <main class="slide" id="slide">
+    <!-- ==================== LEFT EDITORIAL PANEL (66%) ==================== -->
+    <section class="left-panel">
+      <header class="hero-head reveal" style="--d: 0ms">
+        <div class="title-row">
+          <h1 class="page-title">验收机制</h1>
+          <span class="title-diamonds" aria-hidden="true">
+            <i class="dia dia-main"></i>
+            <i class="dia dia-sub"></i>
+          </span>
+        </div>
+        <p class="lead-copy">
+          为了实现产品目标、认清优劣、达成共识、激发灵感、提供新视野、帮助设计师发现更优的设计思路，团队提供一套以规范为纲的设计一致性走查和客观计量方法，全流程跟进项目进度，加深内部对用户的理解，为产品功能和设计赋能，确保新流程合理、风险可控。
+        </p>
+      </header>
+
+      <!-- 3-Stage Acceptance Timeline -->
+      <div class="stage-grid reveal" style="--d: 140ms" role="list" aria-label="项目验收三阶段">
+        <button class="stage-col" type="button" data-stage="early" data-tip="点击查看项目初期验收要点">
+          <span class="stage-arrow" aria-hidden="true"></span>
+          <h2 class="stage-name">项目初期</h2>
+          <div class="stage-deliverable">信息架构图</div>
+          <div class="stage-roles">设计负责人、产品经理、研发人员、业务相关方</div>
+        </button>
+
+        <button class="stage-col" type="button" data-stage="mid" data-tip="点击查看项目中期验收要点">
+          <span class="stage-arrow" aria-hidden="true"></span>
+          <h2 class="stage-name">项目中期</h2>
+          <div class="stage-deliverable">高保真视觉稿</div>
+          <div class="stage-roles">设计师、产品经理、研发人员、业务相关方</div>
+        </button>
+
+        <button class="stage-col is-active" type="button" data-stage="late" data-tip="点击查看项目后期验收要点">
+          <span class="stage-arrow" aria-hidden="true"></span>
+          <h2 class="stage-name">项目后期</h2>
+          <div class="stage-deliverable">测试环境的界面</div>
+          <div class="stage-roles">设计负责人、设计师、产品经理、研发人员</div>
+        </button>
+      </div>
+
+      <!-- Walkthrough Explanation & Tool Chain -->
+      <div class="chain-section reveal" style="--d: 260ms">
+        <p class="lead-copy">
+          设计走查是在整条项目流程中必不可少的环节，为确保整条设计流程链路全部打通，需要实时的协同工具来执行设计走查，将相关问题集成于一个“库”里，统一解决，确保流程的合理、风险可控。
+        </p>
+
+        <div class="chain-flow" role="group" aria-label="设计走查协同链路">
+          <div class="chain-lead">
+            <span>设计走查一致性</span>
+            <span class="lead-arrow" aria-hidden="true"></span>
+          </div>
+
+          <button class="tool-node" type="button" data-tool="figma" data-tip="设计规范与标注基准源">
+            <span>Figma</span>
+          </button>
+
+          <svg class="chev-sep" viewBox="0 0 28 36" fill="none" aria-hidden="true">
+            <path d="M4 5l11 13L4 31" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 5l11 13-11 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+
+          <button class="tool-node" type="button" data-tool="doc" data-tip="评审纪要与走查清单沉淀">
+            <span>云文档</span>
+          </button>
+
+          <!-- Hand-Drawn Mint Bridge Arrow -->
+          <svg class="mint-arrow" viewBox="0 0 112 34" fill="none" aria-hidden="true">
+            <path class="ma-shaft" d="M6 20 C36 16.5, 68 15, 102 15.5" stroke="#1ac18c" stroke-width="3.4" stroke-linecap="round" />
+            <path class="ma-head" d="M89 6.5 C95 11, 101 14, 105 15.6 C99.5 18.5, 93.5 23, 88.5 28" stroke="#1ac18c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+
+          <button class="tool-node is-primary" type="button" data-tool="yunxiao" data-tip="点击打开云效设计走查工作台">
+            <span>云效</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT DARK PANEL (34%) ==================== -->
+    <aside class="right-panel" aria-label="云效设计走查表示例">
+      <header class="right-head reveal" style="--d: 120ms">
+        <h2 class="right-title">云效设计走查表</h2>
+        <p class="right-sub">Cloud effect design deviation chart</p>
+      </header>
+
+      <div class="sheets-stack">
+        <article class="yx-card reveal" style="--d: 220ms" data-sheet="0" tabindex="0" role="button" data-tip="点击放大查看与筛选「云效设计走查表 · 第一批」">
+          <div class="yx-mount" data-yx="0"></div>
+        </article>
+
+        <article class="yx-card reveal" style="--d: 320ms" data-sheet="1" tabindex="0" role="button" data-tip="点击放大查看与筛选「云效设计走查表 · 第二批」">
+          <div class="yx-mount" data-yx="1"></div>
+        </article>
+
+        <article class="yx-card is-peek reveal" style="--d: 400ms" data-sheet="2" tabindex="0" role="button" data-tip="点击放大查看与筛选「云效设计走查表 · 复核归档」">
+          <div class="yx-mount" data-yx="2"></div>
+        </article>
+      </div>
+    </aside>
+
+    <!-- Subtle Toast -->
+    <div class="page-toast" id="pageToast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Full-Size Interactive Yunxiao Defect Workbench Modal -->
+  <div class="modal-backdrop" id="yxModal" hidden>
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-bar">
+        <div class="mb-left">
+          <span class="mb-badge">云效 · 缺陷走查库</span>
+          <h2 id="modalTitle">博兴智慧农业大数据 — 设计走查表</h2>
+        </div>
+        <div class="mb-right">
+          <input class="mb-search" id="modalSearch" type="text" placeholder="搜索缺陷标题（如：指挥调度中心、按钮）" />
+          <button class="mb-close" id="modalClose" type="button" aria-label="关闭走查表">×</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

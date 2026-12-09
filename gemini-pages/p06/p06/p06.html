@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p06 — 设计分析（UI 专业优化版）| 汇智农作品集</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-shell" id="pageShell">
+    <!-- ==================== 主内容舞台 ==================== -->
+    <main class="main-stage" id="mainStage">
+      <div class="stage-inner">
+        <!-- 顶部标题栏 -->
+        <header class="page-header">
+          <div class="head-left">
+            <div class="eyebrow" data-anim="fade-up">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span>PART.1 · 02 / DESIGN ANALYSIS</span>
+            </div>
+            <div class="title-row">
+              <div class="title-mask">
+                <h1 class="page-title" data-anim="title-up">设计分析</h1>
+              </div>
+              <button type="button" class="diamond-btn" id="diamondBtn" title="点击重置筛选并重绘引导箭头" aria-label="双菱形装饰图标">
+                <svg class="diamond-svg" viewBox="0 0 46 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <polygon class="d-back" points="30,2 42,14 30,26 18,14" />
+                  <polygon class="d-front" points="15,2 27,14 15,26 3,14" />
+                </svg>
+              </button>
+              <span class="model-badge" data-anim="fade-up">需求冰山模型 · 4 层 6 维</span>
+            </div>
+          </div>
+
+          <div class="head-right">
+            <div class="filter-pill" id="filterPill" aria-live="polite">
+              <span class="filter-dot" aria-hidden="true"></span>
+              <span id="filterPillText"></span>
+              <button type="button" class="filter-clear" id="clearFilterBtn">清除</button>
+            </div>
+
+            <div class="toolbar" aria-label="页面快捷控制">
+              <button type="button" class="icon-btn" id="infoBtn" title="查看本次 UI/UX 优化与文案校对说明" aria-label="查看优化说明">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="11.5"/><circle cx="12" cy="8.2" r="0.8" fill="currentColor" stroke="none"/></svg>
+                <span class="tb-label">优化说明</span>
+              </button>
+              <span class="tb-sep" aria-hidden="true"></span>
+              <button type="button" class="icon-btn" id="replayBtn" title="重播入场动效 (快捷键 R)" aria-label="重播入场动效">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="themeBtn" title="切换浅色/深色主题 (快捷键 T)" aria-label="切换主题">
+                <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="printBtn" title="打印或另存为 PDF" aria-label="打印或另存为 PDF">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- 4 列核心需求金字塔交互舞台 -->
+        <section class="diagram-grid" id="diagramGrid" aria-label="需求层次金字塔与 6 项设计分析">
+          <!-- 左列：03 & 06 -->
+          <div class="side-col side-left">
+            <article class="insight-card slot-03" data-tier="t2" data-group="func" data-card="03" data-anim="card-left" tabindex="0">
+              <div class="ic-head">
+                <div class="ic-title-wrap">
+                  <span class="ic-num">03</span>
+                  <h2 class="ic-title">分角色应用场景</h2>
+                </div>
+                <span class="ic-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8"/><circle cx="17" cy="9" r="2.2"/><path d="M16.8 14.4c2 .2 3.5 1.5 3.9 4.1"/></svg>
+                </span>
+              </div>
+              <p class="ic-desc">后台设置农业局管理、专家管理、普通用户管理等</p>
+              <div class="ic-foot">
+                <span class="ic-tier-tag">L2 · 细分场景</span>
+                <span>显性需求</span>
+              </div>
+            </article>
+
+            <article class="insight-card is-lower slot-06" data-tier="t4" data-group="emo" data-card="06" data-anim="card-left" tabindex="0">
+              <div class="ic-head">
+                <div class="ic-title-wrap">
+                  <span class="ic-num">06</span>
+                  <h2 class="ic-title">促进各项运转的高效化</h2>
+                </div>
+                <span class="ic-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>
+                </span>
+              </div>
+              <p class="ic-desc">为用户降本增效，流程节点简化、获知速度提升等</p>
+              <div class="ic-foot">
+                <span class="ic-tier-tag">L4 · 潜在需求</span>
+                <span>隐性需求</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 中央：无限清晰矢量需求金字塔 + 4 条手绘波浪绿色箭头 -->
+          <div class="pyramid-stage">
+            <svg class="pyramid-svg" viewBox="2 8 676 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四层需求分析金字塔：基本需求、细分场景、主观心理、潜在需求">
+              <defs>
+                <!-- 4 层立体渐变填充 -->
+                <linearGradient id="pyrG1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--pyr-t1-a)" />
+                  <stop offset="100%" stop-color="var(--pyr-t1-b)" />
+                </linearGradient>
+                <linearGradient id="pyrG2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--pyr-t2-a)" />
+                  <stop offset="100%" stop-color="var(--pyr-t2-b)" />
+                </linearGradient>
+                <linearGradient id="pyrG3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--pyr-t3-a)" />
+                  <stop offset="100%" stop-color="var(--pyr-t3-b)" />
+                </linearGradient>
+                <linearGradient id="pyrG4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--pyr-t4-a)" />
+                  <stop offset="100%" stop-color="var(--pyr-t4-b)" />
+                </linearGradient>
+                <linearGradient id="outerFrameGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6f4bf7" stop-opacity="0.82" />
+                  <stop offset="50%" stop-color="#6f4bf7" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#06be7b" stop-opacity="0.38" />
+                </linearGradient>
+                <radialGradient id="baseShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#5d48b8" stop-opacity="0.16" />
+                  <stop offset="65%" stop-color="#06be7b" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#06be7b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- 底部柔和落地环境光影 -->
+              <ellipse cx="340" cy="472" rx="236" ry="15" fill="url(#baseShadow)" />
+
+              <!-- 极细外轮廓三角形（精确复刻原稿双层呼吸边距） -->
+              <polygon
+                points="340,22 98,466 582,466"
+                fill="none"
+                stroke="url(#outerFrameGrad)"
+                stroke-width="1.35"
+                data-anim="tier-rise"
+              />
+              <!-- 顶点微小发光节点 -->
+              <circle cx="340" cy="22" r="3.2" fill="#7855fa" />
+
+              <!-- L1：基本需求（顶点三角） -->
+              <g class="pyr-tier" data-tier="t1" data-group="func" data-anim="tier-rise" role="button" tabindex="0" aria-label="基本需求：点击联动 01 与 02">
+                <polygon class="pyr-tier-shape" points="340,38 282,144 398,144" fill="url(#pyrG1)" stroke="rgba(111,75,247,0.22)" stroke-width="1" />
+                <text class="pyr-lvl" x="340" y="92">L1</text>
+                <text class="pyr-text" x="340" y="113" font-size="16.5">基本</text>
+                <text class="pyr-text" x="340" y="133" font-size="16.5">需求</text>
+              </g>
+
+              <!-- L2：细分场景 -->
+              <g class="pyr-tier" data-tier="t2" data-group="func" data-anim="tier-rise" role="button" tabindex="0" aria-label="细分场景：点击联动 03">
+                <polygon class="pyr-tier-shape" points="277,153 403,153 446,232 234,232" fill="url(#pyrG2)" stroke="rgba(111,75,247,0.18)" stroke-width="1" />
+                <line x1="278" y1="154" x2="402" y2="154" stroke="rgba(255,255,255,0.55)" stroke-width="1" />
+                <text class="pyr-lvl" x="340" y="179">L2</text>
+                <text class="pyr-text" x="340" y="205" font-size="17.5">细分场景</text>
+              </g>
+
+              <!-- 显性需求 / 隐性需求 冰山分界线 -->
+              <g data-anim="tier-rise">
+                <text class="water-text" x="340" y="256">显性需求</text>
+                <line class="waterline" x1="208" y1="267" x2="472" y2="267" />
+                <circle cx="208" cy="267" r="2.6" fill="var(--mint)" />
+                <circle cx="472" cy="267" r="2.6" fill="var(--mint)" />
+                <text class="water-text" x="340" y="287">隐性需求</text>
+              </g>
+
+              <!-- L3：主观心理 -->
+              <g class="pyr-tier is-lower" data-tier="t3" data-group="emo" data-anim="tier-rise" role="button" tabindex="0" aria-label="主观心理：点击联动 04 与 05">
+                <polygon class="pyr-tier-shape" points="196,301 484,301 524,375 156,375" fill="url(#pyrG3)" stroke="rgba(111,75,247,0.14)" stroke-width="1" />
+                <line x1="197" y1="302" x2="483" y2="302" stroke="rgba(255,255,255,0.48)" stroke-width="1" />
+                <text class="pyr-lvl is-lower" x="340" y="326">L3</text>
+                <text class="pyr-text is-lower" x="340" y="351" font-size="17.5">主观心理</text>
+              </g>
+
+              <!-- L4：潜在需求 -->
+              <g class="pyr-tier is-lower" data-tier="t4" data-group="emo" data-anim="tier-rise" role="button" tabindex="0" aria-label="潜在需求：点击联动 06">
+                <polygon class="pyr-tier-shape" points="151,384 529,384 568,456 112,456" fill="url(#pyrG4)" stroke="rgba(6,190,123,0.22)" stroke-width="1" />
+                <line x1="152" y1="385" x2="528" y2="385" stroke="rgba(255,255,255,0.48)" stroke-width="1" />
+                <text class="pyr-lvl is-lower" x="340" y="409">L4</text>
+                <text class="pyr-text is-lower" x="340" y="434" font-size="17.5">潜在需求</text>
+              </g>
+
+              <!-- 4 条精确复刻原稿的手绘波浪绿色箭头 -->
+              <!-- 箭头 1：L1 基本需求 -> 右上 01 / 02 -->
+              <g class="wave-arrow-group" data-arrow="t1" data-group="func">
+                <path class="wave-path" id="wp_t1" d="M 412 104 C 428 76, 464 88, 492 86 C 516 84, 536 74, 558 60" />
+                <path class="wave-head" id="wh_t1" d="M 538 61 L 560 59 L 551 79" />
+                <circle class="arrow-spark" id="ws_t1" r="4.5" cx="412" cy="104" />
+              </g>
+
+              <!-- 箭头 2：L2 细分场景 -> 左中 03 -->
+              <g class="wave-arrow-group" data-arrow="t2" data-group="func">
+                <path class="wave-path" id="wp_t2" d="M 218 198 C 202 174, 166 184, 140 182 C 118 180, 96 170, 74 156" />
+                <path class="wave-head" id="wh_t2" d="M 94 157 L 72 155 L 82 175" />
+                <circle class="arrow-spark" id="ws_t2" r="4.5" cx="218" cy="198" />
+              </g>
+
+              <!-- 箭头 3：L3 主观心理 -> 右下 04 / 05 -->
+              <g class="wave-arrow-group" data-arrow="t3" data-group="emo">
+                <path class="wave-path" id="wp_t3" d="M 526 346 C 542 320, 574 330, 598 327 C 620 324, 638 315, 658 302" />
+                <path class="wave-head" id="wh_t3" d="M 639 304 L 660 301 L 652 320" />
+                <circle class="arrow-spark" id="ws_t3" r="4.5" cx="526" cy="346" />
+              </g>
+
+              <!-- 箭头 4：L4 潜在需求 -> 左下 06 -->
+              <g class="wave-arrow-group" data-arrow="t4" data-group="emo">
+                <path class="wave-path" id="wp_t4" d="M 104 426 C 90 404, 64 414, 44 411 C 29 409, 17 402, 4 393" />
+                <path class="wave-head" id="wh_t4" d="M 22 394 L 3 392 L 12 409" />
+                <circle class="arrow-spark" id="ws_t4" r="4.5" cx="106" cy="426" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 右列：01+02 & 04+05 -->
+          <div class="side-col side-right">
+            <div class="slot-0102">
+              <article class="insight-card" data-tier="t1" data-group="func" data-card="01" data-anim="card-right" tabindex="0">
+                <div class="ic-head">
+                  <div class="ic-title-wrap">
+                    <span class="ic-num">01</span>
+                    <h2 class="ic-title">梳理业务逻辑</h2>
+                  </div>
+                  <span class="ic-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg>
+                  </span>
+                </div>
+                <p class="ic-desc">角色分类、梳理关键业务、核心资源</p>
+                <div class="ic-foot">
+                  <span class="ic-tier-tag">L1 · 基本需求</span>
+                  <span>显性需求</span>
+                </div>
+              </article>
+
+              <article class="insight-card" data-tier="t1" data-group="func" data-card="02" data-anim="card-right" tabindex="0">
+                <div class="ic-head">
+                  <div class="ic-title-wrap">
+                    <span class="ic-num">02</span>
+                    <h2 class="ic-title">明确业务目的</h2>
+                  </div>
+                  <span class="ic-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+                  </span>
+                </div>
+                <p class="ic-desc">全面数字化升级、提高工作效率</p>
+                <div class="ic-foot">
+                  <span class="ic-tier-tag">L1 · 基本需求</span>
+                  <span>显性需求</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="slot-0405">
+              <article class="insight-card is-lower" data-tier="t3" data-group="emo" data-card="04" data-anim="card-right" tabindex="0">
+                <div class="ic-head">
+                  <div class="ic-title-wrap">
+                    <span class="ic-num">04</span>
+                    <h2 class="ic-title">提供智慧农业服务平台</h2>
+                  </div>
+                  <span class="ic-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 20V9"/><path d="M12 13C8 13 5 10 5 6c4 0 7 3 7 7z"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M6 20h12"/></svg>
+                  </span>
+                </div>
+                <p class="ic-desc">针对农业行业的特性，搭建智慧农业服务平台</p>
+                <div class="ic-foot">
+                  <span class="ic-tier-tag">L3 · 主观心理</span>
+                  <span>隐性需求</span>
+                </div>
+              </article>
+
+              <article class="insight-card is-lower" data-tier="t3" data-group="emo" data-card="05" data-anim="card-right" tabindex="0">
+                <div class="ic-head">
+                  <div class="ic-title-wrap">
+                    <span class="ic-num">05</span>
+                    <h2 class="ic-title">业务模块化</h2>
+                  </div>
+                  <span class="ic-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+                  </span>
+                </div>
+                <p class="ic-desc">实现分级管理，实时化、规范化</p>
+                <div class="ic-foot">
+                  <span class="ic-tier-tag">L3 · 主观心理</span>
+                  <span>隐性需求</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 最右列：语义对齐金字塔全高的纵轴标尺（功能诉求 ↕ 感情诉求） -->
+          <aside class="axis-col" data-anim="fade-up" aria-label="诉求维度筛选标尺">
+            <button type="button" class="axis-btn" id="funcAxisBtn" data-group-btn="func" title="点击聚焦上半区：功能诉求 / 显性需求 (01–03)">
+              <span>功能诉求</span>
+              <small>显性 · 01–03</small>
+            </button>
+
+            <div class="axis-rail-wrap" aria-hidden="true">
+              <div class="axis-rail"></div>
+              <span class="axis-rail-mid"></span>
+            </div>
+
+            <button type="button" class="axis-btn is-emotion" id="emoAxisBtn" data-group-btn="emo" title="点击聚焦下半区：感情诉求 / 隐性需求 (04–06)">
+              <span>感情诉求</span>
+              <small>隐性 · 04–06</small>
+            </button>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== 底部深色页脚 ==================== -->
+    <footer class="footer-bar">
+      <div class="lucky-mark">
+        <span class="lucky-dots" aria-hidden="true">
+          <span class="dot-solid"></span>
+          <span class="dot-ring"></span>
+        </span>
+        <span>LUCKY 2025</span>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 2 L10 10 M10 4 L10 10 L4 10" />
+        </svg>
+      </div>
+
+      <span class="footer-center">HUIZHINONG · DEMAND HIERARCHY ANALYSIS</span>
+
+      <!-- 精确复刻 p06 原稿「实圆 - 虚圆 - 实半圆 - 虚半圆」OODD 水印 -->
+      <button type="button" class="oodd-btn" id="ooddBtn" title="点击触发 OODD 几何波浪动效" aria-label="OODD 品牌几何水印">
+        <svg class="oodd-svg" viewBox="0 0 184 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle class="oodd-glyph is-fill" cx="26" cy="26" r="22" />
+          <circle class="oodd-glyph is-stroke" cx="76" cy="26" r="22" />
+          <path class="oodd-glyph is-fill" d="M 106 4 A 22 22 0 0 1 106 48 Z" />
+          <path class="oodd-glyph is-stroke" d="M 136 4 A 22 22 0 0 1 136 48 Z" />
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- 专业 UI/UX 优化说明抽屉 -->
+  <div class="audit-backdrop" id="auditBackdrop" aria-hidden="true"></div>
+  <aside class="audit-drawer" id="auditDrawer" role="dialog" aria-modal="true" aria-labelledby="auditTitle" aria-hidden="true">
+    <div class="audit-hdr">
+      <h2 id="auditTitle">专业 UI/UX 优化与校对（6 项）</h2>
+      <button type="button" class="audit-close" id="auditCloseBtn" aria-label="关闭说明">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="audit-item-head"><span class="audit-num is-fix">校对</span>修正原稿 06 处笔误文案</div>
+        <p>原稿第 06 条正文为「为用户<strong>降效</strong>，流程节点简化…」，语义与标题「高效化」相反。已修正为「为用户<strong>降本增效</strong>」，避免作品集面试时被挑出文案硬伤。</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-item-head"><span class="audit-num">01</span>校正「功能 / 感情诉求」纵轴语义对齐</div>
+        <p>原稿右侧标尺仅挤在页面上方 30% 区域，与下半区「隐性需求」脱节。优化后将其拉伸至与金字塔全高对齐，中点圆环正好对应「显性 / 隐性」冰山虚线，且两个按钮均可直接点击筛选。</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-item-head"><span class="audit-num">02</span>01–06 卡片化与色系语义分组</div>
+        <p>将原本散落漂浮的纯文字升级为精致白底卡片，补充编号胶囊、双色线性图标与 L1–L4 层级标签；以<strong>紫色</strong>区分显性功能诉求（01–03）、<strong>薄荷绿</strong>区分隐性感情诉求（04–06），3 秒即可看清结构。</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-item-head"><span class="audit-num">03</span>增强金字塔底层对比度与空间感</div>
+        <p>原稿底层「潜在需求」几乎渐隐消失于白底。优化后采用紫到青绿的层次渐变、顶部高光发丝线与柔和落地投影，既保留轻盈呼吸感，又确保 4 层文字全部清晰易读。</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-item-head"><span class="audit-num">04</span>100% 无限清晰矢量图形</div>
+        <p>金字塔、4 条手绘波浪绿箭头、双菱形、6 枚功能图标及页脚「实-虚-实-虚」OODD 水印全部使用纯 SVG 矢量代码构建，任意放大均无位图模糊。</p>
+      </div>
+      <div class="audit-item">
+        <div class="audit-item-head"><span class="audit-num">05</span>双向联动高亮与流光微动效</div>
+        <p>点击任意金字塔层级、01–06 洞察卡片、绿色波浪箭头或右侧「功能 / 感情诉求」按钮，均可联动聚焦并沿对应波浪箭头发射薄荷绿流光粒子。</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 全局轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

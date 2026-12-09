@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>页面分析 · 订单与售后全流程 | 渔资采购系统商户平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable pure-SVG product pouch & parcel evidence thumbnails -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pouchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff4cf" />
+        <stop offset="55%" stop-color="#fde39a" />
+        <stop offset="100%" stop-color="#f5b84b" />
+      </linearGradient>
+      <linearGradient id="pouchBand" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#d94e1f" />
+        <stop offset="100%" stop-color="#ef7a28" />
+      </linearGradient>
+      <linearGradient id="pouchGold" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#e99a24" />
+        <stop offset="100%" stop-color="#b85d0f" />
+      </linearGradient>
+      <linearGradient id="evBoxG" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#b5a38d" />
+        <stop offset="100%" stop-color="#7c6b58" />
+      </linearGradient>
+
+      <symbol id="sku-pouch" viewBox="0 0 48 48">
+        <rect x="0" y="0" width="48" height="48" rx="4" fill="#fff7e2" />
+        <rect x="2" y="2" width="16" height="44" rx="2.5" fill="url(#pouchGold)" />
+        <rect x="4" y="6" width="12" height="5" rx="1" fill="#ffe89c" opacity="0.9" />
+        <rect x="4" y="14" width="12" height="2" rx="1" fill="#ffffff" opacity="0.7" />
+        <rect x="4" y="18" width="9" height="2" rx="1" fill="#ffffff" opacity="0.55" />
+        <circle cx="10" cy="31" r="4.5" fill="#fff2c2" opacity="0.9" />
+        <path d="M7.5 31.2 Q10 28.5 12.5 31.2 Q10 33.8 7.5 31.2 Z" fill="#d96b14" />
+        <rect x="19" y="3" width="26" height="41" rx="2" fill="#ffffff" stroke="#e9c478" stroke-width="0.9" />
+        <rect x="19" y="3" width="26" height="8" rx="1.5" fill="#f7c95c" />
+        <line x1="22" y1="7" x2="36" y2="7" stroke="#9b460a" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M21 31 Q32 23 43 31 L43 36 L21 36 Z" fill="url(#pouchBg)" />
+        <polygon points="33,19 41,32 25,32" fill="#f2b82e" opacity="0.88" />
+        <rect x="2" y="39" width="44" height="7" rx="1.5" fill="url(#pouchBand)" />
+        <line x1="8" y1="42.5" x2="40" y2="42.5" stroke="#fff4cf" stroke-width="1.5" stroke-linecap="round" opacity="0.88" />
+      </symbol>
+
+      <symbol id="ev-photo" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="2" fill="#d8d4ce" />
+        <polygon points="6,14 23,8 35,15 35,33 17,37 6,30" fill="url(#evBoxG)" />
+        <polygon points="6,14 23,8 35,15 18,21" fill="#c8b7a1" />
+        <path d="M18 21 L23 26 L19 31 L22 36" fill="none" stroke="#3c2f23" stroke-width="1.6" stroke-linecap="round" />
+        <polygon points="15,24 23,21 21,29 14,29" fill="#524133" opacity="0.7" />
+        <rect x="26" y="18" width="6" height="4" fill="#eceae6" opacity="0.85" />
+      </symbol>
+
+      <marker id="flowArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1 1.4 L6.8 4 L1 6.6 Z" fill="#18a87b" />
+      </marker>
+      <marker id="flowArrowHot" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M1 1.4 L6.8 4 L1 6.6 Z" fill="#00f0a0" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- ==================== TOP LIGHT STAGE (70.28%) ==================== -->
+    <section class="top-stage" aria-label="订单与售后详情三屏展示">
+      <header class="top-header">
+        <div class="title-wrap anim-item">
+          <h1 class="page-title">页面分析</h1>
+          <svg class="title-diamonds" viewBox="0 0 38 26" aria-hidden="true">
+            <polygon class="d-back" points="25,3 35,13 25,23 15,13" fill="#c4bafa" />
+            <polygon class="d-front" points="14,3 24,13 14,23 4,13" fill="#7855fa" />
+          </svg>
+        </div>
+
+        <!-- Playful hand-drawn neon-mint sparkling star matching p24.jpg -->
+        <svg class="doodle-star" viewBox="0 0 130 120" fill="none" aria-hidden="true">
+          <path class="ds-path" d="M58 24 C60 40, 62 46, 64 52 C74 52, 84 48, 96 47 C87 57, 81 63, 76 70 C81 78, 86 86, 89 96 C78 90, 70 86, 61 83 C54 92, 49 100, 42 108 C41 94, 42 84, 42 75 C32 71, 24 68, 16 64 C26 57, 34 54, 43 50 C46 39, 51 31, 58 24 Z" stroke="#00d891" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          <g class="ds-sparks" stroke="#00d891" stroke-width="3.6" stroke-linecap="round">
+            <line x1="76" y1="8" x2="72" y2="21" />
+            <line x1="87" y1="12" x2="80" y2="25" />
+            <line x1="25" y1="30" x2="34" y2="38" />
+            <line x1="17" y1="42" x2="28" y2="46" />
+            <line x1="99" y1="68" x2="111" y2="71" />
+            <line x1="95" y1="79" x2="104" y2="85" />
+            <line x1="21" y1="90" x2="30" y2="83" />
+          </g>
+        </svg>
+      </header>
+
+      <!-- 3 Side-by-Side Interactive Admin Detail Screens -->
+      <div class="screens-row" id="screensRow">
+        <!-- Screen 1: 订单列表 / 查看订单 -->
+        <article class="win-frame" id="winOrder" data-win="order" aria-label="订单详情页面">
+          <div class="win-inner" id="winOrderInner"></div>
+        </article>
+
+        <!-- Screen 2: 售后订单 / 查看详情（退货中） -->
+        <article class="win-frame" id="winReturn" data-win="return" aria-label="退货中售后详情页面">
+          <div class="win-inner" id="winReturnInner"></div>
+        </article>
+
+        <!-- Screen 3: 售后订单 / 查看详情（待处理审核） -->
+        <article class="win-frame" id="winAudit" data-win="audit" aria-label="售后审核处理页面">
+          <div class="win-inner" id="winAuditInner"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM DARK BAND (29.72%) ==================== -->
+    <section class="bottom-band" aria-label="订单状态全流程状态机">
+      <div class="flow-panel anim-flow">
+        <!-- Precision Interactive SVG Order State Machine -->
+        <svg class="state-svg" id="stateSvg" viewBox="0 0 1000 225" role="img" aria-label="订单状态流转图">
+          <!-- Upward exception branch rails feeding into 交易关闭 -->
+          <g class="edge-grp" data-edges="closed pending">
+            <path class="f-line" d="M266 132 L266 36 L552 36" />
+            <rect x="228" y="64" width="76" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="266" y="79">支付超时</text>
+          </g>
+          <g class="edge-grp" data-edges="closed toship">
+            <path class="f-line" d="M472 132 L472 36 L552 36" />
+            <rect x="434" y="64" width="76" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="472" y="79">取消订单</text>
+          </g>
+          <g class="edge-grp" data-edges="closed torecv">
+            <path class="f-line" d="M684 132 L684 36 L632 36" />
+            <rect x="636" y="64" width="96" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="684" y="79">拒收/物流异常</text>
+          </g>
+          <g class="edge-grp" data-edges="closed done">
+            <path class="f-line" d="M896 132 L896 36 L632 36" />
+            <rect x="858" y="64" width="76" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="896" y="79">售后完成</text>
+          </g>
+
+          <!-- Bottom self-pickup bypass loop -->
+          <g class="edge-grp" data-edges="toship done">
+            <path class="f-line" d="M472 174 L472 208 L896 208 L896 174" />
+            <rect x="614" y="196" width="144" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="686" y="211">买家自提，输入自提码</text>
+          </g>
+
+          <!-- Main horizontal arrows -->
+          <g class="edge-grp" data-edges="placed pending">
+            <path class="f-line" d="M106 153 L214 153" marker-end="url(#flowArrow)" />
+            <rect x="128" y="141" width="60" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="158" y="156">创建订单</text>
+          </g>
+          <g class="edge-grp" data-edges="pending toship">
+            <path class="f-line" d="M318 153 L418 153" marker-end="url(#flowArrow)" />
+            <rect x="336" y="141" width="60" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="366" y="156">支付完成</text>
+          </g>
+          <g class="edge-grp" data-edges="toship torecv">
+            <path class="f-line" d="M526 153 L632 153" marker-end="url(#flowArrow)" />
+            <rect x="546" y="141" width="60" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="576" y="156">商家发货</text>
+          </g>
+          <g class="edge-grp" data-edges="torecv done">
+            <path class="f-line" d="M736 153 L842 153" marker-end="url(#flowArrow)" />
+            <rect x="748" y="141" width="80" height="22" fill="#1a1826" />
+            <text class="f-lbl" x="788" y="156">用户/自动收货</text>
+          </g>
+
+          <!-- Clickable State Machine Nodes -->
+          <g class="s-node" data-state="closed" tabindex="0" role="button" data-tip="模拟「交易关闭 / 售后」并联动右侧售后详情">
+            <rect x="552" y="17" width="80" height="38" rx="2" />
+            <text x="592" y="41">交易关闭</text>
+          </g>
+          <g class="s-node" data-state="placed" tabindex="0" role="button" data-tip="切换订单详情至「用户下单」阶段">
+            <rect x="18" y="133" width="88" height="40" rx="2" />
+            <text x="62" y="158">用户下单</text>
+          </g>
+          <g class="s-node" data-state="pending" tabindex="0" role="button" data-tip="切换订单详情至「待付款」阶段">
+            <rect x="218" y="133" width="98" height="40" rx="2" />
+            <text x="267" y="158">待付款</text>
+          </g>
+          <g class="s-node" data-state="toship" tabindex="0" role="button" data-tip="切换订单详情至「待发货/待自提」阶段">
+            <rect x="422" y="133" width="102" height="40" rx="2" />
+            <text x="473" y="158">待发货/待自提</text>
+          </g>
+          <g class="s-node" data-state="torecv" tabindex="0" role="button" data-tip="切换订单详情至「待收货」阶段">
+            <rect x="636" y="133" width="98" height="40" rx="2" />
+            <text x="685" y="158">待收货</text>
+          </g>
+          <g class="s-node" data-state="done" tabindex="0" role="button" data-tip="切换订单详情至「交易完成」阶段">
+            <rect x="846" y="133" width="98" height="40" rx="2" />
+            <text x="895" y="158">交易完成</text>
+          </g>
+        </svg>
+      </div>
+
+      <p class="band-copy anim-flow">
+        订单状态全流程可视化，从“待付款”到“已签收”的每一个节点更新，均通过实时通知与信息同步，让用户清晰掌握订单进度，消除信息不对称带来的焦虑感。例如在“运输中”状态中细化物流轨迹节点（揽收、转运、派件），通过时效预估提升用户掌控感，体现“用户知情权至上”的服务理念。
+      </p>
+    </section>
+
+    <!-- Subtle shared toast notification -->
+    <div class="page-toast" id="pageToast" aria-live="polite"></div>
+  </main>
+
+  <!-- Crisp Full-Size Screen Inspection Modal -->
+  <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="详情页放大预览" hidden>
+    <div class="zm-bg" id="zmBg"></div>
+    <div class="zm-shell">
+      <div class="zm-bar">
+        <div class="zm-tabs" role="tablist">
+          <button type="button" class="zm-tab" data-zm="order">订单详情</button>
+          <button type="button" class="zm-tab" data-zm="return">售后 · 退货中</button>
+          <button type="button" class="zm-tab" data-zm="audit">售后 · 待处理审核</button>
+        </div>
+        <button type="button" class="zm-close" id="zmClose" data-tip="关闭放大预览 (Esc)" aria-label="关闭预览">×</button>
+      </div>
+      <div class="zm-viewport" id="zmViewport"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

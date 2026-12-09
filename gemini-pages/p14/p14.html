@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>掌上丰收小程序 · PART.1</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Single deduplicated image pool for reusable 3D phones & live modal -->
+  <div id="assetPool" style="display:none;" aria-hidden="true">
+    <img data-key="tractor" src="assets/aerial_tractor.jpg" alt="" />
+    <img data-key="wheat" src="assets/wheat_login.jpg" alt="" />
+    <img data-key="exp1" src="assets/exp_1.jpg" alt="" />
+    <img data-key="exp2" src="assets/exp_2.jpg" alt="" />
+    <img data-key="exp3" src="assets/exp_3.jpg" alt="" />
+    <img data-key="news1" src="assets/news_1.jpg" alt="" />
+    <img data-key="news2" src="assets/news_2.jpg" alt="" />
+    <img data-key="news3" src="assets/news_3.jpg" alt="" />
+  </div>
+
+  <!-- Whisper-quiet top-right utility buttons (max 2) -->
+  <div class="tools-bar" aria-label="页面工具">
+    <button
+      type="button"
+      id="replayBtn"
+      class="tool-btn"
+      data-tip="重播入场动画 (R)"
+      aria-label="重播入场动画"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.5 11.5 A7.5 7.5 0 1 1 6.7 16.9" />
+        <path d="M4.5 7.2 V11.6 H8.9" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="themeBtn"
+      class="tool-btn"
+      data-tip="切换深浅画布 (T)"
+      aria-label="切换深浅画布"
+      aria-pressed="false"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" />
+        <path d="M12 4.5 A7.5 7.5 0 0 1 12 19.5 Z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <main class="stage">
+    <!-- Editorial running metadata -->
+    <div class="meta-top-left" aria-hidden="true">
+      <span class="meta-dot-solid"></span>
+      <span class="meta-dot-ring"></span>
+      <span>LUCKY 2025</span>
+      <span style="font-size:0.85em;letter-spacing:0;">↘</span>
+    </div>
+    <div class="meta-top-right" aria-hidden="true">PART.1</div>
+    <div class="meta-bottom-left" aria-hidden="true">MINI PROGRAMS</div>
+
+    <!-- Bottom-right emerald smart-agriculture backdrop with hexagonal IoT HUD -->
+    <div class="hero-green-block" aria-hidden="true">
+      <img src="assets/smart_backdrop.jpg" alt="" />
+      <svg class="hud-hex-svg" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMid slice">
+        <g stroke="rgba(225,255,240,0.34)" stroke-width="1.4" fill="rgba(225,255,240,0.06)">
+          <!-- Upper-right temperature hex -->
+          <polygon points="576,78 616,101 616,147 576,170 536,147 536,101" />
+          <polygon points="576,85 610,104 610,144 576,163 542,144 542,104" fill="none" stroke-opacity="0.45" />
+          <!-- Lower-right NPK hex -->
+          <polygon points="582,226 622,249 622,295 582,318 542,295 542,249" />
+          <polygon points="582,233 616,252 616,292 582,311 548,292 548,252" fill="none" stroke-opacity="0.45" />
+        </g>
+        <g fill="rgba(236,255,246,0.52)" font-family="ui-sans-serif, system-ui, sans-serif">
+          <path d="M558 112 V127 A4.6 4.6 0 1 0 562 127 V112 A2 2 0 0 0 558 112 Z" fill="none" stroke="rgba(236,255,246,0.52)" stroke-width="1.5" />
+          <text x="583" y="123" text-anchor="middle" font-size="12" font-weight="600">36.2</text>
+          <text x="583" y="137" text-anchor="middle" font-size="9.5">℃</text>
+          <text x="582" y="281" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1.8">NPK</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ================= Left Column · Title & Medallions ================= -->
+    <section class="col-left" aria-labelledby="heroTitle">
+      <div class="left-inner" data-anim>
+        <header class="hero-heading">
+          <h1 id="heroTitle" class="hero-title">掌上丰收小程序</h1>
+          <!-- Pure-SVG golden wheat harvest emblem -->
+          <svg class="wheat-emblem" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="wh-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd447" />
+                <stop offset="100%" stop-color="#e59217" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-24 24 24)">
+              <path d="M24 41 V11" stroke="#b57a1c" stroke-width="2.2" stroke-linecap="round" />
+              <ellipse cx="20.5" cy="14" rx="3" ry="5" transform="rotate(-26 20.5 14)" fill="url(#wh-gold)" />
+              <ellipse cx="27.5" cy="14" rx="3" ry="5" transform="rotate(26 27.5 14)" fill="url(#wh-gold)" />
+              <ellipse cx="19.8" cy="21" rx="3.1" ry="5.2" transform="rotate(-28 19.8 21)" fill="url(#wh-gold)" />
+              <ellipse cx="28.2" cy="21" rx="3.1" ry="5.2" transform="rotate(28 28.2 21)" fill="url(#wh-gold)" />
+              <ellipse cx="20.2" cy="28" rx="3" ry="4.8" transform="rotate(-26 20.2 28)" fill="url(#wh-gold)" />
+              <ellipse cx="27.8" cy="28" rx="3" ry="4.8" transform="rotate(26 27.8 28)" fill="url(#wh-gold)" />
+              <ellipse cx="24" cy="9" rx="2.6" ry="4.5" fill="#ffe066" />
+            </g>
+            <g transform="rotate(24 24 24)">
+              <path d="M24 41 V11" stroke="#9e6714" stroke-width="2.2" stroke-linecap="round" />
+              <ellipse cx="20.5" cy="14" rx="3" ry="5" transform="rotate(-26 20.5 14)" fill="url(#wh-gold)" />
+              <ellipse cx="27.5" cy="14" rx="3" ry="5" transform="rotate(26 27.5 14)" fill="url(#wh-gold)" />
+              <ellipse cx="19.8" cy="21" rx="3.1" ry="5.2" transform="rotate(-28 19.8 21)" fill="url(#wh-gold)" />
+              <ellipse cx="28.2" cy="21" rx="3.1" ry="5.2" transform="rotate(28 28.2 21)" fill="url(#wh-gold)" />
+              <ellipse cx="20.2" cy="28" rx="3" ry="4.8" transform="rotate(-26 20.2 28)" fill="url(#wh-gold)" />
+              <ellipse cx="27.8" cy="28" rx="3" ry="4.8" transform="rotate(26 27.8 28)" fill="url(#wh-gold)" />
+              <ellipse cx="24" cy="9" rx="2.6" ry="4.5" fill="#ffe066" />
+            </g>
+            <path d="M17 31 Q24 34 31 31" stroke="#c96b2c" stroke-width="3.4" stroke-linecap="round" fill="none" />
+          </svg>
+        </header>
+
+        <p class="hero-desc">
+          掌上丰收小程序项目覆盖2万亩土地，跨越杨柳镇、中册镇和柘沟镇，通过整合农技指导、市场动态、政策解读及金融保险等资源，助力用户提升生产效率、优化经营决策，实现增收创富。项目致力于以数字技术推动传统农业转型升级，让每位农业从业者都能享受科技红利，实现“指尖耕耘，丰收无忧”。
+        </p>
+
+        <!-- 4 Transparent-matted HD 3D isometric miniature farm medallions -->
+        <div class="iso-row" aria-label="核心农业场景">
+          <button type="button" class="iso-badge" style="--disc:radial-gradient(circle,#fff9e6,#f7ebd0);" data-tip="丰收粮仓 · 麦田种植" data-toast="覆盖杨柳镇、中册镇、柘沟镇 2 万亩高标准农田">
+            <img src="assets/iso_wheat.webp" alt="金色麦田与粮仓微缩模型" />
+          </button>
+          <button type="button" class="iso-badge" style="--disc:radial-gradient(circle,#eefae8,#d9f0cf);" data-tip="农机作业 · 玉米示范田" data-toast="机械化耕种管收全流程调度">
+            <img src="assets/iso_corn.webp" alt="玉米田与农机微缩模型" />
+          </button>
+          <button type="button" class="iso-badge" style="--disc:radial-gradient(circle,#e7f9f5,#cfefe7);" data-tip="智慧温室 · 绿色生态" data-toast="物联网墒情气象实时感知">
+            <img src="assets/iso_smart.webp" alt="智慧温室与生态水塘微缩模型" />
+          </button>
+          <button type="button" class="iso-badge" style="--disc:radial-gradient(circle,#fff3e6,#f5e2cd);" data-tip="高效农园 · 增收创富" data-toast="农技指导与产销对接增收">
+            <img src="assets/iso_garden.webp" alt="高效蔬菜农园微缩模型" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Right Column · 3D Phones & Feature Pills ================= -->
+    <section class="col-right" aria-label="掌上丰收双机界面展示">
+      <!-- 4 Floating Feature Pills -->
+      <button type="button" class="float-pill pill-qa" data-anim data-tip="点击体验在线专家答疑" data-toast="专家问答 · 回复率达 99%">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" fill="#ffd24c" />
+          <circle cx="9" cy="10.2" r="1.2" fill="#4a3410" />
+          <circle cx="15" cy="10.2" r="1.2" fill="#4a3410" />
+          <path d="M9.5 14.8 Q12 13.6 14.5 15" stroke="#4a3410" stroke-width="1.5" stroke-linecap="round" fill="none" />
+          <path d="M7.5 17.5 L10 15.5" stroke="#e59a1a" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>搭配专家在线答疑，解决生产难题</span>
+      </button>
+
+      <button type="button" class="float-pill pill-weather" data-anim data-tip="点击查看气象预警说明" data-toast="气象监测 · 提前推送霜冻大风预警">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="14.5" cy="9.5" r="4" fill="#ffb82e" />
+          <path d="M7 18 H16.5 A3.5 3.5 0 0 0 16.8 11.1 A4.8 4.8 0 0 0 7.4 10.6 A3.7 3.7 0 0 0 7 18 Z" fill="#d8e3ec" stroke="#b3c4d1" stroke-width="0.6" />
+        </svg>
+        <span>气象灾害预警</span>
+      </button>
+
+      <button type="button" class="float-pill pill-machinery" data-anim data-tip="点击查看农机智能化" data-toast="机械智能化 · 精准高效作业">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" fill="#eef4f8" />
+          <path d="M7 15.5 L10.5 9.5 H14.5 L17 14" stroke="#6d8294" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <circle cx="10.5" cy="9.5" r="1.8" fill="#ff9d2e" />
+          <circle cx="16.8" cy="14.8" r="1.8" fill="#23bd8f" />
+        </svg>
+        <span>机械智能化</span>
+      </button>
+
+      <button type="button" class="float-pill pill-pest" data-anim data-tip="点击查看病虫害识别图谱" data-toast="病虫害图谱 · 拍照辅助识别防治">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="7" cy="12" r="3" fill="#46b948" />
+          <circle cx="11.5" cy="13.2" r="2.8" fill="#63cf4a" />
+          <circle cx="15.8" cy="12.2" r="2.6" fill="#46b948" />
+          <circle cx="19" cy="11.5" r="2" fill="#82dc52" />
+          <circle cx="6.2" cy="11.2" r="0.6" fill="#1a2e16" />
+          <path d="M5.5 9.2 L4.4 7.6 M7.2 9 L6.9 7.2" stroke="#2d6e2c" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+        <span>病虫害图谱</span>
+      </button>
+
+      <!-- Left Counter-Angled 3D Titanium Phone (Login) -->
+      <div
+        id="openLoginPhone"
+        class="phone-3d-wrap phone-3d-wrap--login"
+        role="button"
+        tabindex="0"
+        data-anim
+        data-tip="点击放大体验登录界面"
+        aria-label="点击打开掌上丰收登录页实时预览"
+      >
+        <div class="titanium-phone titanium-phone--login">
+          <div class="phone-bezel">
+            <div id="stageLoginScreen" class="phone-screen"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Taller Counter-Angled 3D Titanium Phone (Home) -->
+      <div
+        id="openHomePhone"
+        class="phone-3d-wrap phone-3d-wrap--home"
+        role="button"
+        tabindex="0"
+        data-anim
+        data-tip="点击放大体验首页交互"
+        aria-label="点击打开掌上丰收首页实时预览"
+      >
+        <div class="titanium-phone titanium-phone--home">
+          <div class="phone-bezel">
+            <div id="stageHomeScreen" class="phone-screen"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Interactive Full-Scale Preview Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-label="掌上丰收小程序实时交互预览">
+      <button type="button" id="modalClose" class="modal-close" aria-label="关闭预览">×</button>
+      <div class="modal-switch" role="tablist">
+        <button type="button" class="modal-tab" role="tab" data-mode="login" aria-selected="false">登录页</button>
+        <button type="button" class="modal-tab is-active" role="tab" data-mode="home" aria-selected="true">小程序首页</button>
+      </div>
+      <div class="modal-phone">
+        <div class="phone-bezel">
+          <div id="modalScreen" class="phone-screen"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

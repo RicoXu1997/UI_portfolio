@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜索布局 | 高标准农田数字化管理平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable SVG arrow marker for gaze-path diagrams -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="gazeArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M1 1.3 L6.8 4 L1 6.7 Z" fill="#18b985" />
+      </marker>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- ==================== TOP LIGHT SECTION (67.5%) ==================== -->
+    <section class="top-section" aria-label="搜索表单布局与视觉动线分析">
+      <header class="page-header anim-item">
+        <h1 class="page-title">搜索布局</h1>
+        <svg class="title-diamonds" viewBox="0 0 38 26" aria-hidden="true">
+          <polygon class="d-back" points="25,3 35,13 25,23 15,13" fill="#c4bafa" />
+          <polygon class="d-front" points="14,3 24,13 14,23 4,13" fill="#7855fa" />
+        </svg>
+      </header>
+
+      <div class="top-grid">
+        <!-- Left Design Rationale Narrative -->
+        <div class="copy-col">
+          <p class="copy-p anim-item">
+            最好的布局应当是视觉动线距离最短的布局，视觉动线的距离长短意味着阅读速度的快慢。方案3(字段居中，并右对齐)无疑是阅读路径最短的。
+          </p>
+          <p class="copy-p anim-item">
+            这是在理论上，而在事实上，在我采用上下布局后，我的产品经理告诉我，我们客户觉得这种布局太浪费空间，他们希望在一屏内尽可能多的展示所有内容。在很多表单信息需要输入的时候，输完一部分，去滚动页面再输入另一部分的体验的确不是很好。表单内容很多也不适宜进行一列的布局，采用多列布局，哪怕是方式3的布局，也需要视线进行“之”字阅读，无疑增加了动线距离。于是最终采用了方案2。
+          </p>
+        </div>
+
+        <!-- Right 3 Interactive Gaze-Path Scheme Diagrams (01 / 02 / 03) -->
+        <div class="schemes-grid" role="radiogroup" aria-label="三种表单布局方案对比">
+          <!-- Scheme 01: Left-aligned inline (exact y=0..212 height) -->
+          <div class="scheme-card anim-scheme" data-scheme="01" role="radio" tabindex="0" aria-checked="false" data-tip="点击在下方体验「方案01：标签左对齐」效果">
+            <div class="sc-head">01</div>
+            <div class="sc-body">
+              <svg class="sc-svg" viewBox="0 0 210 212" aria-hidden="true">
+                <rect class="lbl-bar" x="0" y="0" width="76" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="0" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="48" width="60" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="48" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="96" width="76" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="96" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="144" width="60" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="144" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="192" width="76" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="192" width="125" height="20" rx="1.5" />
+
+                <polyline class="gaze-line" points="38,10 180,10 30,58 178,58" marker-end="url(#gazeArrow)" />
+                <circle class="gaze-dot" cx="38" cy="10" r="2.6" />
+                <circle class="gaze-dot" cx="30" cy="58" r="2.2" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Scheme 02: Right-aligned inline (Final Adopted Plan · exact y=0..212 height) -->
+          <div class="scheme-card is-active anim-scheme" data-scheme="02" role="radio" tabindex="0" aria-checked="true" data-tip="最终采用方案：标签右对齐，缩短扫视距离">
+            <div class="sc-head">02</div>
+            <div class="sc-body">
+              <svg class="sc-svg" viewBox="0 0 210 212" aria-hidden="true">
+                <rect class="lbl-bar" x="0" y="0" width="76" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="0" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="16" y="48" width="60" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="48" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="96" width="76" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="96" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="16" y="144" width="60" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="144" width="125" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="192" width="76" height="20" rx="1.5" />
+                <rect class="in-bar"  x="84" y="192" width="125" height="20" rx="1.5" />
+
+                <polyline class="gaze-line" points="48,10 180,10 48,58 178,58" marker-end="url(#gazeArrow)" />
+                <circle class="gaze-dot" cx="48" cy="10" r="2.6" />
+                <circle class="gaze-dot" cx="48" cy="58" r="2.2" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Scheme 03: Top-aligned stacked vertical (exact y=0..212 height) -->
+          <div class="scheme-card anim-scheme" data-scheme="03" role="radio" tabindex="0" aria-checked="false" data-tip="点击在下方体验「方案03：上下堆叠」效果">
+            <div class="sc-head">03</div>
+            <div class="sc-body">
+              <svg class="sc-svg" viewBox="0 0 210 212" aria-hidden="true">
+                <rect class="lbl-bar" x="0" y="0" width="60" height="20" rx="1.5" />
+                <rect class="in-bar"  x="0" y="26" width="209" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="83" width="60" height="20" rx="1.5" />
+                <rect class="in-bar"  x="0" y="109" width="209" height="20" rx="1.5" />
+
+                <rect class="lbl-bar" x="0" y="166" width="60" height="20" rx="1.5" />
+                <rect class="in-bar"  x="0" y="192" width="209" height="20" rx="1.5" />
+
+                <line class="gaze-line" x1="30" y1="10" x2="30" y2="156" marker-end="url(#gazeArrow)" />
+                <circle class="gaze-dot" cx="30" cy="10" r="2.6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM DARK SECTION (32.5%) ==================== -->
+    <section class="bottom-section" id="bottomSection" aria-label="交互式筛选栏组件演示与优化标注">
+      <!-- Dynamic Orthogonal Dashed Mint Leader Lines SVG -->
+      <svg class="leader-svg" id="leaderSvg" aria-hidden="true"></svg>
+
+      <div class="bottom-grid">
+        <!-- Live Interactive Search Filter Component Card -->
+        <div class="filter-stage anim-card">
+          <form class="filter-card scheme-02" id="filterCard" novalidate>
+            <div class="fc-fields" id="fcFields">
+              <!-- Row 1 (always visible) -->
+              <label class="fc-item">
+                <span class="fc-lbl">设备名称</span>
+                <input type="text" id="inDevName" class="fc-in" placeholder="请输入设备名称" autocomplete="off" />
+              </label>
+
+              <label class="fc-item">
+                <span class="fc-lbl">设备编码</span>
+                <input type="text" id="inDevCode" class="fc-in" placeholder="请输入设备编码" autocomplete="off" />
+              </label>
+
+              <label class="fc-item">
+                <span class="fc-lbl">设备类型</span>
+                <select id="selDevType" class="fc-in fc-sel" aria-label="设备类型">
+                  <option value="">请选择设备类型</option>
+                  <option value="气象监测站">气象监测站</option>
+                  <option value="土壤墒情仪">土壤墒情仪</option>
+                  <option value="智能灌溉阀">智能灌溉阀</option>
+                  <option value="虫情测报灯">虫情测报灯</option>
+                </select>
+              </label>
+
+              <!-- Row 2 (smoothly folded/expanded by 收起 ∧) -->
+              <label class="fc-item fc-row2">
+                <span class="fc-lbl">告警状态</span>
+                <select id="selAlert" class="fc-in fc-sel" aria-label="告警状态">
+                  <option value="">请选择告警状态</option>
+                  <option value="正常">正常</option>
+                  <option value="预警">预警</option>
+                  <option value="故障告警">故障告警</option>
+                </select>
+              </label>
+
+              <label class="fc-item fc-row2">
+                <span class="fc-lbl">在线状态</span>
+                <select id="selOnline" class="fc-in fc-sel" aria-label="在线状态">
+                  <option value="">请选择在线状态</option>
+                  <option value="在线">在线</option>
+                  <option value="离线">离线</option>
+                </select>
+              </label>
+
+              <div class="fc-item fc-row2 fc-date-item" id="dateFieldWrap">
+                <span class="fc-lbl">安装时间</span>
+                <div class="fc-date-box" id="dateTrigger" role="button" tabindex="0" data-tip="点击打开便捷日期区间选择控件" aria-expanded="false">
+                  <span class="fd-txt" id="dateStartTxt">开始时间</span>
+                  <span class="fd-tilde">~</span>
+                  <span class="fd-txt" id="dateEndTxt">结束时间</span>
+                  <svg class="fd-cal-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="12" height="11" rx="1.6" />
+                    <line x1="2" y1="6.4" x2="14" y2="6.4" />
+                    <line x1="5.3" y1="1.6" x2="5.3" y2="3.8" />
+                    <line x1="10.7" y1="1.6" x2="10.7" y2="3.8" />
+                  </svg>
+                </div>
+
+                <!-- Crisp Interactive Date-Range Popover (positioned above so never clipped at bottom!) -->
+                <div class="date-popover" id="datePopover" role="dialog" aria-label="安装时间快捷选择" hidden>
+                  <div class="dp-head">
+                    <span>选择安装时间区间</span>
+                    <button type="button" class="dp-clear" id="btnDateClear">清空</button>
+                  </div>
+                  <div class="dp-presets">
+                    <button type="button" class="dp-chip" data-range="2024-07-04,2024-07-11">近 7 天</button>
+                    <button type="button" class="dp-chip" data-range="2024-06-11,2024-07-11">近 30 天</button>
+                    <button type="button" class="dp-chip" data-range="2024-04-01,2024-06-30">本季度</button>
+                    <button type="button" class="dp-chip" data-range="2024-01-01,2024-07-11">今年以来</button>
+                  </div>
+                  <div class="dp-custom">
+                    <input type="date" id="dpStart" value="2024-07-04" aria-label="开始日期" />
+                    <span>~</span>
+                    <input type="date" id="dpEnd" value="2024-07-11" aria-label="结束日期" />
+                    <button type="button" class="dp-ok" id="btnDateApply">确定</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Action Cluster -->
+            <div class="fc-actions">
+              <button type="button" class="fc-fold" id="btnFold" data-tip="点击体验收纳/展开后3项筛选项">
+                <span id="foldLbl">收起</span>
+                <svg class="fold-chev" id="foldChev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1.5 4.8 L5 1.3 L8.5 4.8" />
+                </svg>
+              </button>
+              <button type="button" class="fc-btn fc-reset" id="btnReset" data-tip="清空已填筛选条件">重置</button>
+              <button type="submit" class="fc-btn fc-query" data-tip="执行演示查询">查询</button>
+            </div>
+          </form>
+
+          <!-- Subtle live status feedback bar (only visible on query/reset) -->
+          <div class="query-toast" id="queryToast" aria-live="polite"></div>
+        </div>
+
+        <!-- Right 2 Annotated Callouts -->
+        <div class="notes-col anim-card">
+          <button type="button" class="callout-btn" id="calloutFold" data-callout="fold" data-tip="点击演示「收起 / 展开」筛选框" aria-pressed="false">
+            <span class="cb-dot" id="dotFold" aria-hidden="true"></span>
+            <span>筛选框收起：默认展示置前3个搜索框，其他搜索收纳，保证一屏可以承载更多重要信息，提高视觉浏览密度，提高屏效。</span>
+          </button>
+
+          <button type="button" class="callout-btn" id="calloutDate" data-callout="date" data-tip="点击演示「安装时间」便捷选择控件" aria-pressed="false">
+            <span class="cb-dot" id="dotDate" aria-hidden="true"></span>
+            <span>日期时间搜索优化：原日期搜索需手动填写时间日期，操作成本高，优化加入日期时间便捷选择控件减少操作成本，为用户提供选项提高容错率。</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

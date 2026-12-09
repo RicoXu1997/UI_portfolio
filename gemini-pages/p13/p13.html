@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>视觉引导 · 产犊管理</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="canvas" id="canvas">
+  <div class="left">
+    <h1 class="title">视觉引导
+      <span class="diamonds" aria-hidden="true"><i class="d1"></i><i class="d2"></i></span>
+    </h1>
+
+    <article class="blk" data-key="top">
+      <h2>顶部视觉弱化</h2>
+      <p>产犊器信息只是作为展示，用户无需将视觉聚焦在此，弱化处理有利于页面的视觉降噪。</p>
+    </article>
+    <article class="blk" data-key="card">
+      <h2>数据可视化，视觉吸引，交互动效</h2>
+      <p>丰富卡片，视觉升级，吸引用户点击，将百分比可视化展示，让用户更直观感知。</p>
+    </article>
+    <article class="blk" data-key="tabs">
+      <h2>标签卡片分类展示，减少页面跳转</h2>
+      <p>将之前分散的信息整合在各自标签页中展示，让数据结构更加清晰，同时减少了页面的来回跳转，减少了用户的操作路径。</p>
+    </article>
+    <article class="blk" data-key="record">
+      <h2>更直观的测量数据展示，引导用户记录</h2>
+      <p>最近一次的空气温度测量值直接展示在该标签下，用户获取信息更方便了，记录数据按钮放在此处用户操作路径更连贯。</p>
+    </article>
+    <article class="blk" data-key="chart">
+      <h2>趋势图了解数据波动，手指交互查看具体数值</h2>
+      <p>以趋势图展示可以让用户更快了解数据的浮动情况，增加手指交互效果，让用户能准确看到每日数据。</p>
+    </article>
+  </div>
+
+  <svg class="links" viewBox="0 0 1600 900" fill="none" aria-hidden="true">
+    <path d="M420 178 H548 V226 H648" />
+    <path d="M420 286 H576 V330 H648" />
+    <path d="M420 410 H606 V446 H648" />
+    <path d="M420 556 H576 V586 H648" />
+    <path d="M420 676 H548 V700 H648" />
+    <circle cx="654" cy="226" r="4" />
+    <circle cx="654" cy="330" r="4" />
+    <circle cx="654" cy="446" r="4" />
+    <circle cx="654" cy="586" r="4" />
+    <circle cx="654" cy="700" r="4" />
+  </svg>
+
+  <!-- phone 1 -->
+  <article class="phone phone-1" data-key="top">
+    <div class="frame">
+      <div class="screen">
+        <div class="sbar"><span>9:27</span><span class="sicons"><i class="sig"></i><i class="wifi"></i><i class="batt"></i></span></div>
+        <div class="nav">
+          <svg class="chev" viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" /></svg>
+          <span class="nav-title">产犊管理</span>
+          <span class="nav-r"><i>•••</i><i class="ring"></i></span>
+        </div>
+        <div class="meta"><span class="name">产犊器8</span><span class="chip">本地黄牛</span><svg class="swap" viewBox="0 0 24 24"><path d="M7 8h9l-3-3M17 14H8l3 3"/></svg></div>
+
+        <div class="cards">
+          <div class="card blue">
+            <div class="c-top">牛只总数</div>
+            <div class="c-num">57<span>只</span></div>
+            <svg class="cow" viewBox="0 0 60 40"><path d="M12 20c0-5 4-8 9-8h14c5 0 9 3 9 8v8H12z" fill="rgba(255,255,255,.9)"/><circle cx="17" cy="17" r="4" fill="rgba(255,255,255,.9)"/><path d="M20 10l-4-5M38 10l4-5" stroke="rgba(255,255,255,.8)" stroke-width="2"/><circle cx="24" cy="20" r="1.6" fill="#4d7fe0"/><circle cx="38" cy="20" r="1.6" fill="#4d7fe0"/></svg>
+          </div>
+          <div class="card teal">
+            <div class="c-top">养殖环境状态</div>
+            <div class="c-num">89<span>%</span></div>
+            <div class="c-sub">全方位评估环境</div>
+            <svg class="leaf" viewBox="0 0 40 40"><path d="M6 26c8-12 18-14 28-16-2 12-10 20-22 20-2 0-4-1-6-4z" fill="rgba(255,255,255,.85)"/></svg>
+          </div>
+        </div>
+
+        <div class="chips">
+          <div class="chip-i"><span class="ico t"><svg viewBox="0 0 24 24"><path d="M12 4v9a4 4 0 1 0 4 4"/></svg></span><b>空气温度</b><i>栏内温度适宜</i></div>
+          <div class="chip-i"><span class="ico h"><svg viewBox="0 0 24 24"><path d="M12 4s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/></svg></span><b>空气湿度</b><i>保持环境干燥</i></div>
+          <div class="chip-i"><span class="ico l"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><b>光照强度</b><i>合理阳光照射</i></div>
+          <div class="chip-i"><span class="ico a"><svg viewBox="0 0 24 24"><path d="M4 15h16M6 11h12M9 7h6"/></svg></span><b>氨气</b><i>守护空气清新</i></div>
+        </div>
+
+        <div class="metric">
+          <div class="m-l"><span>最新采集(℃)</span><b>23.5</b></div>
+          <div class="m-r"><button type="button">记录数据</button><i>2024-09-15 21:25:46</i></div>
+        </div>
+
+        <div class="chart">
+          <div class="ch-head"><b>温度趋势</b><span>单位：℃</span></div>
+          <svg viewBox="0 0 320 96" preserveAspectRatio="none">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a623" stop-opacity=".28"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><path d="M0 20H320M0 50H320M0 80H320"/></g>
+            <path class="area" d="M0 70 C30 62 50 68 78 58 C106 48 128 60 156 46 C184 32 206 50 234 40 C262 30 292 38 320 26 L320 96 L0 96 Z" fill="url(#g1)"/>
+            <path class="line o" d="M0 70 C30 62 50 68 78 58 C106 48 128 60 156 46 C184 32 206 50 234 40 C262 30 292 38 320 26"/>
+            <line class="cursor" x1="156" y1="8" x2="156" y2="96"/>
+            <g class="bubble"><rect x="126" y="6" width="58" height="26" rx="6"/><text x="155" y="17">9-13</text><text x="155" y="27" class="v">19.5℃</text></g>
+            <g class="axis"><text x="2" y="94">9-11</text><text x="72" y="94">9-12</text><text x="142" y="94">9-13</text><text x="212" y="94">9-14</text><text x="282" y="94">9-15</text></g>
+          </svg>
+        </div>
+
+        <div class="table">
+          <div class="t-head"><span>温度记录</span><span>空气温度(℃)</span></div>
+          <div class="t-row"><span>9-15</span><span>15.6</span></div>
+          <div class="t-row"><span>9-14</span><span>15.6</span></div>
+          <div class="t-row"><span>9-13</span><span>15.4</span></div>
+          <div class="t-row"><span>9-12</span><span>15.9</span></div>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- phone 2 -->
+  <article class="phone phone-2" data-key="tabs">
+    <div class="frame">
+      <div class="screen">
+        <div class="sbar"><span>9:27</span><span class="sicons"><i class="sig"></i><i class="wifi"></i><i class="batt"></i></span></div>
+        <div class="nav">
+          <svg class="chev" viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" /></svg>
+          <span class="nav-title">产犊管理</span>
+          <span class="nav-r"><i>•••</i><i class="ring"></i></span>
+        </div>
+        <div class="meta"><span class="name">产犊器8</span><span class="chip">本地黄牛</span><svg class="swap" viewBox="0 0 24 24"><path d="M7 8h9l-3-3M17 14H8l3 3"/></svg></div>
+
+        <div class="cards">
+          <div class="card blue">
+            <div class="c-top">牛只总数</div>
+            <div class="c-num">57<span>只</span></div>
+            <svg class="cow" viewBox="0 0 60 40"><path d="M12 20c0-5 4-8 9-8h14c5 0 9 3 9 8v8H12z" fill="rgba(255,255,255,.9)"/><circle cx="17" cy="17" r="4" fill="rgba(255,255,255,.9)"/><path d="M20 10l-4-5M38 10l4-5" stroke="rgba(255,255,255,.8)" stroke-width="2"/><circle cx="24" cy="20" r="1.6" fill="#4d7fe0"/><circle cx="38" cy="20" r="1.6" fill="#4d7fe0"/></svg>
+          </div>
+          <div class="card teal">
+            <div class="c-top">养殖环境状态</div>
+            <div class="c-num">89<span>%</span></div>
+            <div class="c-sub">全方位评估环境</div>
+            <svg class="leaf" viewBox="0 0 40 40"><path d="M6 26c8-12 18-14 28-16-2 12-10 20-22 20-2 0-4-1-6-4z" fill="rgba(255,255,255,.85)"/></svg>
+          </div>
+        </div>
+
+        <div class="chips">
+          <div class="chip-i"><span class="ico t"><svg viewBox="0 0 24 24"><path d="M12 4v9a4 4 0 1 0 4 4"/></svg></span><b>空气温度</b><i>栏内温度适宜</i></div>
+          <div class="chip-i"><span class="ico h"><svg viewBox="0 0 24 24"><path d="M12 4s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/></svg></span><b>空气湿度</b><i>保持环境干燥</i></div>
+          <div class="chip-i"><span class="ico l"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><b>光照强度</b><i>合理阳光照射</i></div>
+          <div class="chip-i"><span class="ico a"><svg viewBox="0 0 24 24"><path d="M4 15h16M6 11h12M9 7h6"/></svg></span><b>氨气</b><i>守护空气清新</i></div>
+        </div>
+
+        <div class="metric">
+          <div class="m-l"><span>最新采集(%)</span><b>49.3</b></div>
+          <div class="m-r"><button type="button">记录数据</button><i>2024-09-15 21:25:46</i></div>
+        </div>
+
+        <div class="chart">
+          <div class="ch-head"><b>湿度趋势</b><span>单位：%</span></div>
+          <svg viewBox="0 0 320 96" preserveAspectRatio="none">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a9df0" stop-opacity=".28"/><stop offset="1" stop-color="#4a9df0" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><path d="M0 20H320M0 50H320M0 80H320"/></g>
+            <path class="area" d="M0 58 C30 50 52 60 78 54 C106 46 128 56 156 50 C184 44 206 58 234 46 C262 34 292 44 320 38 L320 96 L0 96 Z" fill="url(#g2)"/>
+            <path class="line b" d="M0 58 C30 50 52 60 78 54 C106 46 128 56 156 50 C184 44 206 58 234 46 C262 34 292 44 320 38"/>
+            <line class="cursor" x1="156" y1="8" x2="156" y2="96"/>
+            <g class="bubble"><rect x="126" y="6" width="58" height="26" rx="6"/><text x="155" y="17">9-13</text><text x="155" y="27" class="v">55.7%</text></g>
+            <g class="axis"><text x="2" y="94">9-11</text><text x="72" y="94">9-12</text><text x="142" y="94">9-13</text><text x="212" y="94">9-14</text><text x="282" y="94">9-15</text></g>
+          </svg>
+        </div>
+
+        <div class="table">
+          <div class="t-head"><span>湿度记录</span><span>空气湿度(%)</span></div>
+          <div class="t-row"><span>9-15</span><span>55.7</span></div>
+          <div class="t-row"><span>9-14</span><span>55.7</span></div>
+          <div class="t-row"><span>9-13</span><span>54.1</span></div>
+          <div class="t-row"><span>9-12</span><span>56.3</span></div>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- phone 3 -->
+  <article class="phone phone-3" data-key="chart">
+    <div class="frame">
+      <div class="screen">
+        <div class="sbar"><span>9:27</span><span class="sicons"><i class="sig"></i><i class="wifi"></i><i class="batt"></i></span></div>
+        <div class="nav">
+          <svg class="chev" viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" /></svg>
+          <span class="nav-title">产犊管理</span>
+          <span class="nav-r"><i>•••</i><i class="ring"></i></span>
+        </div>
+        <div class="meta"><span class="name">产犊器8</span><span class="chip">本地黄牛</span><svg class="swap" viewBox="0 0 24 24"><path d="M7 8h9l-3-3M17 14H8l3 3"/></svg></div>
+
+        <div class="cards">
+          <div class="card blue">
+            <div class="c-top">牛只总数</div>
+            <div class="c-num">57<span>只</span></div>
+            <svg class="cow" viewBox="0 0 60 40"><path d="M12 20c0-5 4-8 9-8h14c5 0 9 3 9 8v8H12z" fill="rgba(255,255,255,.9)"/><circle cx="17" cy="17" r="4" fill="rgba(255,255,255,.9)"/><path d="M20 10l-4-5M38 10l4-5" stroke="rgba(255,255,255,.8)" stroke-width="2"/><circle cx="24" cy="20" r="1.6" fill="#4d7fe0"/><circle cx="38" cy="20" r="1.6" fill="#4d7fe0"/></svg>
+          </div>
+          <div class="card teal">
+            <div class="c-top">养殖环境状态</div>
+            <div class="c-num">89<span>%</span></div>
+            <div class="c-sub">全方位评估环境</div>
+            <svg class="leaf" viewBox="0 0 40 40"><path d="M6 26c8-12 18-14 28-16-2 12-10 20-22 20-2 0-4-1-6-4z" fill="rgba(255,255,255,.85)"/></svg>
+          </div>
+        </div>
+
+        <div class="chips">
+          <div class="chip-i"><span class="ico t"><svg viewBox="0 0 24 24"><path d="M12 4v9a4 4 0 1 0 4 4"/></svg></span><b>空气温度</b><i>栏内温度适宜</i></div>
+          <div class="chip-i"><span class="ico h"><svg viewBox="0 0 24 24"><path d="M12 4s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/></svg></span><b>空气湿度</b><i>保持环境干燥</i></div>
+          <div class="chip-i"><span class="ico l"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><b>光照强度</b><i>合理阳光照射</i></div>
+          <div class="chip-i"><span class="ico a"><svg viewBox="0 0 24 24"><path d="M4 15h16M6 11h12M9 7h6"/></svg></span><b>氨气</b><i>守护空气清新</i></div>
+        </div>
+
+        <div class="metric">
+          <div class="m-l"><span>最新采集(Lux)</span><b>315.2</b></div>
+          <div class="m-r"><button type="button">记录数据</button><i>2024-09-15 21:25:46</i></div>
+        </div>
+
+        <div class="chart">
+          <div class="ch-head"><b>光照趋势</b><span>单位：Lux</span></div>
+          <svg viewBox="0 0 320 96" preserveAspectRatio="none">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c419" stop-opacity=".3"/><stop offset="1" stop-color="#f0c419" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><path d="M0 20H320M0 50H320M0 80H320"/></g>
+            <path class="area" d="M0 68 C30 64 52 60 78 56 C106 52 128 40 156 44 C184 48 206 62 234 58 C262 54 292 40 320 34 L320 96 L0 96 Z" fill="url(#g3)"/>
+            <path class="line y" d="M0 68 C30 64 52 60 78 56 C106 52 128 40 156 44 C184 48 206 62 234 58 C262 54 292 40 320 34"/>
+            <line class="cursor" x1="156" y1="8" x2="156" y2="96"/>
+            <g class="bubble"><rect x="120" y="6" width="72" height="26" rx="6"/><text x="156" y="17">9-13</text><text x="156" y="27" class="v">275.3Lux</text></g>
+            <g class="axis"><text x="2" y="94">9-11</text><text x="72" y="94">9-12</text><text x="142" y="94">9-13</text><text x="212" y="94">9-14</text><text x="282" y="94">9-15</text></g>
+          </svg>
+        </div>
+
+        <div class="table">
+          <div class="t-head"><span>光照记录</span><span>光照强度(Lux)</span></div>
+          <div class="t-row"><span>9-15</span><span>315.2</span></div>
+          <div class="t-row"><span>9-14</span><span>298.6</span></div>
+          <div class="t-row"><span>9-13</span><span>275.3</span></div>
+          <div class="t-row"><span>9-12</span><span>301.4</span></div>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </article>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

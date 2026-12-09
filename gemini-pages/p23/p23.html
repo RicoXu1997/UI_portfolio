@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>布局优化 · 订单列表 | 渔资采购系统商户平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable pure-SVG vector aquaculture pouch thumbnail & mini icons -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pouchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff4cf" />
+        <stop offset="55%" stop-color="#fde39a" />
+        <stop offset="100%" stop-color="#f5b84b" />
+      </linearGradient>
+      <linearGradient id="pouchBand" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#d94e1f" />
+        <stop offset="100%" stop-color="#ef7a28" />
+      </linearGradient>
+      <linearGradient id="pouchGold" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#e99a24" />
+        <stop offset="100%" stop-color="#b85d0f" />
+      </linearGradient>
+      <linearGradient id="loopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#22f0aa" />
+        <stop offset="100%" stop-color="#0ec486" />
+      </linearGradient>
+
+      <symbol id="sku-pouch" viewBox="0 0 48 48">
+        <rect x="0" y="0" width="48" height="48" rx="4" fill="#fff7e2" />
+        <!-- Left orange badge strip -->
+        <rect x="2" y="2" width="16" height="44" rx="2.5" fill="url(#pouchGold)" />
+        <rect x="4" y="6" width="12" height="5" rx="1" fill="#ffe89c" opacity="0.9" />
+        <rect x="4" y="14" width="12" height="2" rx="1" fill="#ffffff" opacity="0.7" />
+        <rect x="4" y="18" width="9" height="2" rx="1" fill="#ffffff" opacity="0.55" />
+        <circle cx="10" cy="31" r="4.5" fill="#fff2c2" opacity="0.9" />
+        <path d="M7.5 31.2 Q10 28.5 12.5 31.2 Q10 33.8 7.5 31.2 Z" fill="#d96b14" />
+        <!-- Right crisp foil pouch graphic -->
+        <rect x="19" y="3" width="26" height="41" rx="2" fill="#ffffff" stroke="#e9c478" stroke-width="0.9" />
+        <rect x="19" y="3" width="26" height="8" rx="1.5" fill="#f7c95c" />
+        <line x1="22" y1="7" x2="36" y2="7" stroke="#9b460a" stroke-width="1.8" stroke-linecap="round" />
+        <!-- Golden vitamin mound & wave -->
+        <path d="M21 31 Q32 23 43 31 L43 36 L21 36 Z" fill="url(#pouchBg)" />
+        <polygon points="33,19 41,32 25,32" fill="#f2b82e" opacity="0.88" />
+        <path d="M23 19 h9 M23 22.5 h6" stroke="#c96b16" stroke-width="1.4" stroke-linecap="round" />
+        <!-- Bottom red-orange label bar -->
+        <rect x="2" y="39" width="44" height="7" rx="1.5" fill="url(#pouchBand)" />
+        <line x1="8" y1="42.5" x2="40" y2="42.5" stroke="#fff4cf" stroke-width="1.5" stroke-linecap="round" opacity="0.88" />
+      </symbol>
+
+      <symbol id="wf-img" viewBox="0 0 36 28">
+        <rect x="0.5" y="0.5" width="35" height="27" rx="2" fill="#eef4fa" stroke="#c9d6e4" />
+        <circle cx="10.5" cy="9" r="3" fill="#4aa0f0" />
+        <path d="M3 25 L13 14 L20 21 L26 16 L33 25 Z" fill="#2388e8" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- ==================== LEFT PANEL (66.60% Light) ==================== -->
+    <section class="left-panel" aria-label="优化后订单列表交互展示">
+      <header class="page-header anim-item">
+        <h1 class="page-title">布局优化</h1>
+        <svg class="title-diamonds" viewBox="0 0 38 26" aria-hidden="true">
+          <polygon class="d-back" points="25,3 35,13 25,23 15,13" fill="#c4bafa" />
+          <polygon class="d-front" points="14,3 24,13 14,23 4,13" fill="#7855fa" />
+        </svg>
+      </header>
+
+      <!-- Full Interactive SaaS Order Admin Frame -->
+      <div class="admin-frame anim-frame" id="adminFrame" aria-label="渔资采购系统商户平台订单列表">
+        <div class="admin-screen" id="adminScreen">
+          <!-- Prismatic icy-blue top bar -->
+          <header class="adm-topbar">
+            <div class="adm-prism" aria-hidden="true"></div>
+            <div class="adm-brand">
+              <span>渔资采购系统商户平台</span>
+              <span class="adm-caret" aria-hidden="true">▾</span>
+            </div>
+            <div class="adm-top-right">
+              <span class="adm-date">2024-04-25 星期四</span>
+              <span class="adm-ic" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1.5a3.5 3.5 0 0 0-3.5 3.5v2.2L2.3 9v.8h9.4V9l-1.2-1.8V5A3.5 3.5 0 0 0 7 1.5zm0 11a1.4 1.4 0 0 0 1.3-1H5.7a1.4 1.4 0 0 0 1.3 1z"/></svg>
+                <i class="red-dot"></i>
+              </span>
+              <span class="adm-ic" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="4.8" r="2.3"/><path d="M2.6 12c.4-2.3 2.1-3.6 4.4-3.6s4 1.3 4.4 3.6H2.6z"/></svg>
+              </span>
+              <span class="adm-ic" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M7 2v4"/><path d="M4.2 3.8a4.5 4.5 0 1 0 5.6 0"/></svg>
+              </span>
+            </div>
+          </header>
+
+          <div class="adm-body" id="admBody">
+            <!-- Collapsible Sidebar Nav -->
+            <aside class="adm-sidebar" id="admSidebar" aria-label="系统导航菜单">
+              <div class="side-scroll">
+                <div class="nav-row"><i class="ni ni-home"></i><span>工作台</span></div>
+                <div class="nav-row is-parent"><i class="ni ni-order"></i><span>订单管理</span><b class="na">▾</b></div>
+                <div class="nav-sub is-active">订单列表</div>
+                <div class="nav-sub">售后订单</div>
+                <div class="nav-row is-parent"><i class="ni ni-box"></i><span>商品管理</span><b class="na">▾</b></div>
+                <div class="nav-sub">商品列表</div>
+                <div class="nav-sub">商品类型</div>
+                <div class="nav-row"><i class="ni ni-star"></i><span>评价管理</span></div>
+                <div class="nav-row"><i class="ni ni-tag"></i><span>促销活动</span></div>
+                <div class="nav-row is-parent"><i class="ni ni-truck"></i><span>配送设置</span><b class="na">▾</b></div>
+                <div class="nav-sub">运费模板</div>
+                <div class="nav-sub">自提设置</div>
+                <div class="nav-sub">退货地址</div>
+                <div class="nav-row"><i class="ni ni-user"></i><span>用户管理</span></div>
+                <div class="nav-row"><i class="ni ni-bell"></i><span>消息通知</span></div>
+              </div>
+              <button type="button" class="side-collapse-btn" id="btnSidebarToggle" data-tip="展开 / 收起左侧菜单" aria-label="切换侧边栏">
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                  <line x1="2" y1="3.5" x2="12" y2="3.5" />
+                  <line x1="5" y1="7" x2="12" y2="7" />
+                  <line x1="2" y1="10.5" x2="12" y2="10.5" />
+                </svg>
+              </button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="adm-main">
+              <!-- Multi-tab bar -->
+              <div class="adm-tabs" role="tablist" aria-label="页面标签栏">
+                <button type="button" class="a-tab is-on" role="tab" aria-selected="true">选中标签 <span>×</span></button>
+                <button type="button" class="a-tab" role="tab" aria-selected="false">标签栏一</button>
+                <button type="button" class="a-tab" role="tab" aria-selected="false">标签栏二</button>
+                <button type="button" class="a-tab" role="tab" aria-selected="false">标签栏三</button>
+                <button type="button" class="a-tab" role="tab" aria-selected="false">标签栏四</button>
+              </div>
+
+              <!-- Live 6-Field Filter Bar -->
+              <form class="filter-bar" id="filterForm" novalidate>
+                <div class="filter-fields">
+                  <label class="f-item">
+                    <span>订单状态</span>
+                    <select id="fStatus" aria-label="订单状态">
+                      <option value="">请选择订单状态</option>
+                      <option value="待支付">待支付</option>
+                      <option value="待发货">待发货</option>
+                      <option value="待收货">待收货</option>
+                      <option value="交易关闭">交易关闭</option>
+                      <option value="已完成">已完成</option>
+                    </select>
+                  </label>
+                  <label class="f-item">
+                    <span>买家昵称</span>
+                    <input type="text" id="fBuyer" placeholder="请输入买家昵称" autocomplete="off" />
+                  </label>
+                  <label class="f-item">
+                    <span>提交时间</span>
+                    <input type="text" id="fTime" placeholder="选择起止时间" autocomplete="off" />
+                  </label>
+
+                  <label class="f-item f-extra">
+                    <span>配送方式</span>
+                    <select id="fShip" aria-label="配送方式">
+                      <option value="">请选择配送方式</option>
+                      <option value="配送邮寄">配送邮寄</option>
+                      <option value="快递发货">快递发货</option>
+                    </select>
+                  </label>
+                  <label class="f-item f-extra">
+                    <span>收货人</span>
+                    <input type="text" id="fReceiver" placeholder="请输入收货人姓名" autocomplete="off" />
+                  </label>
+                  <label class="f-item f-extra">
+                    <span>订单编号</span>
+                    <input type="text" id="fOrderNo" placeholder="请输入订单编号" autocomplete="off" />
+                  </label>
+                </div>
+
+                <div class="filter-actions">
+                  <button type="button" class="f-toggle" id="btnFilterFold" data-tip="展开 / 收起筛选条件">
+                    <span id="foldText">收起</span><i id="foldArrow">∧</i>
+                  </button>
+                  <button type="button" class="f-reset" id="btnFilterReset" data-tip="重置所有筛选与演示状态">重置</button>
+                  <button type="submit" class="f-query" data-tip="按条件筛选订单">查询</button>
+                </div>
+              </form>
+
+              <!-- Unified Single-Header Order List Card -->
+              <div class="orders-card">
+                <div class="ord-thead zone-product" aria-hidden="true">
+                  <span>商品</span>
+                  <span class="t-center">单价/数量</span>
+                  <span class="t-center">实际付款</span>
+                  <span class="t-center">订单状态</span>
+                  <span>配送方式/收货人</span>
+                  <span>操作</span>
+                </div>
+
+                <div class="ord-list" id="ordersList">
+                  <!-- Rendered dynamically via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Order Detail Drawer (slides in cleanly inside dashboard frame) -->
+          <div class="ord-drawer-wrap" id="ordDrawerWrap" hidden>
+            <div class="ord-drawer-bg" id="ordDrawerBg"></div>
+            <div class="ord-drawer" role="dialog" aria-label="订单详情">
+              <div class="od-head">
+                <strong>订单详情</strong>
+                <button type="button" class="od-close" id="odClose" aria-label="关闭详情">×</button>
+              </div>
+              <div class="od-body" id="odBody"></div>
+            </div>
+          </div>
+
+          <!-- Subtle inner toast notification -->
+          <div class="adm-toast" id="admToast" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT DARK PANEL (33.40%) ==================== -->
+    <aside class="right-panel" aria-label="优化前后对比分析">
+      <!-- BEFORE Block -->
+      <div class="before-section anim-right">
+        <div class="sec-kicker kicker-before">BEFORE</div>
+
+        <div class="before-row">
+          <button type="button" class="v-tag tag-coral" id="btnBeforeFocus" data-tip="对照原版层级割裂问题">
+            <span>层</span><span>级</span><span>不</span><span>明</span><span>确</span>
+            <span class="v-gap"></span>
+            <span>认</span><span>知</span><span>障</span><span>碍</span>
+          </button>
+
+          <!-- Pure-Code Crisp Low-Fi BEFORE Mini Order Screen -->
+          <div class="before-shot" id="beforeShot" role="button" tabindex="0" data-tip="原版方案：每单重复表头、配送信息割裂（点击放大对比）" aria-label="优化前订单列表原型">
+            <div class="bs-filters">
+              <div class="bs-frow">
+                <span>订单状态：<em>待发货 ▾</em></span>
+                <span>买家：<em>买家用户名</em></span>
+                <span>提交时间：<em>选择时间</em></span>
+                <i class="bs-btn">重置</i>
+                <i class="bs-btn is-b">查询</i>
+              </div>
+              <div class="bs-frow">
+                <span>配送方式：<em>全部 ▾</em></span>
+                <span>收货人：<em>收货人姓名</em></span>
+                <span>订单编号：<em>订单编号</em></span>
+              </div>
+            </div>
+
+            <!-- Fragmented Order #1 -->
+            <div class="bs-ord">
+              <div class="bs-oh">
+                <span>订单编号：225645654233</span>
+                <span>提交时间：2017-07-19 14:48:38</span>
+                <span>买家：买家用户名</span>
+                <em class="bs-chat">● 联系买家</em>
+              </div>
+              <div class="bs-th">
+                <span>商品</span><span>单价</span><span>数量</span><span>实际付款</span><span>订单状态</span><span>操作</span>
+              </div>
+              <div class="bs-tr">
+                <span class="bs-sku"><svg viewBox="0 0 36 28"><use href="#wf-img"/></svg><em>优质鲜鱼<br/>规格：大</em></span>
+                <span>¥20.00</span><span>1</span><span>¥20.00</span><span>待支付</span>
+                <span class="bs-act">查看订单 关闭订单</span>
+              </div>
+              <div class="bs-of">
+                <span>配送方式：配送邮寄</span>
+                <span>收货信息：张三，15096391526，山东省济南市历城区新希望小区 <em>复制</em></span>
+              </div>
+            </div>
+
+            <!-- Fragmented Order #2 (with repeated table headers!) -->
+            <div class="bs-ord">
+              <div class="bs-oh">
+                <span>订单编号：225645654233</span>
+                <span>提交时间：2017-07-19 14:48:38</span>
+                <span>买家：买家用户名</span>
+                <em class="bs-chat">● 联系买家</em>
+              </div>
+              <div class="bs-th">
+                <span>商品</span><span>单价</span><span>数量</span><span>实际付款</span><span>订单状态</span><span>操作</span>
+              </div>
+              <div class="bs-tr">
+                <span class="bs-sku"><svg viewBox="0 0 36 28"><use href="#wf-img"/></svg><em>优质鲜鱼<br/>规格：大</em></span>
+                <span>¥20.00</span><span>1</span><span>¥20.00</span><span class="bs-mid">待发货</span>
+                <span class="bs-act">查看订单 订单发货</span>
+              </div>
+              <div class="bs-tr">
+                <span class="bs-sku"><svg viewBox="0 0 36 28"><use href="#wf-img"/></svg><em>优质鲜鱼<br/>规格：小</em></span>
+                <span>¥20.00</span><span>1</span><span>¥20.00</span><span></span><span></span>
+              </div>
+              <div class="bs-of">
+                <span>配送方式：到店自提 · 预计自提时间：2017-07-19 14:48</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hand-drawn Neon-Mint Corkscrew Arrow (draws in on load / replay R) -->
+      <div class="arrow-band" aria-hidden="true">
+        <svg class="loop-arrow" viewBox="0 0 92 98" fill="none">
+          <path class="loop-stem" d="M22 24 C18 44, 48 48, 62 30 C74 14, 62 2, 48 16 C30 34, 24 64, 52 66 C68 67, 78 52, 70 46 C62 40, 50 56, 56 88" stroke="url(#loopGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="loop-head" d="M47 79 L56.5 91 L63 77" stroke="#0ec486" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- AFTER Block -->
+      <div class="after-section anim-right">
+        <div class="sec-kicker kicker-after">AFTER</div>
+
+        <button type="button" class="after-block" id="noteProduct" data-focus="product" data-tip="高亮联动左侧「统一列表架构与订单条」" aria-pressed="false">
+          <span class="v-tag tag-mint"><span>产</span><span>品</span><span>侧</span></span>
+          <div class="after-copy">
+            <p>优化页面布局，减弱各订单信息之间的割裂感。</p>
+            <p>重构展示架构，当用户首次拿到任务时，默认采用故事结构帮助用户快速理解业务情况。用数据传达故事，让故事易读易懂。</p>
+          </div>
+        </button>
+
+        <button type="button" class="after-block" id="noteVisual" data-focus="visual" data-tip="高亮联动左侧「状态标签与聚合列」" aria-pressed="false">
+          <span class="v-tag tag-mint"><span>视</span><span>觉</span><span>侧</span></span>
+          <div class="after-copy">
+            <p>增强用户对这个固定的特殊区域的认知，当再次看到时，不用思考也可以知道这是什么。</p>
+            <p>对同类信息进行数据聚合展示，统一整合至列表中，通过分类归集避免页面信息零散混乱，有效提升数据展示的规整性与可读性，让用户更清晰便捷地查看相关内容。</p>
+          </div>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Crisp Lightbox Modal when clicking BEFORE mini-shot to inspect details -->
+  <div class="before-modal" id="beforeModal" role="dialog" aria-modal="true" aria-label="优化前原型放大查看" hidden>
+    <div class="bm-bg" id="bmBg"></div>
+    <div class="bm-box">
+      <div class="bm-head">
+        <span>BEFORE · 优化前订单列表（重复表头 · 配送信息割裂）</span>
+        <button type="button" class="bm-close" id="bmClose" aria-label="关闭">×</button>
+      </div>
+      <div class="bm-content" id="bmContent"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

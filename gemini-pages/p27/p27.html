@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高标准农田数字化管理平台 | PART.1</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Single deduplicated raster asset pool (embedded once in standalone HTML) -->
+  <div id="assetPool" hidden aria-hidden="true">
+    <img id="imgSat" src="assets/satellite.webp" alt="" />
+    <img id="imgCorn" src="assets/crop_corn.jpg" alt="" />
+    <img id="imgGrape" src="assets/crop_grape.jpg" alt="" />
+    <img id="imgWheat" src="assets/crop_wheat.jpg" alt="" />
+    <img id="imgTomato" src="assets/crop_tomato.jpg" alt="" />
+  </div>
+
+  <!-- Whisper-quiet monochrome top-right utility controls (max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面工具">
+    <button type="button" class="util-btn" id="btnReplay" data-tip="重播入场动画 (R)" data-tip-pos="left" aria-label="重播入场动画">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+    <button type="button" class="util-btn" id="btnTheme" data-tip="切换全局深色主题 (T)" data-tip-pos="left" aria-label="切换全局深色主题" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared viewport-anchored hover tooltip (strictly ABOVE target; left for edge tools) -->
+  <div id="hoverTip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Reusable SVG defs (iridescent title ribbon + emerald chart area) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ribbonMain" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f7b2d9" />
+        <stop offset="34%" stop-color="#a7b7ff" />
+        <stop offset="68%" stop-color="#87e8d4" />
+        <stop offset="100%" stop-color="#ffd599" />
+      </linearGradient>
+      <linearGradient id="ribbonHi" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#7c9bff" stop-opacity="0.85" />
+        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#ffbfa0" stop-opacity="0.9" />
+      </linearGradient>
+      <linearGradient id="farmAreaG" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#22c493" stop-opacity="0.22" />
+        <stop offset="82%" stop-color="#22c493" stop-opacity="0.03" />
+        <stop offset="100%" stop-color="#22c493" stop-opacity="0" />
+      </linearGradient>
+
+      <symbol id="title-ribbon" viewBox="0 0 56 54">
+        <path d="M8 9 C21 8, 28 24, 24 37 C21 44, 13 42, 14 34 C16 25, 29 22, 38 29 C45 34, 48 41, 47 47"
+          fill="none" stroke="url(#ribbonMain)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M9 10 C20 10, 26 24, 23 36 C21 42, 15 41, 16 34 C17 26, 29 24, 37 30 C43 35, 46 41, 46 46"
+          fill="none" stroke="url(#ribbonHi)" stroke-width="2.1" stroke-linecap="round" opacity="0.85" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="slide" id="slide">
+    <!-- Split architectural backdrop (59.7% light : 40.3% dark plum-slate) -->
+    <div class="bg-split" aria-hidden="true">
+      <div class="bg-left"></div>
+      <div class="bg-right">
+        <svg class="bg-waves" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+          <g class="wave-ring-group" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1.2">
+            <circle cx="480" cy="400" r="170" />
+            <circle cx="480" cy="400" r="230" />
+            <circle cx="480" cy="400" r="290" />
+            <circle cx="480" cy="400" r="355" />
+            <circle cx="480" cy="400" r="425" />
+            <circle cx="230" cy="800" r="215" />
+            <circle cx="230" cy="800" r="275" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Editorial Corner Marks -->
+    <div class="corner-tl anim-left" aria-hidden="true">
+      <span class="dot-solid"></span>
+      <span class="dot-soft"></span>
+      <span class="corner-text">LUCKY 2025</span>
+      <svg class="corner-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+        <polyline points="4,9.5 9.5,9.5 9.5,4" />
+      </svg>
+    </div>
+
+    <div class="corner-tr anim-right" aria-hidden="true">PART.1</div>
+    <div class="corner-bl anim-left" aria-hidden="true">MINI PROGRAMS</div>
+
+    <!-- ==================== LEFT EDITORIAL COPY ==================== -->
+    <section class="hero-copy" aria-label="项目简介">
+      <header class="title-row anim-left">
+        <h1 class="hero-title">高标准农田数字化管理平台</h1>
+        <svg class="hero-ribbon" viewBox="0 0 56 54" aria-hidden="true">
+          <use href="#title-ribbon" />
+        </svg>
+      </header>
+
+      <p class="hero-desc anim-left">
+        高标准农田数字化管理平台是依托物联网、大数据、云计算及 AI 技术构建的现代化农业管理中枢，旨在为高标准农田建设提供全生命周期的数字化解决方案。平台以提升农田资源利用效率、保障粮食安全为核心目标，通过整合土壤墒情监测、气象预警、灌溉施肥、病虫害防控等关键数据，构建“空天地”一体化的农田监管网络。
+      </p>
+
+      <div class="accent-diamonds anim-left" id="accentDiamonds" role="button" tabindex="0" data-tip="点击全屏查看完整「农业生产管理系统」(F)" aria-label="展开全屏预览">
+        <svg viewBox="0 0 46 30" aria-hidden="true">
+          <polygon class="ad-left" points="16,3 28,15 16,27 4,15" fill="#4f6ef7" />
+          <polygon class="ad-right" points="30,3 42,15 30,27 18,15" fill="#00d59e" />
+          <polygon class="ad-mix" points="23,10 28,15 23,20 18,15" fill="#1aa2d9" opacity="0.58" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT MACBOOK PRO + 3D CLAY SATELLITE ==================== -->
+    <section class="laptop-stage" aria-label="农业生产管理系统MacBook展示">
+      <!-- Floating 3D Clay Satellite straddling lower-left corner of MacBook Pro -->
+      <div class="sat-wrap anim-sat" id="satWrap" aria-hidden="true">
+        <img class="sat-img" data-asset="sat" alt="" />
+      </div>
+
+      <!-- Authentic Silver MacBook Pro (bleeds gracefully off right edge matching p27.jpg) -->
+      <div class="macbook-rig anim-mac" id="macbookRig">
+        <!-- Upper Display Lid -->
+        <div class="mb-lid" id="mbLid">
+          <button type="button" class="mb-cam" id="btnExpand" data-tip="全屏展开查看完整系统界面 (F)" aria-label="全屏展开系统"></button>
+
+          <!-- Live Interactive 16:10 Dashboard Viewport -->
+          <div class="mb-screen" id="inlineDashboard"></div>
+
+          <div class="mb-chin" aria-hidden="true">MacBook Pro</div>
+        </div>
+
+        <!-- Lower Extruded Brushed-Aluminum Deck -->
+        <div class="mb-base" aria-hidden="true">
+          <div class="mb-notch"></div>
+          <div class="mb-base-lip"></div>
+        </div>
+        <div class="mb-shadow" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULLSCREEN INTERACTIVE SYSTEM MODAL ==================== -->
+  <div class="full-modal" id="fullModal" role="dialog" aria-modal="true" aria-label="农业生产管理系统全屏交互预览" hidden>
+    <div class="fm-bg" id="fmBg"></div>
+    <div class="fm-shell">
+      <div class="fm-frame">
+        <div class="fm-viewport" id="modalDashboard"></div>
+      </div>
+      <button type="button" class="fm-close" id="fmClose" data-tip="关闭全屏预览 (Esc)" aria-label="关闭预览">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="5" y1="5" x2="15" y2="15" />
+          <line x1="15" y1="5" x2="5" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

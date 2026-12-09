@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-surface="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多端适配 — 物联网设备中台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Quiet Top-Right Utility Controls (Max 2) -->
+  <div class="util-bar" role="toolbar" aria-label="页面控制">
+    <button class="util-btn" id="btnReplay" type="button" data-tip="重播入场动效 (R)" aria-label="重播入场动效">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 9.5a5.5 5.5 0 1 1 1.4 3.7" />
+        <path d="M4.5 5.6v3.9h3.9" />
+      </svg>
+    </button>
+    <button class="util-btn" id="btnTheme" type="button" data-tip="切换深浅主题 (T)" aria-label="切换深浅主题">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="5.8" />
+        <path d="M10 4.2a5.8 5.8 0 0 1 0 11.6z" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Viewport-Anchored Hover Tooltip -->
+  <div class="hover-tip" id="hoverTip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Main Slide Canvas -->
+  <main class="slide" id="slide">
+    <!-- Subtle Bottom-Right Dark Geometric Anchor -->
+    <div class="corner-anchor" aria-hidden="true"></div>
+
+    <!-- Header Copy Section -->
+    <header class="hero-head reveal" style="--d: 0ms">
+      <div class="title-row">
+        <h1 class="page-title">多端适配</h1>
+        <span class="title-diamonds" aria-hidden="true">
+          <i class="dia dia-main"></i>
+          <i class="dia dia-sub"></i>
+        </span>
+      </div>
+      <p class="hero-desc">
+        中后台设计基础单位为4，匹配于开发使用的开源组件库，栅格内容元素和布局规则（如水槽、边距的值）都是基于4的整数倍递增。栅格系统大的层面可以帮助设计者更好地进行版式设计与内容布局，而小的方面可以辅助设计师规范页面内各种元素的对齐与间距的设定。同时利用栅格完美适配自适应设计，大大提升了工作效率与规范化，同时也提升了设计还原度，节约了时间成本。
+      </p>
+    </header>
+
+    <!-- Multi-Viewport Showcase Stage -->
+    <section class="stage-wrap" id="stageWrap" aria-label="多端分辨率适配对比">
+      <!-- Dynamic SVG Dimension Callout Overlay -->
+      <svg class="dim-overlay" id="dimOverlay" aria-hidden="true"></svg>
+
+      <!-- Interactive Resolution Dimension Badges (Positioned dynamically by JS) -->
+      <button class="dim-badge reveal" id="badge1920" type="button" data-target="1920" style="--d: 180ms" data-tip="点击置顶 / 双击切换 4px 栅格参考线">
+        1920*1080
+      </button>
+      <button class="dim-badge reveal" id="badge1440" type="button" data-target="1440" style="--d: 260ms" data-tip="点击置顶 / 双击切换 4px 栅格参考线">
+        1440*900
+      </button>
+
+      <!-- Back Left Monitor: 1920*1080 -->
+      <article class="monitor-frame mon-1920 reveal" id="mon1920" data-res="1920" style="--d: 220ms" aria-label="1920×1080 分辨率界面">
+        <div class="grid-overlay" aria-hidden="true"></div>
+        <div class="app-shell" data-shell="1920"></div>
+      </article>
+
+      <!-- Front Right Monitor: 1440*900 -->
+      <article class="monitor-frame mon-1440 is-front reveal" id="mon1440" data-res="1440" style="--d: 340ms" aria-label="1440×900 分辨率界面">
+        <div class="grid-overlay" aria-hidden="true"></div>
+        <div class="app-shell" data-shell="1440"></div>
+      </article>
+    </section>
+
+    <!-- Subtle Toast Notification -->
+    <div class="page-toast" id="pageToast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Station Telemetry Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <span class="modal-dot"></span>
+          <h2 id="modalTitle">监测点详情</h2>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
