@@ -1,0 +1,9 @@
+{
+  "install": "command -v python3 >/dev/null && test -f index.html && echo 'Static site ready: no dependencies to install'",
+  "terminals": [
+    {
+      "name": "Static preview (port 8000)",
+      "command": "python3 -m http.server 8000"
+    }
+  ]
+}
